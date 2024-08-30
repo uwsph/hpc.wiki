@@ -8,7 +8,7 @@
 
 ===Links===
 
-[https://sph-login0.hpc.sph.washington.edu Grafana]
+[https://sph-login0.hpc.sph.washington.edu/grafana Grafana]
 
 [https://ondemand.hpc.sph.washington.edu OnDemand]
 

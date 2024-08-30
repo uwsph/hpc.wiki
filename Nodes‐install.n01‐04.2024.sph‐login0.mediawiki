@@ -1,4 +1,4 @@
-[[Category:SPH-LOGIN]]
+[[:Category:SPH-LOGIN]]
 
 ==Hardware information==
 :References:

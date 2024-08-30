@@ -1,3 +1,3 @@
-Installation/setup logs for SPH HPC systems
+<h3>Installation/setup logs for SPH HPC systems</h3>
 
 *[[:Category:LNX|Linux]]

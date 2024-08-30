@@ -5,6 +5,7 @@
 *[[:Category:KNOWLEDGEBASE|Knowledgebase]]
 *[[:Category:LOGS|Logs]]
 *[[:Category:PROCEDURES|Procedures]]
+*[[Category:TEST|Test]]
 
 ===Links===
 

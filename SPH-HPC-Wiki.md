@@ -1,6 +1,6 @@
 # SPH HPC
 
-## School of Public Health High Performance Computing
+## School of Public Health - High Performance Computing
 
 ### Directory
 

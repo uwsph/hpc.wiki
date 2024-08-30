@@ -1,0 +1,1 @@
+*[[:Category:LNX-SPH-LOGIN|sph-login]] Ubuntu/FAI cluster

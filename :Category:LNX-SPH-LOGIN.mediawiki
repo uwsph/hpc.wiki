@@ -1,1 +1,0 @@
-<h3>sph-logon - installation/configuration logs</h3>

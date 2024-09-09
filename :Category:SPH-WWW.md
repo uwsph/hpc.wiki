@@ -1,1 +1,1 @@
-<h3>sph-login - installation/configuration logs</h3>
+<h3>sph-www - installation/configuration logs</h3>

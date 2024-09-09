@@ -1,0 +1,174 @@
+[[:Category:SPH-WWW]]
+
+==Problem==
+Apache webserver needs to be installed on this new Ubuntu system.
+
+==Solution==
+Install Apache.
+
+==Notes==
+Among other references, I based installation and configuration steps on:
+:[[Apache.install.sph-login0]]
+
+==Steps taken==
+===install===
+As root, I installed apache and its dependencies
+<pre>
+sudo -i
+
+apt install -y apache2
+< output snipped >
+</pre>
+
+===adjust firewall===
+I enabled access to https:
+<pre>
+ufw allow https/tcp
+
+ufw reload
+</pre>
+
+===configure===
+I adjusted permissions and ownership of the web data root directory:
+<pre>
+cd /var/www/
+
+chgrp -R www-data html
+chmod 2775 html
+chmod g+r html/index.html
+
+ls -al html/
+</pre>
+
+'ls' output:
+<pre>
+total 20
+drwxrwsr-x 2 root www-data  4096 Sep  9 12:12 .
+drwxr-xr-x 3 root root      4096 Sep  9 12:12 ..
+-rw-r--r-- 1 root www-data 10671 Sep  9 12:12 index.html
+</pre>
+
+I restarted apache ...
+<pre>
+cd
+
+systemctl restart apache2
+</pre>
+
+===enable ssl===
+Previously, I obtained a wildcard ssl cert (*.hpc.sph.washington.edu) and enabled its use on a separate system. That process is logged separately.
+:[[Ssl-cert-28637.sph-login0]]
+
+I proceeded to enable its use on this system as well.
+:[[Ssl-cert-28637.sph-www0]]
+
+===test===
+In a web browser, I entered the URL:
+:https://sph-www0.hpc.sph.washington.edu
+
+The site loaded as desired.
+
+- n/a -- the site is not accessible from ssllabs.com -
+
+I did an SSL Labs "SSL Server Test" scan to ensure that it gets an A+ rating:
+:https://www.ssllabs.com/ssltest/analyze.html?d=sph-www0.hpc.sph.washington.edu
+
+===enable f2b jails===
+In order to enable apache-specific fail2ban jails, I created a defaults-local configuration file:
+<pre>
+vi /etc/fail2ban/jail.d/defaults-local.conf
+
+cat /etc/fail2ban/jail.d/defaults-local.conf
+</pre>
+
+'cat' output:
+<pre>
+[apache-auth]
+enabled = true
+[apache-badbots]
+enabled = true
+[apache-noscript]
+enabled = true
+</pre>
+
+I restarted fail2ban and verified the configuration:
+<pre>
+systemctl restart fail2ban
+
+fail2ban-client status
+</pre>
+
+'fail2ban-client' output:
+<pre>
+Status
+|- Number of jail:	4
+`- Jail list:	apache-auth, apache-badbots, apache-noscript, sshd
+</pre>
+
+I viewed the status of the newly-enabled jails:
+:apache-auth
+ fail2ban-client status apache-auth
+
+output:
+<pre>
+Status for the jail: apache-auth
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- File list:	/var/log/apache2/error.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:
+</pre>
+
+:apache-badbots
+ fail2ban-client status apache-badbots
+
+output:
+<pre>
+Status for the jail: apache-badbots
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- File list:	/var/log/apache2/other_vhosts_access.log /var/log/apache2/access.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:
+</pre>
+
+:apache-noscript
+ fail2ban-client status apache-noscript
+
+output:
+<pre>
+Status for the jail: apache-noscript
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- File list:	/var/log/apache2/error.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:
+</pre>
+
+:Note: If/when other apache logs are created, the jail configuration should be adjusted accordingly.
+
+===enable nagios checks===
+- nope. maybe later -
+
+Previously, I installed nrpe and enabled various nagios checks.
+:Reference: [[Nagios-setup.sph-login0]]
+
+===enable sudo access===
+I enabled sudo access for www-staff group members for the apache-reload command as follows.
+
+- not applicable in this case -
+
+===adjust log config===
+For the Apache log directory and log files, for 'other' users I enabled read-execute and read permissions, respectively.
+:Note: Read-execute permission is required at the log directory level itself in order for users to view/read files therein.
+
+- not applicable in this case -

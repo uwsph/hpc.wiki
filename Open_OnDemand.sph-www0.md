@@ -1,0 +1,147 @@
+Get our ondemand packages...
+
+```bash
+mkdir ondemand_setup
+cd ondemand_setup/
+wget https://staff.washington.edu/jtyocum/ood_ubuntu_2404/ondemand_9544a6d_amd64.deb
+wget https://staff.washington.edu/jtyocum/ood_ubuntu_2404/ondemand-nginx_1.24.0.p6.0.20.ood3.1_amd64.deb
+wget https://staff.washington.edu/jtyocum/ood_ubuntu_2404/ondemand-passenger_6.0.20.ood3.1_amd64.deb
+```
+
+Install packages...
+
+```bash
+apt install ./ondemand*.deb
+```
+
+Setup DNS CNAME "ondemand.hpc.sph.washington.edu" pointing to "sph-www0.hpc.sph.washington.edu". TTL of 600.
+
+Shibboleth...
+
+1. Install packages
+```bash
+apt-get install libapache2-mod-shib
+```
+2. Get Shibboleth configs used by DEOHS (pulled from our Ansible playbook)
+```bash
+cd /root/ondemand_setup/
+mkdir shib
+cd shib/
+wget https://staff.washington.edu/jtyocum/ehit_shibboleth/attribute-map.xml 
+wget https://staff.washington.edu/jtyocum/ehit_shibboleth/uw-idp-md.crt 
+wget https://staff.washington.edu/jtyocum/ehit_shibboleth/uw-idp-md-cert.pem
+wget https://staff.washington.edu/jtyocum/ehit_shibboleth/shibboleth2.xml.j2
+```
+3. Edit shibboleth2.xml.j2. Replace "ansible_fqdn" with "ondemand.hpc.sph.washington.edu"
+4. Copy configs...
+```bash
+cp attribute-map.xml /etc/shibboleth/
+cp uw-idp-md-cert.pem /etc/shibboleth/
+cp shibboleth2.xml.j2 /etc/shibboleth/shibboleth2.xml
+```
+5. Generate keys `shib-keygen`
+6. Restart shibd `systemctl restart shibd`
+7. Edit "/etc/apache2/conf-available/shib.conf", set "ShibCompatValidUser" to On
+8. Edit /etc/ood/config/ood_portal.yml
+```yaml
+auth:
+  - "AuthType shibboleth"
+  - "ShibRequestSetting requireSession 1"
+  - "RequestHeader edit* Cookie \"(^_shibsession_[^;]*(;\\s*)?|;\\s*_shibsession_[^;]*)\" \"\""
+  - "RequestHeader unset Cookie \"expr=-z %{req:Cookie}\""
+  - "Require shib-attr isMemberOf urn:mace:washington.edu:groups:uw_sph_hpc_users"
+```
+9. Rebuild config
+```bash
+/opt/ood/ood-portal-generator/sbin/update_ood_portal
+```
+
+SSL...
+
+1. Edit /etc/ood/config/ood_portal.yml
+```yaml
+servername: ondemand.hpc.sph.washington.edu
+ssl:
+  - 'SSLCertificateFile "/etc/ssl/apache/certs/sph-hpc.crt"'
+  - 'SSLCertificateKeyFile "/etc/ssl/apache/private/sph-hpc.key"'
+  - 'SSLCertificateChainFile "/etc/ssl/apache/certs/ic-intermediate.crt"'
+```
+2. Rebuild config
+```bash
+/opt/ood/ood-portal-generator/sbin/update_ood_portal
+```
+3. Disable default Apache site configs
+```bash
+a2dissite 000-default
+a2dissite default-ssl
+```
+4. Restart Apache
+```bash
+systemctl restart apache2
+```
+
+SLURM....
+
+1. Install MUNGE `apt-get install munge`
+2. Stop MUNGE, and remove automatically generated key
+```bash
+service munge stop
+rm /etc/munge/munge.key
+```
+3. Update /etc/fstab to mount munge and slurm over NFS
+```
+sph-login0-c.hpc.sph.washington.edu:/etc/munge  /etc/munge  nfs
+sph-login0-c.hpc.sph.washington.edu:/opt/slurm  /opt/slurm  nfs
+```
+4. Update systemd... `systemctl daemon-reload`
+5. Mount `mount -a`
+6. Align MUNGE UID / GID with cluster
+```bash
+groupmod -g 326 munge
+usermod -u 326 -g 326 munge
+chown -R munge:munge /var/log/munge
+chown -R munge:munge /var/lib/munge
+```
+8. Start MUNGE `service munge start`
+9. Create slurm user and group with UID / GID matching cluster
+```bash
+groupadd -g 574 slurm
+useradd -u 574 -g 574 -m -d /var/lib/slurm slurm
+```
+10. Enable SLURM in OOD, create /etc/ood/config/clusters.d/hpc_sph_washington_edu.yml
+```yaml
+v2:
+   metadata:
+     title: "SPH HPC"
+   login:
+     host: "login.hpc.sph.washington.edu"
+   job:
+     adapter: "slurm"
+     bin: "/opt/slurm/current/bin"
+     conf: "/opt/slurm/current/etc/slurm.conf"
+     # bin_overrides:
+       # sbatch: "/usr/local/bin/sbatch"
+       # squeue: ""
+       # scontrol: ""
+       # scancel: ""
+     copy_environment: false
+   batch_connect:
+     vnc:
+       script_wrapper: |
+         export PATH="/opt/TurboVNC/bin:$PATH"
+         export WEBSOCKIFY_CMD="/usr/local/bin/websockify"
+         %s
+       set_host: "host=$(hostname -A | awk '{print $1}')"
+```
+
+**IF "Shell Access" Doesn't work**
+
+This may be due to how I build the packages, or perhaps it is something that OSC needs to fix in their build environment. But, I ran into an issue with "Shell Access" being broken, and the problem was due to "node-pty" being built against a different version of Nodejs.
+
+1. Install NPM... `apt-get install npm`
+2. Rebuild node-pty:
+
+```bash
+cd /var/www/ood/apps/sys/shell/node_modules
+npm rebuild node-pty --update-binary
+```

@@ -147,6 +147,13 @@ rnode_uri: /rnode
 2. Rebuild config `/opt/ood/ood-portal-generator/sbin/update_ood_portal`
 3. Restart apache `service apache2 restart`
 
+Enable remote files (enables file manager to access remote systems)...
+
+Create `/etc/ood/config/ondemand.d/remote_files.yml`
+```
+remote_files_enabled: true
+```
+
 **IF "Shell Access" Doesn't work**
 
 This may be due to how I build the packages, or perhaps it is something that OSC needs to fix in their build environment. But, I ran into an issue with "Shell Access" being broken, and the problem was due to "node-pty" being built against a different version of Nodejs.

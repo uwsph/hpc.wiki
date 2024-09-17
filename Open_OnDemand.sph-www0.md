@@ -229,3 +229,26 @@ make install
 ```bash
 pdsh -w sph-n0[1-4] 'apt-get install -y libpcap0.8t64'
 ```
+
+websockify...
+
+```bash
+cd /root/
+mkdir ood_desktop_app_deps
+cd ood_desktop_app_deps/
+wget https://github.com/novnc/websockify/archive/refs/tags/v0.12.0.tar.gz
+tar zxf v0.12.0.tar.gz
+cd websockify-0.12.0/
+python3 setup.py install
+```
+
+TurboVNC...
+
+```bash
+cd /root/
+mkdir ood_desktop_app_deps
+cd ood_desktop_app_deps/
+wget https://github.com/TurboVNC/turbovnc/releases/download/3.1.2/turbovnc_3.1.2_amd64.deb
+cp turbovnc_3.1.2_amd64.deb /usr/local/src/
+pdsh -w sph-n0[1-4] 'apt install -y /usr/local/src/turbovnc_3.1.2_amd64.deb'
+```

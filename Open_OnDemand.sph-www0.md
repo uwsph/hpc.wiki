@@ -261,3 +261,15 @@ We have to remove the sane-utils package, as it requires the "saned" user accoun
 pdsh -w sph-n0[1-4] 'apt-get install -y xfce4'
 pdsh -w sph-n0[1-4] 'apt-get remove -y sane-utils'
 ```
+
+### OnDemand Server
+
+Configure 'bc_desktop' for our cluster, create /etc/ood/apps/bc_desktop/hpc_sph_washington_edu.yml
+
+```yaml
+---
+title: "SPH HPC Desktop"
+cluster: "hpc_sph_washington_edu"
+attributes:
+  desktop: "xfce"
+```

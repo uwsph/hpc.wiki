@@ -163,6 +163,21 @@ dashboard_title: "SPH HPC OnDemand"
 brand_bg_color: "#4b2e83"
 ```
 
+Customize the "Help" menu...
+
+```bash
+cd /etc/ood/config
+mkdir -p apps/dashboard
+cd apps/dashboard/
+```
+
+Edit env:
+
+```bash
+OOD_DASHBOARD_DOCS_URL='https://github.com/uwsph/hpc/wiki'
+OOD_DASHBOARD_PASSWD_URL='https://uwnetid.washington.edu/manage/?password'
+```
+
 **IF "Shell Access" Doesn't work**
 
 This may be due to how I build the packages, or perhaps it is something that OSC needs to fix in their build environment. But, I ran into an issue with "Shell Access" being broken, and the problem was due to "node-pty" being built against a different version of Nodejs.

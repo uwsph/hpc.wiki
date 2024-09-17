@@ -178,6 +178,14 @@ OOD_DASHBOARD_DOCS_URL='https://github.com/uwsph/hpc/wiki'
 OOD_DASHBOARD_PASSWD_URL='https://uwnetid.washington.edu/manage/?password'
 ```
 
+Installing our RStudio and Jupyter apps..
+
+```bash
+cd /var/www/ood/apps/sys
+git clone https://github.com/uwsph/ood_rstudio_apptainer.git rstudio
+git clone https://github.com/uwsph/ood_jupyter_apptainer.git jupyter
+```
+
 **IF "Shell Access" Doesn't work**
 
 This may be due to how I build the packages, or perhaps it is something that OSC needs to fix in their build environment. But, I ran into an issue with "Shell Access" being broken, and the problem was due to "node-pty" being built against a different version of Nodejs.

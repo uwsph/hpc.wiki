@@ -161,7 +161,6 @@ Edit `/etc/ood/config/ondemand.d/branding.yml`
 ```yaml
 dashboard_title: "SPH HPC OnDemand"
 brand_bg_color: "#4b2e83"
-brand_link_active_bg_color: "#ffd800"
 ```
 
 **IF "Shell Access" Doesn't work**

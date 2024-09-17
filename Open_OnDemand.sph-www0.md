@@ -30,7 +30,6 @@ cd /root/ondemand_setup/
 mkdir shib
 cd shib/
 wget https://staff.washington.edu/jtyocum/ehit_shibboleth/attribute-map.xml 
-wget https://staff.washington.edu/jtyocum/ehit_shibboleth/uw-idp-md.crt 
 wget https://staff.washington.edu/jtyocum/ehit_shibboleth/uw-idp-md-cert.pem
 wget https://staff.washington.edu/jtyocum/ehit_shibboleth/shibboleth2.xml.j2
 ```

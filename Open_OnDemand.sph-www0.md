@@ -252,3 +252,12 @@ wget https://github.com/TurboVNC/turbovnc/releases/download/3.1.2/turbovnc_3.1.2
 cp turbovnc_3.1.2_amd64.deb /usr/local/src/
 pdsh -w sph-n0[1-4] 'apt install -y /usr/local/src/turbovnc_3.1.2_amd64.deb'
 ```
+
+XFCE4...
+
+We have to remove the sane-utils package, as it requires the "saned" user account. However, it conflicts with a username in NETID.
+
+```bash
+pdsh -w sph-n0[1-4] 'apt-get install -y xfce4'
+pdsh -w sph-n0[1-4] 'apt-get remove -y sane-utils'
+```

@@ -197,3 +197,35 @@ This may be due to how I build the packages, or perhaps it is something that OSC
 cd /var/www/ood/apps/sys/shell/node_modules
 npm rebuild node-pty --update-binary
 ```
+
+## Desktop App
+
+The desktop app requires both configuration of OnDemand, and some changes to the compute nodes.
+
+### Compute Nodes
+
+These tasks are execute from the login node.
+
+ncat....
+
+1. Build dependency
+```bash
+apt-get install libpcap-dev
+```
+2. Compile ncat
+```bash
+cd /root/
+mkdir ood_desktop_app_deps
+cd ood_desktop_app_deps/
+wget https://nmap.org/dist/nmap-7.95.tgz
+tar zxf nmap-7.95.tgz
+cd nmap-7.95/
+./configure
+cd ncat/
+make
+make install
+```
+3. Install libpcap on the nodes
+```bash
+pdsh -w sph-n0[1-4] 'apt-get install -y libpcap0.8t64'
+```

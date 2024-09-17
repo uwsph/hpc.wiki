@@ -154,6 +154,16 @@ Create `/etc/ood/config/ondemand.d/remote_files.yml`
 remote_files_enabled: true
 ```
 
+Customize the dashboard branding to fit with UW / SPH...
+
+Edit `/etc/ood/config/ondemand.d/branding.yml`
+
+```yaml
+dashboard_title: "SPH HPC OnDemand"
+brand_bg_color: "#4b2e83"
+brand_link_active_bg_color: "#ffd800"
+```
+
 **IF "Shell Access" Doesn't work**
 
 This may be due to how I build the packages, or perhaps it is something that OSC needs to fix in their build environment. But, I ran into an issue with "Shell Access" being broken, and the problem was due to "node-pty" being built against a different version of Nodejs.

@@ -128,6 +128,7 @@ v2:
        # scancel: ""
      copy_environment: false
    batch_connect:
+     ssh_allow: false
      vnc:
        script_wrapper: |
          export PATH="/opt/TurboVNC/bin:$PATH"

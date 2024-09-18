@@ -140,7 +140,7 @@ Reverse proxy to cluster nodes...
 
 1. Edit `/etc/ood/config/ood_portal.yml`
 ```yaml
-host_regex: 'sph-n\d+'
+host_regex: 'sph-n\d+(-c\.hpc\.sph\.washington\.edu)*'
 node_uri: /node
 rnode_uri: /rnode
 ```

@@ -270,6 +270,56 @@ Configure 'bc_desktop' for our cluster, create /etc/ood/apps/bc_desktop/hpc_sph_
 ---
 title: "SPH HPC Desktop"
 cluster: "hpc_sph_washington_edu"
+submit: submit/hpc_sph_washington_edu.yml.erb
 attributes:
   desktop: "xfce"
+  bc_email_on_started: null
+  bc_queue: null
+  sph_cpus:
+    widget: "number_field"
+    label: "Number of cores"
+    value: 4
+    help: Number of cores to allocate.
+    min: 1
+    max: 64
+    step: 1
+  sph_mem:
+    widget: "number_field"
+    label: "Memory [GiB]"
+    value: 4
+    help: Memory to allocate for job.
+    min: 1
+    max: 256
+form:
+  - bc_vnc_idle
+  - desktop
+  - node_type
+  - bc_vnc_resolution
+  - bc_num_hours
+  - bc_num_slots
+  - sph_cpus
+  - sph_mem
+  - auto_queues
+  - auto_accounts
+  - bc_queue
+  - bc_email_on_started
 ```
+
+Then, create our custom submission: /etc/ood/config/apps/bc_desktop/submit/hpc_sph_washington_edu.yml.erb
+
+```
+<%-
+  cpus = sph_cpus.to_i
+  mem = sph_mem.to_i
+-%>
+---
+script:
+  accounting_id: "<%= auto_accounts %>"
+  queue_name: "<%= auto_queues %>"
+  native:
+    - "--cpus-per-task"
+    - "<%= cpus %>"
+    - "--mem"
+    - "<%= mem * 1024 %>"
+```
+

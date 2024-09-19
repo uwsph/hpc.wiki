@@ -329,7 +329,7 @@ I clicked
 
 I clicked
 ```text
-[Begin Installation\]
+[Begin Installation]
 ```
 
 ### proceed with initial Ubuntu setup
@@ -487,148 +487,168 @@ Note: Later, a second IP address (for the compute subnet) will be assigned to th
 #### internet settings
 
 At the Proxy screen, I simply tabbed to select ...
+```text
+[Done]
 
-\[Done\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 At the Ubuntu archive mirror screen, I simply tabbed to select ...
+```text
+[Done]
+```
 
-\[Done\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
+At the "Installer update available" screen, I simply tabbed to select ...
+```text
+[Continue without updating]
+```text
 
-At the "Installer update available" screen, I simply tabbed to select
-...
-
-\[Continue without updating\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 #### storage config
 
 At the storage configuration screen, I tabbed down to ...
-
-\[ \] Custom storage layout
+```text
+[ ] Custom storage layout
+```
 
 ... and hit \[space\] to enable it:
-
-\[x\] Custom storage layout
+```text
+[x] Custom storage layout
+```
 
 Note: Doing so effectively disables the default guided-storage option.
 
 Then I tabbed to select ...
+```text
+[Done]
+```
 
-\[Done\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 At the subsequent screen, I proceeded to create partitions as follows.
 
 In the AVAILABLE DEVICES section, a single device was listed:
+```text
+[ /dev/vda local disk 100.000G > ]
+```
 
-\[ /dev/vda local disk 100.000G \> \]
+Under that device, I selected ...
+```text
+[free space 99.998G >]
+```
 
-Under that device, I selected ... \[free space 99.998G \>\] ... and hit
-\[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 In the resulting drop-down menu, I selected ...
+```text
+[ Add GPT Partition > ]
+```
 
-\[ Add GPT Partition \> \]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 At the add-gpt-partition pop-up window, I specified the desired size ...
 
 Note that this will be used for the boot partition.
-
+```text
 Size: 1G
+```
 
 ... and in the Format drop-down menu, I selected:
-
-Format: \[ Leave unformatted \]
+```text
+Format: [ Leave unformatted ]
+```
 
 Then I tabbed to select ...
+```text
+[ Create ]
+```
 
-\[ Create \]
+... and hit
+```text
+[Enter]
+```text
 
-... and hit \[Enter\]
-
-Back at the main storage-configuration screen, I returned to the same
-device, selected 'free space' again, and hit \[Enter\]
+Back at the main storage-configuration screen, I returned to the same device, selected 'free space' again, and hit
+```text
+[Enter]
+```
 
 In the resulting drop-down menu, I selected the GPT option again ...
+```text
+[ Add GPT Partition > ]
+```
 
-\[ Add GPT Partition \> \]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-In the add-gpt-partition pop-up window, in order to create a 'root'
-partition, I entered ...
-
+In the add-gpt-partition pop-up window, in order to create a 'root' partition, I entered ...
+```text
 Size: 10G
-
 Format: ext4
-
 Mount: /
+```
 
 ... then I tabbed to select ...
+```text
+[ Create ]
+```
 
-\[ Create \]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-Back at the main storage-configuration screen, I repeated this
-add-partition step several times, in order to create other desired
+Back at the main storage-configuration screen, I repeated this add-partition step several times, in order to create other desired
 partitions:
-
+```text
 ------------------------------------------------------------------------
-
 Size: 10G
-
 Format: ext4
-
 Mount: /usr
-
 ------------------------------------------------------------------------
-
 Size: 10G
-
 Format: ext4
-
 Mount: /usr/local
-
 ------------------------------------------------------------------------
-
 Size: 10G
-
 Format: ext4
-
 Mount: /var/log
-
 ------------------------------------------------------------------------
-
 Size: 8G
-
 Format: swap
-
-Mount: `<blank>`{=html}
-
+Mount: <blank>
 ------------------------------------------------------------------------
-
-Size: \< unspecified \>
-
+Size: <unspecified>
 Format: ext4
-
 Mount: /var
-
 ------------------------------------------------------------------------
+```
 
-Note that for the final partition (var), I left partition size
-unspecified (in order to use all remaining space)
+Note that for the final partition (var), I left partition size unspecified (in order to use all remaining space).
 
-Back at the main storage-configuration screen, I reviewed the resulting
-configuration:
+Back at the main storage-configuration screen, I reviewed the resulting configuration:
 
      -------------------------------------------------------------------------------------
      |                                                                                   |
@@ -671,129 +691,154 @@ configuration:
      -------------------------------------------------------------------------------------
 
 Satisfied with the storage configuration, I tabbed to select ...
-
-\[Done\]
-
-... and hit \[Enter\]
+```text
+[Done]
+```
+... and hit
+```text
+[Enter]
+```
 
 At the confirmation pop-up window, I tabbed to select ...
+```text
+[Continue]
+```
 
-\[Continue\]
-
-... and hit \[Enter\]
+... and hit
+[Enter]
+```
 
 #### profile
 
 At the server Profile screen, I entered:
-
+```text
 Your name: maint
-
 Your server's name: sph-login0
-
 Pick a username: maint
-
-Choose a password: \<-sph-hpc-root-password-\>
-
-Confirm your password: \<-sph-hpc-root-password-\>
+Choose a password: <-sph-hpc-root-password->
+Confirm your password: <-sph-hpc-root-password->
+```
 
 Upon completion, I tabbed to select ...
+```text
+[Done]
+```
 
-\[Done\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 #### ubuntu pro
 
-At the upgrade-to-ubuntu-pro screen, I left the default setting selected
-...
-
-\[ \] Enable Ubuntu Pro
-
-\[x\] Skip for now
+At the upgrade-to-ubuntu-pro screen, I left the default setting selected ...
+```text
+[ ] Enable Ubuntu Pro
+[x] Skip for now
+```
 
 ... and simply tabbed to select ...
+```text
+[Continue]
+```
 
-\[Continue\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 #### ssh
 
 At the ssh setup screen, I arrowed down to ...
-
-\[ \] Install OpenSSH server
+```text
+[ ] Install OpenSSH server
+```
 
 ... and hit \[space\] to enable it:
-
-\[x\] Install OpenSSH server
+```text
+[x] Install OpenSSH server
+```
 
 Then I tabbed to select ...
+```text
+[Done]
+```
 
-\[Done\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 #### snaps
 
-At the Snaps (application-and-dependency bundles) screen, I simply
-tabbed to select ...
+At the Snaps (application-and-dependency bundles) screen, I simply tabbed to select ...
+```text
+[Done]
+```
 
-\[Done\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 Installation proceeded.
 
 Ultimately, installation took about fifteen minutes.
 
 Upon successful completion, I tabbed to select ...
+```text
+[Reboot Now]
+```
 
-\[Reboot Now\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 The system rebooted.
 
-Once the reboot process completed, at the console I logged on as user
-'maint' and verified that I could reach sites on the "public" network:
-
-`ping -c1 google.com`
+Once the reboot process completed, at the console I logged on as user 'maint' and verified that I could reach sites on the "public" network:
+```bash
+ping -c1 google.com`
+```
 
 'ping' output (example):
+```text
+PING google.com (142.251.33.110) 56(84) bytes of data.
+64 bytes from sea30s10-in-f14.1e100.net (142.251.33.110): icmp_seq=1 ttl=57 time=1.20 ms
+--- google.com ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 1.199/1.199/1.199/0.000 ms
+```
 
-    PING google.com (142.251.33.110) 56(84) bytes of data.
-    64 bytes from sea30s10-in-f14.1e100.net (142.251.33.110): icmp_seq=1 ttl=57 time=1.20 ms
-    --- google.com ping statistics ---
-    1 packets transmitted, 1 received, 0% packet loss, time 0ms
-    rtt min/avg/max/mdev = 1.199/1.199/1.199/0.000 ms
-
-Then I logged off, closed Virtual Machine Manager, and opened an SSH
-terminal in order to proceed with remaining setup steps.
+Then I logged off, closed Virtual Machine Manager, and opened an SSH terminal in order to proceed with remaining setup steps.
 
 ### enable firewall
 
 In the ssh terminal, I logged back on as user 'maint' ...
-
-`ssh -l maint sph-www0.hpc.sph.washington.edu`
+```bash
+ssh -l maint sph-www0.hpc.sph.washington.edu`
+```
 
 ... then I started a root shell:
-
-    sudo -i
+```bash
+sudo -i
+```
 
 I edited the ufw (Uncomplicated Firewall) configuration file:
-
-    cp -p /etc/default/ufw /var/tmp/
-
-    vi /etc/default/ufw
-
-    diff /var/tmp/ufw /etc/default/ufw
+```bash
+cp -p /etc/default/ufw /var/tmp/
+vi /etc/default/ufw
+diff /var/tmp/ufw /etc/default/ufw
+```
 
 'diff' output:
-
-    7c7
-    < IPV6=yes
-    ---
-    > IPV6=no
+```text
+7c7
+< IPV6=yes
+---
+> IPV6=no
+```
 
 I set ufw to allow ssh traffic ...
 

@@ -74,14 +74,12 @@ Then for "private" (non-routed) storage and compute IP address assignments, I na
 <https://networks.uw.edu/networks/dns/subnet/owner/uw/network/10.66.48.0/20>
 
 Note: For use on Biostat and SPH systems, this 4096-address UW-allocated subnet range is privately utilized as two /21 (2048-address) ranges:
-
 ```text
 10.66.48.0/21
 10.66.56.0/21
 ```
 
 I verified that corresponding \*.243 IP addresses were available, then I proceeded to create three pairs of public A and PTR records:
-
 ```text
 Public network: sph-www0.hpc.sph.washington.edu - 10.171.246.243
 Storage (aka "NFS") network: sph-sss0-s.hpc.sph.washington.edu - 10.66.54.243
@@ -91,7 +89,6 @@ Compute (aka "cluster") network: sph-www0-c.hpc.sph.washington.edu - 10.66.62.24
 After waiting a few minutes for the records to propagate, I verified.
 
 Forward lookup (output omitted):
-
 ```bash
 nslookup sph-www0.hpc.sph.washington.edu dns1.s.uw.edu
 nslookup sph-www0-s.hpc.sph.washington.edu dns1.s.uw.edu
@@ -99,7 +96,6 @@ nslookup sph-www0-c.hpc.sph.washington.edu dns1.s.uw.edu
 ```
 
 Reverse lookup (output omitted):
-
 ```bash
 nslookup 10.171.246.243 dns1.s.uw.edu
 nslookup 10.66.54.243 dns1.s.uw.edu
@@ -119,13 +115,11 @@ Previously, from the Ubuntu download site ...
 <https://ubuntu.com/download/server>
 
 ... the Ubuntu Server live ISO image file was downloaded:
-
 ```text
 ubuntu-24.04.1-live-server-amd64.iso
 ```
 
 It has been saved to an installation media storage directory on the hypervisor:
-
 ```text
 sph-infra0:/var/os-ISOs/
 ```
@@ -135,24 +129,22 @@ sph-infra0:/var/os-ISOs/
 I logged on to the hypervisor system as my admin user:
 
 Note: X forwarding must be enabled (with '-Y' option) in order to use the graphical virtual-machine utility in an upcoming step (VM configuration).
-
 ```bash
 ssh -Y -l sadm_rmoulton sph-www0.hpc.sph.washington.edu
 ```
 
 I identified my newly-generated X authorization cookie (last one in the
 list) for the system:
-
 ```bash
 xauth list | tail -1
 ```
 
 output:
-
-`sph-infra0.hpc.sph.washington.edu/unix:10  MIT-MAGIC-COOKIE-1  faa23f11ec41dc482e18c81d9aeaf7fa`
+```text
+sph-infra0.hpc.sph.washington.edu/unix:10  MIT-MAGIC-COOKIE-1  faa23f11ec41dc482e18c81d9aeaf7fa
+```
 
 I switched to root and added the cookie:
-
 ```bash
 sudo -i
 
@@ -167,21 +159,17 @@ Reference:
 [Ubuntu-24.04.sph-infra0#configure_bridges](Ubuntu-24.04.sph-infra0#configure_bridges "wikilink")
 
 I viewed current bridge assignments:
-
 ```bash
 grep "source bridge" /etc/libvirt/qemu/*.xml
 ```
 
 output:
-
-Note: On this new hypervisor system no VMs have been created yet.
-
 ```text
 grep: /etc/libvirt/qemu/*.xml: No such file or directory
 ```
+Note: On this new hypervisor system no VMs have been created yet.
 
 For this system, I will assign:
-
 ```text
 public: br0
 storage/compute: br1
@@ -190,13 +178,11 @@ storage/compute: br1
 ### configure virtual machine
 
 I launched the graphical virtual-machine utility:
-
 ```bash
 virt-manager &
 ```
 
 In the graphical "Virtual Machine Manager" window, with "localhost (QEMU)" selected, I clicked
-
 ```text
 [Create a new virtual machine]
 ```
@@ -204,19 +190,16 @@ In the graphical "Virtual Machine Manager" window, with "localhost (QEMU)" selec
 In the subsequent windows, I entered the following settings:
 
 In the "Create a new virtual machine Step 1 of 5" window
-
 ```text
 [x] Local install media (ISO image or CDROM)
 ```
 
 I clicked
-
 ```text
 [Forward]
 ```
 
 In the "Create a new virtual machine Step 2 of 5" window
-
 ```text
 Choose ISO or CDROM install media: /var/os-ISOs/ubuntu-24.04.1-live-server-amd64.iso
 [x] Automatically detect operating system based on install media
@@ -224,39 +207,33 @@ Choose the operating system you are installing: Ubuntu 24.04 LTS
 ```
 
 I clicked
-
 ```text
 [Forward]
 ```
 
 In the "Create a new virtual machine Step 3 of 5" window
-
 ```text
 Memory (RAM): 8192 MB
 CPUs: 2
 ```
 
 I clicked
-
 ```text
 [Forward]
 ```
 
 In the "Create a new virtual machine Step 4 of 5" window
-
 ```text
 [x] Enable storage for this virtual machine
 [x] Select or create custom storage:
 ```
 
 I clicked
-
 ```text
 [Manage...]
 ```
 
 In the pop-up locate-or-create storage window, in the left-hand panel I selected ...
-
 ```text
 guest_images
 ```
@@ -267,33 +244,28 @@ guest_images
 ```
 
 In the resulting create-storage-volume pop-up window, I entered ...
-
 ```text
 Name: sph-www0
 Format: qcow2
 Capacity: 100.0 GiB
 [x] Allocate entire volume now
-```text
+```
 
 ... and clicked
-
 ```text
 [Finish]
-```text
+```
 
 Back at the locate-or-create-storage window, with sph-www0.qcow2 auto-selected, I clicked
-
 ```text
 [Choose Volume]
 ```
 
 Back at the create-new-vm window, I clicked
-
 ```text
 [Forward]
 ```
 In the "Create a new virtual machine Step 5 of 5" window, a summary of installation settings was displayed, including an automatically-generated name:
-
 ```text
 Name: ubuntu24.04
 OS: Ubuntu 24.04
@@ -304,44 +276,36 @@ Storage: 100.0 GiB /guest_images/sph-www0.qcow2
 ```
 
 I changed the name:
-
 ```text
 Name: sph-www0
 ```
 
 I selected ...
-
 ```text
 [x] Customize configuration before install
 ```
 
 ... and in the "Network selection" section, from the drop-down network device list, I selected:
-
 ```text
 Virtual network 'br0' : Bridge network
 ```
 
 I clicked
-
 ```text
 [Finish]
 ```
 
 In the subsequent "sph-www0 on QEMU/KVM" window, below the left-hand panel, I clicked
-
 ```text
 [Add Hardware]
 ```
 
 in the left-hand menu I selected
-
 ```text
 Network
 ```
 
-
 in the right-hand window
-
 ```text
 Network source: Virtual network 'br1' : Bridge network
 MAC address: \[x\] 52:54:00:98:2e:1e
@@ -349,25 +313,21 @@ Device model: virtio
 ```
 
 I clicked ...
-
 ```text
 [Finish]
 ```
 
 ... then in the left-hand panel, I selected "Boot Options". In the right-hand panel, I selected:
-
 ```text
 [x] Start virtual machine on host boot up
 ```
 
 I clicked
-
 ```text
 [Apply]
 ```
 
 I clicked
-
 ```text
 [Begin Installation\]
 ```
@@ -379,19 +339,16 @@ The interactive Ubuntu Server installation utility loaded. I entered settings as
 #### language
 
 At the Language screen, I selected ...
-
 ```text
 English
 ```
 
 ... and hit
-
 ```text
 [Enter]
 ```
 
 At the Keyboard screen, I left the default settings unchanged:
-
 ```text
 Layout: English (US)
 Variant: English (US)
@@ -399,13 +356,11 @@ Variant: English (US)
 
 I tabbed to move to the bottom of the screen and select
 ...
-
 ```text
 [Done]
 ```
 
 ... then I hit
-
 ```text
 [Enter]
 ```
@@ -413,19 +368,16 @@ I tabbed to move to the bottom of the screen and select
 #### type
 
 At the type-of-installation screen, I selected ...
-
 ```text
 Ubuntu Server
 ```
 
 I tabbed to move to the bottom of the screen and select ...
-
 ```text
 [Done]
 ```
 
 ... then I hit
-
 ```text
 [Enter]
 ```
@@ -433,37 +385,31 @@ I tabbed to move to the bottom of the screen and select ...
 #### network connections
 
 At the network connections screen, I tabbed to select ...
-
 ```text
 [enp1s0]
 ```
 
 ... and hit
-
 ```text
 [Enter]
 ```
 
 In the drop-down menu, I selected ...
-
 ```text
 Edit IPv4
 ```
 
 ... and hit
-
 ```text
 [enter]
 ```
 
 In the Method drop-down menu, I selected ...
-
 ```text
 Manual
 ```
 
 ... then I entered:
-
 ```text
 Subnet: 10.171.246.128/25
 Address: 10.171.246.243
@@ -473,49 +419,41 @@ Search Domains: hpc.sph.washington.edu, sph.washington.edu
 ```
 
 I tabbed to select ...
-
 ```text
 [Save]
 ```
 
 ... and hit
-
 ```text
 [Enter]
 ```
 
 Back at the network connections screen, I tabbed to select ...
-
 ```text
 [enp2s0]
 ```
 
 ... and hit
-
 ```text
 [Enter]
 ```
 
 In the drop-down menu, I selected ...
-
 ```text
 Edit IPv4
 ```
 
 ... and hit
-
 ```text
 [enter]
 ```
 
 In the Method drop-down menu, I selected ...
-
 ```text
 Manual
 ```
 
 ... then I entered:
-
 ```text
 Subnet: 10.66.48.0/21
 Address: 10.66.54.243
@@ -525,25 +463,21 @@ Search Domains: <blank>
 ```
 
 I tabbed to select ...
-
 ```text
 [Save]
 ```
 
 ... and hit
-
 ```text
 [Enter]
 ```
 
 Upon completion I tabbed to select ...
-
 ```text
 [Done]
 ```
 
 ... and hit
-
 ```text
 [Enter]
 ```

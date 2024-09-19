@@ -930,26 +930,26 @@ cat /etc/netplan/50-cloud-init.yaml
 ```
 
 I applied the change:
-
-    netplan apply
-
-    ip a
+```bash
+netplan apply
+ip a
+```
 
 'ip' output:
-
-    1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+```text
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
         link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
         inet 127.0.0.1/8 scope host lo
            valid_lft forever preferred_lft forever
         inet6 ::1/128 scope host noprefixroute
            valid_lft forever preferred_lft forever
-    2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
         link/ether 52:54:00:61:d4:7d brd ff:ff:ff:ff:ff:ff
         inet 10.171.246.243/25 brd 10.171.246.255 scope global enp1s0
            valid_lft forever preferred_lft forever
         inet6 fe80::5054:ff:fe61:d47d/64 scope link
            valid_lft forever preferred_lft forever
-    3: enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+3: enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
         link/ether 52:54:00:98:2e:1e brd ff:ff:ff:ff:ff:ff
         inet 10.66.54.243/21 brd 10.66.55.255 scope global enp2s0
            valid_lft forever preferred_lft forever
@@ -957,182 +957,198 @@ I applied the change:
            valid_lft forever preferred_lft forever
         inet6 fe80::5054:ff:fe98:2e1e/64 scope link
            valid_lft forever preferred_lft forever
+```
 
 I verified that DNS name resolution was working ...
-
-`host sph-login0-c`
-
-output:
-
-`sph-login0-c.hpc.sph.washington.edu has address 10.66.62.240`
-
-... and verified that the host was reachable at that 'compute' IP
-address:
-
-`ping -c1 sph-login0-c`
+```bash
+host sph-login0-c
+```
 
 output:
+```bash
+sph-login0-c.hpc.sph.washington.edu has address 10.66.62.240
+```
 
-    PING sph-login0-c.hpc.sph.washington.edu (10.66.62.240) 56(84) bytes of data.
-    64 bytes from sph-login0-c.hpc.sph.washington.edu (10.66.62.240): icmp_seq=1 ttl=64 time=0.707 ms
-    --- sph-login0-c.hpc.sph.washington.edu ping statistics ---
-    1 packets transmitted, 1 received, 0% packet loss, time 0ms
-    rtt min/avg/max/mdev = 0.707/0.707/0.707/0.000 ms
+... and verified that the host was reachable at that 'compute' IP address:
+```bash
+ping -c1 sph-login0-c`
+```
+
+output:
+```text
+PING sph-login0-c.hpc.sph.washington.edu (10.66.62.240) 56(84) bytes of data.
+64 bytes from sph-login0-c.hpc.sph.washington.edu (10.66.62.240): icmp_seq=1 ttl=64 time=0.707 ms
+--- sph-login0-c.hpc.sph.washington.edu ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.707/0.707/0.707/0.000 ms
+```
 
 ### update system
 
 I updated the system as follows.
 
 I ran 'apt update' ...
-
-    apt update
-    < output snipped >
+```bash
+apt update
+```
 
 ... then I ran 'apt upgrade':
+```bash
+apt -y upgrade
+```
 
-`apt -y upgrade` `< output snipped >`
 
 Upon completion I rebooted the system:
-
-    reboot
+```bash
+reboot
+```
 
 ### install system utilities
 
 After the reboot, I logged back on and became root again ...
-
-`sudo -i`
+```bash
+sudo -i
+```
 
 ... and installed additional packages.
+```bash
+apt -y install vim wget lm-sensors smartmontools xauth xterm \
+adwaita-icon-theme-full ldap-utils tree mailutils net-tools \
+logwatch unzip tcsh traceroute whois nfs-common cifs-utils \
+links autofs rcs acct chrony rename fail2ban
+```
 
-    apt -y install vim wget lm-sensors smartmontools xauth xterm \
-    adwaita-icon-theme-full ldap-utils tree mailutils net-tools \
-    logwatch unzip tcsh traceroute whois nfs-common cifs-utils \
-    links autofs rcs acct chrony rename fail2ban
-    < output snipped >
+For the 'postfix' package (a 'mailutils' dependency), an interactive package-configuration utility was automatically launched.
 
-For the 'postfix' package (a 'mailutils' dependency), an interactive
-package-configuration utility was automatically launched.
-
-At postfix-configuration screen I arrowed down to select ...
-
+At the postfix-configuration screen I arrowed down to select ...
+```text
 No configuration
+```
 
 ... then I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-The interactive installation utility closed and package installation
-proceeded to completion.
+The interactive installation utility closed and package installation proceeded to completion.
 
 ### configure fail2ban
 
 I configured fail2ban as follows.
 
 I noted that one jail was enabled by default:
-
-`fail2ban-client status`
+```bash
+fail2ban-client status
+```
 
 output:
+```text
+Status
+|- Number of jail:  1
+`- Jail list:   sshd
+```
 
-    Status
-    |- Number of jail:  1
-    `- Jail list:   sshd
+Note: The sshd jail is enabled by means of the defaults-debian configuration file in the jail.d directory:
+```bash
+cat jail.d/defaults-debian.conf`
+```
 
-Note: The sshd jail is enabled by means of the defaults-debian
-configuration file in the jail.d directory:
+output:
+```text
+[sshd]
+enabled = true
+```
 
-`cat jail.d/defaults-debian.conf`
-
-'cat' output:
-
-    [sshd]
-    enabled = true
-
-I created a 'jail.local' configuration file, based on the jail.conf
-file, but with blank lines and commented-out lines stripped:
-
-    cd /etc/fail2ban/
-    egrep -v '^\s*(#|$)' jail.conf > jail.local
+I created a 'jail.local' configuration file, based on the jail.conf file, but with blank lines and commented-out lines stripped:
+```bash
+cd /etc/fail2ban/
+egrep -v '^\s*(#|$)' jail.conf > jail.local
+```bash
 
 After setting aside a copy, I edited the file and viewed the changes:
-
-    cp -p jail.local /var/tmp/
-
-    vi jail.local
-
-    diff /var/tmp/jail.local jail.local
+```bash
+cp -p jail.local /var/tmp/
+vi jail.local
+diff /var/tmp/jail.local jail.local
+```
 
 'diff' output:
-
-    16c16,17
-    < sender = root@<fq-hostname>
-    ---
-    > sender = biosys@uw.edu
-    > sendername = "Fail2Ban sph-www0"
-    22,23c23
-    < banaction = iptables-multiport
-    < banaction_allports = iptables-allports
-    ---
-    > banaction = ufw
-    26c26
-    <             %(mta)s-whois[sender="%(sender)s", dest="%(destemail)s", protocol="%(protocol)s", chain="%(chain)s"]
-    ---
-    >             %(mta)s-whois[name=%(__name__)s, sender="%(sender)s", sendername="%(sendername)s", dest="%(destemail)s", protocol="%(protocol)s", chain="%(chain)s"]
-    28c28
-    <              %(mta)s-whois-lines[sender="%(sender)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
-    ---
-    >              %(mta)s-whois-lines[name=%(__name__)s, sender="%(sender)s", sendername="%(sendername)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
-    32c32
-    <                 %(mta)s-whois-lines[sender="%(sender)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
-    ---
-    >                 %(mta)s-whois-lines[name=%(__name__)s, sender="%(sender)s", sendername="%(sendername)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
-    39a40
-    > ignoreip  = 127.0.0.1/8
+```text
+16c16,17
+< sender = root@<fq-hostname>
+---
+> sender = biosys@uw.edu
+> sendername = "Fail2Ban sph-www0"
+22,23c23
+< banaction = iptables-multiport
+< banaction_allports = iptables-allports
+---
+> banaction = ufw
+26c26
+<             %(mta)s-whois[sender="%(sender)s", dest="%(destemail)s", protocol="%(protocol)s", chain="%(chain)s"]
+---
+>             %(mta)s-whois[name=%(__name__)s, sender="%(sender)s", sendername="%(sendername)s", dest="%(destemail)s", protocol="%(protocol)s", chain="%(chain)s"]
+28c28
+<              %(mta)s-whois-lines[sender="%(sender)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
+---
+>              %(mta)s-whois-lines[name=%(__name__)s, sender="%(sender)s", sendername="%(sendername)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
+32c32
+<                 %(mta)s-whois-lines[sender="%(sender)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
+---
+>                 %(mta)s-whois-lines[name=%(__name__)s, sender="%(sender)s", sendername="%(sendername)s", dest="%(destemail)s", logpath="%(logpath)s", chain="%(chain)s"]
+39a40
+> ignoreip  = 127.0.0.1/8
+```
 
 I restarted fail2ban and verified the configuration:
-
-    cd
-
-    systemctl restart fail2ban
-
-    fail2ban-client status
+```bash
+cd
+systemctl restart fail2ban
+fail2ban-client status
+```
 
 'fail2ban-client' output:
-
-    Status
+```text
+Status
     |- Number of jail:  1
     `- Jail list:   sshd
+```
 
 I viewed sshd jail status:
-
-`fail2ban-client status sshd`
+```bash
+fail2ban-client status sshd
+```
 
 output:
-
-    Status for the jail: sshd
-    |- Filter
-    |  |- Currently failed: 0
-    |  |- Total failed: 0
-    |  `- File list:    /var/log/auth.log
+```bash
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed: 0
+|  |- Total failed: 0
+|  `- File list:    /var/log/auth.log
     `- Actions
-       |- Currently banned: 0
-       |- Total banned: 0
-       `- Banned IP list:
+   |- Currently banned: 0
+   |- Total banned: 0
+   `- Banned IP list:
+```
 
 Note: Additional jails may be enabled later.
 
 ### configure time sync
 
 I updated the timezone:
-
-    timedatectl set-timezone America/Los_Angeles
-
-    timedatectl status
+```bash
+timedatectl set-timezone America/Los_Angeles
+timedatectl status
+```
 
 output:
-
+```text
                    Local time: Fri 2024-09-06 16:03:33 PDT
                Universal time: Fri 2024-09-06 23:03:33 UTC
                      RTC time: Fri 2024-09-06 23:03:33
@@ -1140,224 +1156,256 @@ output:
     System clock synchronized: yes
                   NTP service: active
               RTC in local TZ: no
+```
 
-The network time protocol daemon 'chrony' was installed previously. I
-viewed its explicitly-set configuration options, for the record:
-
-`egrep -v '^\s*(#|$)' /etc/chrony/chrony.conf`
+The network time protocol daemon 'chrony' was installed previously. I viewed its explicitly-set configuration options, for the record:
+```bash
+egrep -v '^\s*(#|$)' /etc/chrony/chrony.conf
+```
 
 output:
-
-    confdir /etc/chrony/conf.d
-    pool ntp.ubuntu.com        iburst maxsources 4
-    pool 0.ubuntu.pool.ntp.org iburst maxsources 1
-    pool 1.ubuntu.pool.ntp.org iburst maxsources 1
-    pool 2.ubuntu.pool.ntp.org iburst maxsources 2
-    sourcedir /run/chrony-dhcp
-    sourcedir /etc/chrony/sources.d
-    keyfile /etc/chrony/chrony.keys
-    driftfile /var/lib/chrony/chrony.drift
-    ntsdumpdir /var/lib/chrony
-    logdir /var/log/chrony
-    maxupdateskew 100.0
-    rtcsync
-    makestep 1 3
-    leapsectz right/UTC
+```text
+confdir /etc/chrony/conf.d
+pool ntp.ubuntu.com        iburst maxsources 4
+pool 0.ubuntu.pool.ntp.org iburst maxsources 1
+pool 1.ubuntu.pool.ntp.org iburst maxsources 1
+pool 2.ubuntu.pool.ntp.org iburst maxsources 2
+sourcedir /run/chrony-dhcp
+sourcedir /etc/chrony/sources.d
+keyfile /etc/chrony/chrony.keys
+driftfile /var/lib/chrony/chrony.drift
+ntsdumpdir /var/lib/chrony
+logdir /var/log/chrony
+maxupdateskew 100.0
+rtcsync
+makestep 1 3
+leapsectz right/UTC
+```
 
 ### set up postfix
 
-With Postfix installed (in a previous step), I re-ran the
-package-configuration utility:
-
-`dpkg-reconfigure postfix` `< output snipped >`
+With Postfix installed (in a previous step), I re-ran the package-configuration utility:
+```bash
+dpkg-reconfigure postfix
+```
 
 At the configuration-type screen I arrowed down to select ...
-
+```text
 Internet Site
+```
 
 ... then I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```bash
 
-\[Ok\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 At the next screen, I left the fully-qualified host name unchanged:
-
+```text
 System mail name: sph-www0.hpc.sph.washington.edu
+```
 
 ... then I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
-
-... and hit \[Enter\]
+... and hit
+```text
+[Enter]
+```
 
 At the next screen, I entered the root mail alias:
-
+```text
 Root and postmaster mail recipient: bstatsys@uw.edu
+```
 
 ... then I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-At the next screen, I noted that default accept-for-delivery
-destinations were automatically set:
-
+At the next screen, I noted that default accept-for-delivery destinations were automatically set:
+```text
 Other domains to accept mail for (blank for none):
-
-\$myhostname, sph-infra0.hpc.sph.washington.edu,
-localhost.hpc.sph.washington.edu, , localhost
+$myhostname, sph-infra0.hpc.sph.washington.edu, localhost.hpc.sph.washington.edu, , localhost
+```
 
 I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-At the next screen, I noted that force-synchronous-updates was disabled
-by default:
-
+At the next screen, I noted that force-synchronous-updates was disabled by default:
+```text
 Force synchronous updates on mail queue?
-
 Yes
+[No]
+```
 
-\[No\]
+I hit
+```text
+[Enter]
+```
 
-I hit \[Enter\]
-
-At the next screen, I noted that default network blocks were
-automatically set:
-
-Local networks: 127.0.0.0/8 \[::ffff:127.0.0.0\]/104 \[::1\]/128
+At the next screen, I noted that default network blocks were automatically set:
+```text
+Local networks: 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+```
 
 I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-At the next screen, I noted that default mailbox size was automatically
-set to 'no limit':
-
+At the next screen, I noted that default mailbox size was automatically set to 'no limit':
+```text
 Mailbox size limit: 0
+```
 
 I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-At the next screen, I noted that the address extension character was set
-to '+':
-
+At the next screen, I noted that the address extension character was set to '+':
+```text
 Local address extension character: +
+```
 
 In order to disable address extensions I deleted the '+' symbol.
 
 Then I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-At the next screen, I noted that all network protocols were enabled by
-default:
-
+At the next screen, I noted that all network protocols were enabled by default:
+```text
 Internet protocols to use:
-
-\[all\]
-
+[all]
 ipv6
-
 ipv4
+```
 
 I tabbed to the bottom of the screen to select ...
+```text
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```text
+[Enter]
+```
 
-... and hit \[Enter\]
-
-At this point, the interactive package-configuration utility closed, and
-configuration completed.
+At this point, the interactive package-configuration utility closed, and configuration completed.
 
 I updated /etc/aliases ...
-
-    cd /etc/
-
-    cp -p aliases aliases.release
-
-    vi aliases
-
-    cat aliases
+```bash
+cd /etc/
+cp -p aliases aliases.release
+vi aliases
+cat aliases
+```
 
 'cat' output:
-
-    # See man 5 aliases for format
-    postmaster:    root
-    servermon-notify:    root
-    root:    bstatsys@uw.edu
+```text
+# See man 5 aliases for format
+postmaster:    root
+servermon-notify:    root
+root:    bstatsys@uw.edu
+```
 
 I reinitialized the alias database:
-
-`newaliases`
+```bash
+newaliases
+```
 
 I enabled SASL-secured mail relay as follows.
-
-    cd /etc/postfix/
-
-    cp -p main.cf main.cf.release
-
-    vi main.cf
-
-    diff main.cf.release main.cf
+```bash
+cd /etc/postfix/
+cp -p main.cf main.cf.release
+vi main.cf
+diff main.cf.release main.cf
+```
 
 'diff' output:
-
-    42c42,48
-    < relayhost =
-    ---
-    > relayhost = [smtp.washington.edu]
-    > smtp_sasl_auth_enable = yes
-    > smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
-    > smtp_sasl_security_options = noanonymous
-    > smtp_tls_CApath = /etc/ssl/certs
-    > smtp_use_tls = yes
-    > smtp_sasl_mechanism_filter = plain, login
+```bash
+42c42,48
+< relayhost =
+---
+> relayhost = [smtp.washington.edu]
+> smtp_sasl_auth_enable = yes
+> smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
+> smtp_sasl_security_options = noanonymous
+> smtp_tls_CApath = /etc/ssl/certs
+> smtp_use_tls = yes
+> smtp_sasl_mechanism_filter = plain, login
 
 I created the SASL password file:
-
-    vi /etc/postfix/sasl_passwd
-
-    cat /etc/postfix/sasl_passwd
+```bash
+vi /etc/postfix/sasl_passwd
+cat /etc/postfix/sasl_passwd
+```bash
 
 'cat' output:
-
-    [smtp.washington.edu] biostatsmtp:<-actual pw from keepass->
+```text
+[smtp.washington.edu] biostatsmtp:<-actual pw from keepass->
+```
 
 I adjusted the password file permissions:
-
-`chmod 0600 /etc/postfix/sasl_passwd`
+```bash
+chmod 0600 /etc/postfix/sasl_passwd
+```
 
 I created a postfix lookup table:
-
-`postmap /etc/postfix/sasl_passwd`
+```bash
+postmap /etc/postfix/sasl_passwd
+```
 
 I checked postfix file/directory ownership and permissions:
-
-    cd
-
-    postfix check
-    < no output >
+```bash
+cd
+postfix check
+```
 
 I restarted postfix and checked its status:
-
-    systemctl restart postfix
-
-    systemctl status postfix
+```bash
+systemctl restart postfix
+systemctl status postfix
+```
 
 'systemctl status' output:
-
+```text
     ● postfix.service - Postfix Mail Transport Agent
          Loaded: loaded (/usr/lib/systemd/system/postfix.service; enabled; preset: enabled)
          Active: active (exited) since Mon 2024-09-09 09:45:23 PDT; 17ms ago
@@ -1368,11 +1416,13 @@ I restarted postfix and checked its status:
 
     Sep 09 09:45:23 sph-www0.hpc.sph.washington.edu systemd[1]: Starting postfix.service - Postfix Mail Transport Agent...
     Sep 09 09:45:23 sph-www0.hpc.sph.washington.edu systemd[1]: Finished postfix.service - Postfix Mail Transport Agent.
+```
 
 I tested mail delivery:
-
-    hostname=`hostname`
-    echo "test" | mail -s "test e-mail on $hostname" root
+```bash
+hostname=`hostname`
+echo "test" | mail -s "test e-mail on $hostname" root
+```
 
 The message was delivered as expected.
 
@@ -1380,31 +1430,21 @@ The message was delivered as expected.
 
 \- n/a -- this system doesn't have a scratch directory -
 
-For the scratch directory, I set sticky-bit permissions:
-
-    cd
-
-    chmod 1777 /scratch
-
-    ls -ld /scratch
-
-'ls' output:
-
 ### modify motd
 
 I created a message-of-the-day file:
-
-    cd
-
-    hostname >> /etc/motd
-    echo "------------------------" >> /etc/motd
-
-    cat /etc/motd
+```bash
+cd
+hostname >> /etc/motd
+echo "------------------------" >> /etc/motd
+cat /etc/motd
+```
 
 'cat' output:
-
-    sph-www0.hpc.sph.washington.edu
-    ------------------------
+```text
+sph-www0.hpc.sph.washington.edu
+------------------------
+```
 
 Then I disabled the dynamic motd as follows.
 
@@ -1412,70 +1452,73 @@ Reference:
 <https://raymii.org/s/tutorials/Disable_dynamic_motd_and_motd_news_spam_on_Ubuntu_18.04.html#toc_4>
 
 I made a copy of the sshd pluggable-auth-module file:
-
-`cp -p /etc/pam.d/sshd /var/tmp/`
+```bash
+cp -p /etc/pam.d/sshd /var/tmp/
+```
 
 I edited the original and reviewed the changes:
-
-    vi /etc/pam.d/sshd
-
-    diff /var/tmp/sshd /etc/pam.d/sshd
+```bash
+vi /etc/pam.d/sshd
+diff /var/tmp/sshd /etc/pam.d/sshd
+```
 
 'diff' output:
+```bash
+33,34c33,35
+< session    optional     pam_motd.so  motd=/run/motd.dynamic
+< session    optional     pam_motd.so noupdate
+---
+> session    optional     pam_motd.so  motd=/etc/motd
+> #session    optional     pam_motd.so  motd=/run/motd.dynamic
+> #session    optional     pam_motd.so noupdate
+37c38
+< session    optional     pam_mail.so standard noenv # [1]
+---
+> #session    optional     pam_mail.so standard noenv # [1]
+```
 
-    33,34c33,35
-    < session    optional     pam_motd.so  motd=/run/motd.dynamic
-    < session    optional     pam_motd.so noupdate
-    ---
-    > session    optional     pam_motd.so  motd=/etc/motd
-    > #session    optional     pam_motd.so  motd=/run/motd.dynamic
-    > #session    optional     pam_motd.so noupdate
-    37c38
-    < session    optional     pam_mail.so standard noenv # [1]
-    ---
-    > #session    optional     pam_mail.so standard noenv # [1]
-
-Note: I also disabled the mailbox-status message (by commenting out the
-pam_mail.so directive).
+Note: I also disabled the mailbox-status message (by commenting out the pam_mail.so directive).
 
 To verify, I did a new login:
-
-    ssh -l maint sph-www0.hpc.sph.washington.edu
+```bash
+ssh -l maint sph-www0.hpc.sph.washington.edu
+```
 
 'ssh' output:
-
-    maint@sph-www0.hpc.sph.washington.edu's password:
-    sph-www0.hpc.sph.washington.edu
-    ------------------------
-    Last login: Mon Sep  9 09:31:59 2024 from 10.104.148.119
+```text
+maint@sph-www0.hpc.sph.washington.edu's password:
+sph-www0.hpc.sph.washington.edu
+------------------------
+Last login: Mon Sep  9 09:31:59 2024 from 10.104.148.119
+```
 
 I logged out.
-
-`exit`
+```bash
+exit
+```
 
 ### configure rsyslog
 
-Rsyslog daemon was installed and automatically enabled previously. I
-updated its configuration in order to disable the daily email reports.
-
-    cp -p /etc/cron.daily/00logwatch /var/tmp/
-    vi /etc/cron.daily/00logwatch
-    diff /var/tmp/00logwatch /etc/cron.daily/00logwatch
+Rsyslog daemon was installed and automatically enabled previously. I updated its configuration in order to disable the daily email reports.
+```bash
+cp -p /etc/cron.daily/00logwatch /var/tmp/
+vi /etc/cron.daily/00logwatch
+diff /var/tmp/00logwatch /etc/cron.daily/00logwatch
+```
 
 'diff' output:
+```text
+7c7
+< /usr/sbin/logwatch --output mail
+---
+> /usr/sbin/logwatch --output file --filename /tmp/logwatch
+```
 
-     7c7
-    < /usr/sbin/logwatch --output mail
-    ---
-    > /usr/sbin/logwatch --output file --filename /tmp/logwatch
-
-(It's likely that log events will be redirected/monitored in some other
-manner.)
+(It's likely that log events will be redirected/monitored in some other manner.)
 
 ### install splunkforwarder
 
-\- n/a -- an alternative log-aggregating solution will likely be
-utilized in this case -
+\- n/a -- an alternative log-aggregating solution will likely be utilized in this case -
 
 ### join netid domain
 

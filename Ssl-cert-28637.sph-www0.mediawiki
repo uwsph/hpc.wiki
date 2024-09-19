@@ -28,6 +28,7 @@ rsync -a /etc/ssl/apache sph-www0:/etc/ssl/
 Back on this system, I viewed the cert files:
  tree -a /etc/ssl/apache
 
+output:
 <pre>
 /etc/ssl/apache
 ├── certs

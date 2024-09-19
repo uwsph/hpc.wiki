@@ -1526,120 +1526,121 @@ I joined the system to the netid domain as follows.
 
 #### pre-create account
 
-I logged on to a Windows admin server (biostat-vienna) with my sadm
-account, launched an administrative powershell session, and pre-created
-the netid account and desired SPNs:
-
-    import-module activedirectory
-
-    C:\bite\New-UWWIComputer -computerName "sph-www0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
-
-    setspn -S HOST/sph-www0.hpc.sph.washington.edu sph-www0
-
-    setspn -S nfs/sph-www0.hpc.sph.washington.edu sph-www0
-
-    setspn -l sph-www0
-
-    exit
+I logged on to a Windows admin server (biostat-vienna) with my sadm account, launched an administrative powershell session, and pre-created the netid account and desired SPNs:
+```powershell
+import-module activedirectory
+C:\bite\New-UWWIComputer -computerName "sph-www0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
+setspn -S HOST/sph-www0.hpc.sph.washington.edu sph-www0
+setspn -S nfs/sph-www0.hpc.sph.washington.edu sph-www0
+setspn -l sph-www0
+exit
+```
 
 powershell input and output:
+```
+PS C:\Windows\system32> import-module activedirectory
 
-    PS C:\Windows\system32> import-module activedirectory
+PS C:\Windows\system32> c:\bite\new-uwwicomputer -computername "sph-www0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
+New computer objected created for sph-www0
 
-    PS C:\Windows\system32> c:\bite\new-uwwicomputer -computername "sph-www0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
-    New computer objected created for sph-www0
+PS C:\Windows\system32> setspn -S HOST/sph-www0.hpc.sph.washington.edu sph-www0
+Checking domain DC=netid,DC=washington,DC=edu
+Registering ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
+        HOST/sph-www0.hpc.sph.washington.edu
+Updated object
 
-    PS C:\Windows\system32> setspn -S HOST/sph-www0.hpc.sph.washington.edu sph-www0
-    Checking domain DC=netid,DC=washington,DC=edu
-    Registering ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
-            HOST/sph-www0.hpc.sph.washington.edu
-    Updated object
+PS C:\Windows\system32> setspn -S nfs/sph-www0.hpc.sph.washington.edu sph-www0
+Checking domain DC=netid,DC=washington,DC=edu
+Registering ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
+        nfs/sph-www0.hpc.sph.washington.edu
+Updated object
 
-    PS C:\Windows\system32> setspn -S nfs/sph-www0.hpc.sph.washington.edu sph-www0
-    Checking domain DC=netid,DC=washington,DC=edu
-    Registering ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
-            nfs/sph-www0.hpc.sph.washington.edu
-    Updated object
+PS C:\Windows\system32> setspn -l sph-www0
+Registered ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu:
+        nfs/sph-www0.hpc.sph.washington.edu
+        HOST/sph-www0.hpc.sph.washington.edu
 
-    PS C:\Windows\system32> setspn -l sph-www0
-    Registered ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu:
-            nfs/sph-www0.hpc.sph.washington.edu
-            HOST/sph-www0.hpc.sph.washington.edu
-
-    PS C:\Windows\system32> exit
+PS C:\Windows\system32> exit
+```
 
 #### install auth packages
 
 I installed required packages:
+```bash
+apt -y install realmd libnss-sss libpam-sss sssd sssd-tools \
+adcli samba-common-bin oddjob oddjob-mkhomedir packagekit krb5-user
+```
 
-    apt -y install realmd libnss-sss libpam-sss sssd sssd-tools \
-    adcli samba-common-bin oddjob oddjob-mkhomedir packagekit krb5-user
-    < output snipped >
+In the course of installation, an interactive package-configuration utility was automatically launched.
 
-In the course of installation, an interactive package-configuration
-utility was automatically launched.
-
-At the domain-realm screen, I left the default setting unchanged (for
-the moment) ...
-
+At the domain-realm screen, I left the default setting unchanged (for the moment) ...
+```
 Default Kerberos version 5 realm: HPC.SPH.WASHINGTON.EDU
+```
 
 ... then I tabbed to the bottom of the screen to select ...
+```
+[Ok]
+```
+... and hit
+```
+[Enter]
+```
 
-\[Ok\]
-
-... and hit \[Enter\]
-
-At the kerberos-server screen, I left the default setting blank (for the
-moment) ...
-
-Kerberos servers for your realm: \< blank \>
-
-... then I tabbed to the bottom of the screen to select ...
-
-\[Ok\]
-
-... and hit \[Enter\]
-
-At the admin-server screen, I left the default setting blank (for the
-moment) ...
-
-Administrative server for your Kerberos realm: \< blank \>
+At the kerberos-server screen, I left the default setting blank (for the moment) ...
+```
+Kerberos servers for your realm: < blank >
+```
 
 ... then I tabbed to the bottom of the screen to select ...
+```
+[Ok]
+```
 
-\[Ok\]
+... and hit
+```
+[Enter]
+```
 
-... and hit \[Enter\]
+At the admin-server screen, I left the default setting blank (for the moment) ...
+```Administrative server for your Kerberos realm: < blank >
+```
 
-The interactive installation utility closed and package installation
-proceeded to completion.
+... then I tabbed to the bottom of the screen to select ...
+```
+[Ok]
+```
+... and hit
+```
+[Enter]
+```
+
+The interactive installation utility closed and package installation proceeded to completion.
 
 #### create domain users group
 
-In netid domain 'Domain Users' is set as all users' primary group, but
-sssd is unable to enumerate members of that group, so a corresponding
-local group with the same gidNumber needs to be created. I created the
-group:
-
-    addgroup --gid 147849729 domain_users
-
-    getent group 147849729
+In netid domain 'Domain Users' is set as all users' primary group, but sssd is unable to enumerate members of that group, so a corresponding local group with the same gidNumber needs to be created. I created the group:
+```bash
+addgroup --gid 147849729 domain_users
+getent group 147849729
+```
 
 'getent' output:
-
-`domain_users:x:147849729:`
+```
+domain_users:x:147849729:
+```
 
 #### join domain
 
 I proceeded to join the netid domain as follows.
 
 I verified that the domain could be found:
-
-`realm discover netid.washington.edu`
+```bash
+realm discover netid.washington.edu
+```
 
 output:
-
+```
     netid.washington.edu
       type: kerberos
       realm-name: NETID.WASHINGTON.EDU
@@ -1653,22 +1654,20 @@ output:
       required-package: libpam-sss
       required-package: adcli
       required-package: samba-common-bin
+```
 
-Using my sadm\_ account, I joined the domain, entering the appropriate
-password at the prompt:
+Using my sadm\_ account, I joined the domain, entering the appropriate password at the prompt:
+```bash
+realm join -U sadm_rmoulton netid.washington.edu
+```
 
-    realm join -U sadm_rmoulton netid.washington.edu
-
-I verified that the domain was joined successfully, noting the line ...
-
-configured: kerberos-member
-
-... in the command output:
-
-`realm discover netid.washington.edu`
+I verified that the domain was joined successfully, noting the 'kerberos-member' line in the command output.
+```bash
+realm discover netid.washington.edu`
+```
 
 output:
-
+```
     netid.washington.edu
       type: kerberos
       realm-name: NETID.WASHINGTON.EDU
@@ -1684,113 +1683,109 @@ output:
       required-package: samba-common-bin
       login-formats: %U@netid.washington.edu
       login-policy: allow-realm-logins
+```
 
 #### adjust sssd config
 
 I updated the sssd configuration as follows.
-
-    cd /etc/sssd/
-
-    cp -p sssd.conf sssd.conf.orig
-
-    vi sssd.conf
-
-    cat sssd.conf
+```bash
+cd /etc/sssd/
+cp -p sssd.conf sssd.conf.orig
+vi sssd.conf
+cat sssd.conf
+```
 
 'cat' output:
+```
+[sssd]
+domains = netid.washington.edu
+config_file_version = 2
+services = nss, pam
+implicit_pac_responder = false
 
-    [sssd]
-    domains = netid.washington.edu
-    config_file_version = 2
-    services = nss, pam
-    implicit_pac_responder = false
+[domain/netid.washington.edu]
+default_shell = /bin/bash
+krb5_store_password_if_offline = True
+cache_credentials = True
+krb5_realm = NETID.WASHINGTON.EDU
+realmd_tags = manages-system joined-with-adcli
+id_provider = ad
+fallback_homedir = /home/users/%u
+ad_domain = netid.washington.edu
+use_fully_qualified_names = False
+ldap_id_mapping = False
+access_provider = simple
+override_homedir = /home/users/%u
 
-    [domain/netid.washington.edu]
-    default_shell = /bin/bash
-    krb5_store_password_if_offline = True
-    cache_credentials = True
-    krb5_realm = NETID.WASHINGTON.EDU
-    realmd_tags = manages-system joined-with-adcli
-    id_provider = ad
-    fallback_homedir = /home/users/%u
-    ad_domain = netid.washington.edu
-    use_fully_qualified_names = False
-    ldap_id_mapping = False
-    access_provider = simple
-    override_homedir = /home/users/%u
+# disable gpo access controls
+ad_gpo_access_control = disabled
 
-    # disable gpo access controls
-    ad_gpo_access_control = disabled
+# renew tickets automatically every 600 seconds for 90 days
+krb5_renewable_lifetime = 90d
+krb5_renew_interval = 600
 
-    # renew tickets automatically every 600 seconds for 90 days
-    krb5_renewable_lifetime = 90d
-    krb5_renew_interval = 600
+# Domain Users isn't readable so force it here
+override_gid = 147849729
 
-    # Domain Users isn't readable so force it here
-    override_gid = 147849729
+# group search
+ldap_group_search_base = OU=Standard,OU=GDS,OU=Groups,DC=netid,DC=washington,DC=edu?sub?(cn=uw_sph_hpc_*)
+ldap_use_tokengroups = False
+ldap_group_nesting_level = 2
 
-    # group search
-    ldap_group_search_base = OU=Standard,OU=GDS,OU=Groups,DC=netid,DC=washington,DC=edu?sub?(cn=uw_sph_hpc_*)
-    ldap_use_tokengroups = False
-    ldap_group_nesting_level = 2
-
-    # groups allowed access to the system
-    simple_allow_groups = uw_sph_hpc_admins,uw_sph_hpc_users
+# groups allowed access to the system
+simple_allow_groups = uw_sph_hpc_admins,uw_sph_hpc_users
+```
 
 I stopped and disabled various SSSD services:
 
 Reference:<https://lists.fedorahosted.org/archives/list/sssd-users@lists.fedorahosted.org/thread/LVYKVL6KNBOQ6O2MKTBCQSSRQATLWPYT/>
 
-```{=html}
-<!-- -->
+```bash
+systemctl stop sssd-pac.socket
+systemctl stop sssd-nss.socket
+systemctl stop sssd-pam.socket
+systemctl stop sssd-pam-priv.socket
+systemctl disable sssd-pac.socket
+systemctl disable sssd-nss.socket
+systemctl disable sssd-pam.socket
+systemctl disable sssd-pam-priv.socket
 ```
-    systemctl stop sssd-pac.socket
-    systemctl stop sssd-nss.socket
-    systemctl stop sssd-pam.socket
-    systemctl stop sssd-pam-priv.socket
-    systemctl disable sssd-pac.socket
-    systemctl disable sssd-nss.socket
-    systemctl disable sssd-pam.socket
-    systemctl disable sssd-pam-priv.socket
 
 I restarted sssd:
-
-`systemctl restart sssd`
-
-```{=html}
-</pre>
+```bash
+systemctl restart sssd`
 ```
+
 #### adjust kerberos config
 
 I updated the kerberos configuration as follows.
-
-    cd /etc/
-
-    cp -p krb5.conf krb5.conf.netid-join.orig
-
-    vi krb5.conf
-
-    cat krb5.conf
+```bash
+cd /etc/
+cp -p krb5.conf krb5.conf.netid-join.orig
+vi krb5.conf
+cat krb5.conf
+```
 
 'cat' output:
-
-    [libdefaults]
-    default_realm = NETID.WASHINGTON.EDU
-    dns_lookup_realm = false
-    dns_lookup_kdc = true
-    rdns = false
+```
+[libdefaults]
+default_realm = NETID.WASHINGTON.EDU
+dns_lookup_realm = false
+dns_lookup_kdc = true
+rdns = false
+```
 
 #### enable sudo access
 
 For sadm\_\* admin accounts, I enabled sudo access as follows.
 
 As root, I set the default editor to 'vim' ...
-
-`update-alternatives --config editor`
+```bash
+update-alternatives --config editor
 
 input/output:
-
-    There are 4 choices for the alternative editor (providing /usr/bin/editor).
+```
+There are 4 choices for the alternative editor (providing /usr/bin/editor).
 
       Selection    Path                Priority   Status
     ------------------------------------------------------------
@@ -1802,55 +1797,60 @@ input/output:
 
     Press <enter> to keep the current choice[*], or type selection number: 3
     update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in manual mode
+```
 
 ... then I created a sadm_sudo sudoers config file:
-
-    visudo /etc/sudoers.d/sadm_sudo
-
-    cat /etc/sudoers.d/sadm_sudo
+```bash
+visudo /etc/sudoers.d/sadm_sudo
+cat /etc/sudoers.d/sadm_sudo
+```
 
 'cat' output:
-
-    # allow members of group uw_sph_hpc_admins to execute any command
-    %uw_sph_hpc_admins   ALL=(ALL:ALL) ALL
+```
+# allow members of group uw_sph_hpc_admins to execute any command
+%uw_sph_hpc_admins   ALL=(ALL:ALL) ALL
+```
 
 #### test
 
 I tested kerberos:
-
-    kinit rmoulton
-
-    klist
+```bash
+kinit rmoulton
+klist
 
 'klist' output:
-
-    Ticket cache: FILE:/tmp/krb5cc_0
+```
+Ticket cache: FILE:/tmp/krb5cc_0
     Default principal: rmoulton@NETID.WASHINGTON.EDU
 
     Valid starting       Expires              Service principal
     09/09/2024 11:19:14  09/09/2024 21:19:14  krbtgt/NETID.WASHINGTON.EDU@NETID.WASHINGTON.EDU
         renew until 09/10/2024 11:19:06
+```
 
 I destroyed the ticket:
-
-`kdestroy`
+```bash
+kdestroy
+```
 
 I tested user lookup
-
-`id rmoulton`
+```bash
+id rmoulton
+```
 
 output:
-
-    uid=45068(rmoulton) gid=147849729(domain_users) groups=147849729(domain_users),1044389(uw_sph_hpc_users),1044502(uw_sph_hpc_admins)
+```
+uid=45068(rmoulton) gid=147849729(domain_users) groups=147849729(domain_users),1044389(uw_sph_hpc_users),1044502(uw_sph_hpc_admins)
+```
 
 I tested ldap:
-
-    kinit -k 'SPH-WWW0$@NETID.WASHINGTON.EDU'
-
-    ldapsearch -LLL -Y GSSAPI -N -H ldap://ezra.netid.washington.edu:389 -b DC=netid,DC=washington,DC=edu '(name=biostat-wpkg)'
+```bash
+kinit -k 'SPH-WWW0$@NETID.WASHINGTON.EDU'
+ldapsearch -LLL -Y GSSAPI -N -H ldap://ezra.netid.washington.edu:389 -b DC=netid,DC=washington,DC=edu '(name=biostat-wpkg)'
+```
 
 'ldapsearch' output:
-
+```
     SASL/GSSAPI authentication started
     SASL username: SPH-WWW0$@NETID.WASHINGTON.EDU
     SASL SSF: 256
@@ -1897,17 +1897,20 @@ I tested ldap:
      ashington,DC=edu
 
     # refldap://netid.washington.edu/CN=Configuration,DC=netid,DC=washington,DC=edu
+```
 
 I destroyed the ticket:
-
-`kdestroy`
+```bash
+kdestroy
+```
 
 I viewed the default keytab file:
-
-`klist -ke`
+```bash
+klist -ke
+```
 
 output:
-
+```
     Keytab name: FILE:/etc/krb5.keytab
     KVNO Principal
     ---- --------------------------------------------------------------------------
@@ -1935,89 +1938,86 @@ output:
        3 nfs/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
        3 nfs/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
        3 nfs/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
+```
 
 ### configure automount
 
 I made a copy of '/etc/auto.misc' and checked the file into RCS:
-
-    cd /etc/
-
-    mkdir RCS
-
-    cp -p auto.misc auto.misc.release
-
-    ci -i auto.misc
-
-    co -l ./auto.misc
+```bash
+cd /etc/
+mkdir RCS
+cp -p auto.misc auto.misc.release
+ci -i auto.misc
+co -l ./auto.misc
+```
 
 I didn't make any changes to the file at this time.
 
 I made a copy of '/etc/auto.master' and checked the file into RCS:
-
-    cp -p auto.master auto.master.release
-
-    ci -i auto.master
-
-    co -l auto.master
+```bash
+cp -p auto.master auto.master.release
+ci -i auto.master
+co -l auto.master
+```
 
 Then I edited the file and reviewed the updates:
-
-    vi auto.master
-
-    cat auto.master
+```bash
+vi auto.master
+cat auto.master
 
 'cat' output:
+```
+/home  /etc/auto.home  --timeout=1200
+/projects  /etc/auto.projects  --timeout=1200
+```
 
-    /home  /etc/auto.home  --timeout=1200
-    /projects  /etc/auto.projects  --timeout=1200
-
-I added/edited the automount files corresponding to the locations
-specified in the above 'auto.master' file as follows.
+I added/edited the automount files corresponding to the locations specified in the above 'auto.master' file as follows.
 
 I edited auto.home:
-
-    vi auto.home
-
-    cat auto.home
+```bash
+vi auto.home
+cat auto.home
+```
 
 'cat' output:
-
-    users      -rw,nosuid,nodev,bg,hard,intr sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/users
+```
+users      -rw,nosuid,nodev,bg,hard,intr sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/users
+```
 
 I set aside a copy:
-
-    cp -p auto.home auto.home.orig
-
-    ci -i auto.home
-
-    co -l ./auto.home
+```bash
+cp -p auto.home auto.home.orig
+ci -i auto.home
+co -l ./auto.home
+```
 
 I created an auto.projects file:
-
-    vi auto.projects
-
-    cat auto.projects
+```bash
+vi auto.projects
+cat auto.projects
+```
 
 'cat' output:
-
-    *      -rw,nosuid,nodev,bg,hard,intr sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/projects/&
+```
+*      -rw,nosuid,nodev,bg,hard,intr sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/projects/&
+```
 
 I set aside a copy:
-
-    cp -p auto.projects auto.projects.orig
-
-    ci -i auto.projects
-
-    co -l ./auto.projects
+```bash
+cp -p auto.projects auto.projects.orig
+ci -i auto.projects
+co -l ./auto.projects
+```
 
 I reloaded and restarted 'autofs':
-
-    systemctl reload autofs
-    systemctl restart autofs
-    systemctl status autofs
+```bash
+systemctl reload autofs
+systemctl restart autofs
+systemctl status autofs
+```
 
 'systemctl status' output:
-
+```
     ● autofs.service - Automounts filesystems on demand
          Loaded: loaded (/usr/lib/systemd/system/autofs.service; enabled; preset: enabled)
          Active: active (running) since Mon 2024-09-09 11:32:20 PDT; 6s ago
@@ -2033,184 +2033,190 @@ I reloaded and restarted 'autofs':
     Sep 09 11:32:20 sph-www0.hpc.sph.washington.edu systemd[1]: Starting autofs.service - Automounts filesystems on demand...
     Sep 09 11:32:20 sph-www0.hpc.sph.washington.edu (utomount)[18540]: autofs.service: Referenced but unset environment variable>
     Sep 09 11:32:20 sph-www0.hpc.sph.washington.edu systemd[1]: Started autofs.service - Automounts filesystems on demand.
+```
 
 ### modify sshd config
 
 With netid auth enabled, I proceeded to secure ssh as follows.
 
-I changed to the ssh configuration directory, checked in an
-'sshd_config' file revision, and edited the file, explicitly enabling
-admin and other selected group logins:
-
-    cd /etc/ssh/
-
-    mkdir RCS
-
-    ci -i sshd_config
-
-    co -l sshd_config
-
-    vi sshd_config
-
-    rcsdiff sshd_config
+I changed to the ssh configuration directory, checked in an 'sshd_config' file revision, and edited the file, explicitly enabling admin and other selected group logins:
+```bash
+cd /etc/ssh/
+mkdir RCS
+ci -i sshd_config
+co -l sshd_config
+vi sshd_config
+rcsdiff sshd_config
+```
 
 'rcsdiff' output:
+```
+===================================================================
+RCS file: RCS/sshd_config,v
+retrieving revision 1.1
+diff -r1.1 sshd_config
+122a123,125
+>
+> # allow access only for members of certain groups
+> AllowGroups root adm uw_sph_hpc_admins uw_sph_hpc_users
+```
 
-    ===================================================================
-    RCS file: RCS/sshd_config,v
-    retrieving revision 1.1
-    diff -r1.1 sshd_config
-    122a123,125
-    >
-    > # allow access only for members of certain groups
-    > AllowGroups root adm uw_sph_hpc_admins uw_sph_hpc_users
-
-Note: SSH access for 'root' remains effectively disabled (unless/until
-public-key login is set up), by means of this default setting:
-
+Note: SSH access for 'root' remains effectively disabled (unless/until public-key login is set up), by means of this default setting:
+```
 PermitRootLogin prohibit-password
+```
 
 I restarted sshd:
-
-`systemctl restart ssh`
+```bash
+systemctl restart ssh
+```
 
 ### test auth and automount
 
-I tested authentication (but not automount, since it isn't in use) as
-follows.
+I tested authentication (but not automount, since it isn't in use) as follows.
 
 I verified that user/group enumeration was working:
-
-    cd
-
-    id rmoulton
+```bash
+cd
+id rmoulton
+```
 
 'id' output:
+```
+uid=45068(rmoulton) gid=147849729(domain_users) groups=147849729(domain_users),1044389(uw_sph_hpc_users),1044502(uw_sph_hpc_admins)
+```
 
-    uid=45068(rmoulton) gid=147849729(domain_users) groups=147849729(domain_users),1044389(uw_sph_hpc_users),1044502(uw_sph_hpc_admins)
-
-In a separate ssh terminal, I logged on to the system with my own user
-account:
-
-`ssh sph-www0.hpc.sph.washington.edu`
+In a separate ssh terminal, I logged on to the system with my own user account:
+```bash
+ssh sph-www0.hpc.sph.washington.edu
+```
 
 output:
-
-    rmoulton@sph-www0.hpc.sph.washington.edu's password:
-    sph-www0.hpc.sph.washington.edu
-    ------------------------
+```
+rmoulton@sph-www0.hpc.sph.washington.edu's password:
+sph-www0.hpc.sph.washington.edu
+------------------------
+```
 
 I listed the location of my auto-mounted home dir:
-
-`pwd`
+```bash
+pwd
+```
 
 output:
-
-    /home/users/rmoulton
+```
+/home/users/rmoulton
+```
 
 I viewed homedir file system usage info:
-
-`df -Th .`
+```bash
+df -Th .
+```
 
 'df' output:
-
-    Filesystem                                         Type  Size  Used Avail Use% Mounted on
-    sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/users nfs4  4.0T  1.4G  3.8T   1% /home/users
+```
+Filesystem                                         Type  Size  Used Avail Use% Mounted on
+sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/users nfs4  4.0T  1.4G  3.8T   1% /home/users
+```
 
 I viewed homedir contents:
-
-`ls -al`
+```bash
+ls -al
 
 output (partial):
-
-    total 148
-    drwx------ 10 rmoulton domain_users 4096 Aug 29 15:47 .
-    drwxr-xr-x  6 root     root         4096 Aug 28 15:58 ..
-    drwx------  3 rmoulton domain_users 4096 Aug 22 16:37 .apptainer
-    -rw-------  1 rmoulton domain_users 8391 Sep  5 16:17 .bash_history
-    -rw-rw----  1 rmoulton domain_users  220 Aug 12 15:37 .bash_logout
-    -rw-rw----  1 rmoulton domain_users 3771 Aug 12 15:37 .bashrc
-    drwx------  2 rmoulton domain_users 4096 Aug 12 15:37 .cache
-    drwx------  3 rmoulton domain_users 4096 Aug 28 16:56 .config
-    -rw-r--r--  1 rmoulton domain_users   20 Aug 13 16:41 .emacs
-    [...]
+```
+total 148
+drwx------ 10 rmoulton domain_users 4096 Aug 29 15:47 .
+drwxr-xr-x  6 root     root         4096 Aug 28 15:58 ..
+drwx------  3 rmoulton domain_users 4096 Aug 22 16:37 .apptainer
+-rw-------  1 rmoulton domain_users 8391 Sep  5 16:17 .bash_history
+-rw-rw----  1 rmoulton domain_users  220 Aug 12 15:37 .bash_logout
+-rw-rw----  1 rmoulton domain_users 3771 Aug 12 15:37 .bashrc
+drwx------  2 rmoulton domain_users 4096 Aug 12 15:37 .cache
+drwx------  3 rmoulton domain_users 4096 Aug 28 16:56 .config
+-rw-r--r--  1 rmoulton domain_users   20 Aug 13 16:41 .emacs
+[...]
+```
 
 I logged out:
-
-`exit`
-
-```{=html}
-</pre>
+```bash
+exit
 ```
-Note: As a member of the multiple allowed groups, I was permitted to log
-on.
 
-I attempted to log on as a test user belonging to none of the permitted
-groups. The attempt failed as expected:
+Note: As a member of the multiple allowed groups, I was permitted to log on.
 
-`ssh -l tan18 sph-www0.hpc.sph.washington.edu`
+I attempted to log on as a test user belonging to none of the permitted groups. The attempt failed as expected:
+```bash
+ssh -l tan18 sph-www0.hpc.sph.washington.edu
+```
 
 'ssh' output:
+```
+tan18@sph-www0.hpc.sph.washington.edu's password:
+Permission denied, please try again.
+tan18@sph-www0.hpc.sph.washington.edu's password:
+```
 
-    tan18@sph-www0.hpc.sph.washington.edu's password:
-    Permission denied, please try again.
-    tan18@sph-www0.hpc.sph.washington.edu's password:
+Knowing that password-entry attempts would continue to fail, I did not retry. I simply hit \[ctrl\]-\[c\] to cancel.
 
-Knowing that password-entry attempts would continue to fail, I did not
-retry. I simply hit \[ctrl\]-\[c\] to cancel.
-
-Back in the first ssh terminal, as root, I scanned the auth log and
-found the user-not-allowed message corresponding to the attempt:
-
-`grep AllowGroups /var/log/auth.log`
+Back in the first ssh terminal, as root, I scanned the auth log and found the user-not-allowed message corresponding to the attempt:
+```bash
+grep AllowGroups /var/log/auth.log
+```
 
 output:
-
-    2024-09-09T18:37:23.875906+00:00 sph-www0 sshd[18789]: User tan18 from 10.104.148.119 not allowed because none of user's groups are listed in AllowGroups
+```
+2024-09-09T18:37:23.875906+00:00 sph-www0 sshd[18789]: User tan18 from 10.104.148.119 not allowed because none of user's groups are listed in AllowGroups
+```
 
 I logged on to the system with my sadm\_\* admin account:
-
-`ssh -l sadm_rmoulton sph-www0.hpc.sph.washington.edu`
+```bash
+ssh -l sadm_rmoulton sph-www0.hpc.sph.washington.edu
+```
 
 output:
-
-    sadm_rmoulton@sph-www0.hpc.sph.washington.edu's password:
-    sph-www0.hpc.sph.washington.edu
-    ------------------------
+```
+sadm_rmoulton@sph-www0.hpc.sph.washington.edu's password:
+sph-www0.hpc.sph.washington.edu
+------------------------
+```
 
 I verified that my sadm\_\* admin user account had sudo access:
-
-`sudo tail -2 /var/log/auth.log`
+```bash
+sudo tail -2 /var/log/auth.log
+```
 
 output:
-
-    [sudo] password for sadm_rmoulton:
-    2024-09-09T18:39:34.697830+00:00 sph-www0 sudo: sadm_rmoulton : TTY=pts/2 ; PWD=/home/users/sadm_rmoulton ; USER=root ; COMMAND=/usr/bin/tail -2 /var/log/auth.log
-    2024-09-09T18:39:34.700777+00:00 sph-www0 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by sadm_rmoulton(uid=1171819)
-
+```
+[sudo] password for sadm_rmoulton:
+2024-09-09T18:39:34.697830+00:00 sph-www0 sudo: sadm_rmoulton : TTY=pts/2 ; PWD=/home/users/sadm_rmoulton ; USER=root ; COMMAND=/usr/bin/tail -2 /var/log/auth.log
+2024-09-09T18:39:34.700777+00:00 sph-www0 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by sadm_rmoulton(uid=1171819)
+```
 I became root to proceed with subsequent steps:
+```bash
+sudo -i
+```
 
-`sudo -i`
-
-I returned to the first ssh terminal where I was still logged on as
-maint, logged off, then verified that I could still log on:
-
-`ssh -l maint sph-login0.hpc.sph.washington.edu`
+I returned to the first ssh terminal where I was still logged on as maint, logged off, then verified that I could still log on:
+```bash
+ssh -l maint sph-login0.hpc.sph.washington.edu
+```
 
 output:
+```
+maint@sph-www0.hpc.sph.washington.edu's password:
+sph-www0.hpc.sph.washington.edu
+------------------------
 
-    maint@sph-www0.hpc.sph.washington.edu's password:
-    sph-www0.hpc.sph.washington.edu
-    ------------------------
+Last login: Mon Sep  9 10:28:09 2024 from 10.104.148.119
+Could not chdir to home directory /home/maint: No such file or directory
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
 
-    Last login: Mon Sep  9 10:28:09 2024 from 10.104.148.119
-    Could not chdir to home directory /home/maint: No such file or directory
-    To run a command as administrator (user "root"), use "sudo <command>".
-    See "man sudo_root" for details.
-
-    maint@sph-www0:/$ exit
-    logout
-    Connection to sph-www0.hpc.sph.washington.edu closed.
+maint@sph-www0:/$ exit
+logout
+Connection to sph-www0.hpc.sph.washington.edu closed.
+```
 
 I logged off.
 
@@ -2219,110 +2225,111 @@ I logged off.
 I installed and configured cron-apt as follows.
 
 I installed the package:
-
-    apt install -y cron-apt
-    < output snipped >
+```bash
+apt install -y cron-apt
+```
 
 I added desired mail-and-log-related settings to the config file:
-
-    echo 'MAILON="always"' >> /etc/cron-apt/config
-    echo 'SYSLOGON="always"' >> /etc/cron-apt/config
-
-    cat /etc/cron-apt/config
+```bash
+echo 'MAILON="always"' >> /etc/cron-apt/config
+echo 'SYSLOGON="always"' >> /etc/cron-apt/config
+cat /etc/cron-apt/config
+```
 
 'cat' output:
+```
+# Configuration for cron-apt. For further information about the possible
+# configuration settings see /usr/share/doc/cron-apt/README.gz.
 
-    # Configuration for cron-apt. For further information about the possible
-    # configuration settings see /usr/share/doc/cron-apt/README.gz.
-
-    MAILON="always"
-    SYSLOGON="always"
+MAILON="always"
+SYSLOGON="always"
 
 I created an action-related config file:
-
-    echo 'dist-upgrade -y -o APT::Get::Show-Upgraded=true' > /etc/cron-apt/action.d/7-dist-upgrade
-
-    cat /etc/cron-apt/action.d/7-dist-upgrade
+```bash
+echo 'dist-upgrade -y -o APT::Get::Show-Upgraded=true' > /etc/cron-apt/action.d/7-dist-upgrade
+cat /etc/cron-apt/action.d/7-dist-upgrade
+```
 
 'cat' output:
+```
+dist-upgrade -y -o APT::Get::Show-Upgraded=true
+```
 
-    dist-upgrade -y -o APT::Get::Show-Upgraded=true
-
-Normally, I would to set the cron-apt cron job to run on the first Sat
-of every month. In this case, as it may not be desirable to run
-automatic updates on a webserver system, I opted to disable it for now.
-
-    cp /etc/cron.d/cron-apt /var/tmp/
-
-    vi /etc/cron.d/cron-apt
-
-    diff /var/tmp/cron-apt /etc/cron.d/cron-apt
+Normally, I would to set the cron-apt cron job to run on the first Sat of every month. In this case, as it may not be desirable to run automatic updates on a webserver system, I opted to disable it for now.
+```bash
+cp /etc/cron.d/cron-apt /var/tmp/
+vi /etc/cron.d/cron-apt
+diff /var/tmp/cron-apt /etc/cron.d/cron-apt
+```
 
 'diff' output:
-
-    4,5c4,5
-    < # Every night at 4 o'clock.
-    < 0 4   * * *   root    test -x /usr/sbin/cron-apt && /usr/sbin/cron-apt
-    ---
-    > ## Every night at 4 o'clock.
-    > ##0 4 * * *   root    test -x /usr/sbin/cron-apt && /usr/sbin/cron-apt
-    9a10,11
-    > # first Sat of month at 6am -- disabled for now
-    > #00 06 * * 6     root    [ $(date +\%d) -le 07 ] && test -x /usr/sbin/cron-apt && /usr/sbin/cron-apt
+```
+4,5c4,5
+< # Every night at 4 o'clock.
+< 0 4   * * *   root    test -x /usr/sbin/cron-apt && /usr/sbin/cron-apt
+---
+> ## Every night at 4 o'clock.
+> ##0 4 * * *   root    test -x /usr/sbin/cron-apt && /usr/sbin/cron-apt
+9a10,11
+> # first Sat of month at 6am -- disabled for now
+> #00 06 * * 6     root    [ $(date +\%d) -le 07 ] && test -x /usr/sbin/cron-apt && /usr/sbin/cron-apt
+```
 
 I did a manual test run.
+```bash
+/usr/bin/test -x /usr/sbin/cron-apt
+/usr/sbin/cron-apt
+```
 
-    /usr/bin/test -x /usr/sbin/cron-apt
-    /usr/sbin/cron-apt
-
-The test run took a minute or so and completed silently. An email
-message was delivered promptly as expected.
+The test run took a minute or so and completed silently. An email message was delivered promptly as expected.
 
 ### enable public key auth
 
-For password-less root access from the infrastructure servers, I enabled
-public-key auth as follows.
+For password-less root access from the infrastructure servers, I enabled public-key auth as follows.
 
 On the infrastructure servers, I viewed public keys:
 
 sph-infra0:
-
-`cat .ssh/id_ecdsa.pub`
+```bash
+cat .ssh/id_ecdsa.pub`
+```
 
 output:
-
-    ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAT5gVuCHoqe8ABpmPXA6F8Pqx6ypKGm23YY10tFCL58sLyMzDnnveJpfrS0i82RVO8V1y0rUdQmQGvu4soVX1aaQGTvA5u/DVXwrARdZ0BbS/BSwPS078Kfn1d3rQfBbhicX6yYZy6MJe/1yebXspeiPr9b89f2X4NK9z3y9mhUhmaHQ== root@sph-infra0.hpc.sph.washington.edu
+```
+ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAT5gVuCHoqe8ABpmPXA6F8Pqx6ypKGm23YY10tFCL58sLyMzDnnveJpfrS0i82RVO8V1y0rUdQmQGvu4soVX1aaQGTvA5u/DVXwrARdZ0BbS/BSwPS078Kfn1d3rQfBbhicX6yYZy6MJe/1yebXspeiPr9b89f2X4NK9z3y9mhUhmaHQ== root@sph-infra0.hpc.sph.washington.edu
+```
 
 On this system, I added the keys to the authorized_keys file:
-
-    vi .ssh/authorized_keys
-
-    tail -1 .ssh/authorized_keys
+```bash
+vi .ssh/authorized_keys
+tail -1 .ssh/authorized_keys
+```
 
 'tail' output:
+```
+ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAT5gVuCHoqe8ABpmPXA6F8Pqx6ypKGm23YY10tFCL58sLyMzDnnveJpfrS0i82RVO8V1y0rUdQmQGvu4soVX1aaQGTvA5u/DVXwrARdZ0BbS/BSwPS078Kfn1d3rQfBbhicX6yYZy6MJe/1yebXspeiPr9b89f2X4NK9z3y9mhUhmaHQ== root@sph-infra0.hpc.sph.washington.edu
+```
 
-    ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAT5gVuCHoqe8ABpmPXA6F8Pqx6ypKGm23YY10tFCL58sLyMzDnnveJpfrS0i82RVO8V1y0rUdQmQGvu4soVX1aaQGTvA5u/DVXwrARdZ0BbS/BSwPS078Kfn1d3rQfBbhicX6yYZy6MJe/1yebXspeiPr9b89f2X4NK9z3y9mhUhmaHQ== root@sph-infra0.hpc.sph.washington.edu
-
-From the infrastructure servers, I verified that public key
-authentication is working (a password isn't required).
+From the infrastructure servers, I verified that public key authentication is working (a password isn't required).
 
 From sph-infra0, for example:
-
-`ssh sph-www0 ls -al`
+```bash
+ssh sph-www0 ls -al
 
 output:
-
-    Warning: Permanently added the ECDSA host key for IP address '10.171.246.243' to the list of known hosts.
-    total 48
-    drwx------  4 root root  4096 Sep  9 12:55 .
-    drwxr-xr-x 24 root root  4096 Sep  9 12:34 ..
-    -rw-------  1 root root  4431 Sep  9 12:34 .bash_history
-    -rw-r--r--  1 root root  3106 Apr 22 06:04 .bashrc
-    drwx------  2 root root  4096 Sep  9 12:45 .cache
-    -rw-------  1 root root    20 Sep  9 11:32 .lesshst
-    -rw-r--r--  1 root root   161 Apr 22 06:04 .profile
-    drwx------  2 root root  4096 Sep  9 12:42 .ssh
-    -rw-------  1 root root 11609 Sep  9 12:55 .viminfo
+```
+Warning: Permanently added the ECDSA host key for IP address '10.171.246.243' to the list of known hosts.
+total 48
+drwx------  4 root root  4096 Sep  9 12:55 .
+drwxr-xr-x 24 root root  4096 Sep  9 12:34 ..
+-rw-------  1 root root  4431 Sep  9 12:34 .bash_history
+-rw-r--r--  1 root root  3106 Apr 22 06:04 .bashrc
+drwx------  2 root root  4096 Sep  9 12:45 .cache
+-rw-------  1 root root    20 Sep  9 11:32 .lesshst
+-rw-r--r--  1 root root   161 Apr 22 06:04 .profile
+drwx------  2 root root  4096 Sep  9 12:42 .ssh
+-rw-------  1 root root 11609 Sep  9 12:55 .viminfo
+```
 
 ### enable config-file backups
 

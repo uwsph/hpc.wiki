@@ -1782,6 +1782,7 @@ For sadm\_\* admin accounts, I enabled sudo access as follows.
 As root, I set the default editor to 'vim' ...
 ```bash
 update-alternatives --config editor
+```
 
 input/output:
 ```

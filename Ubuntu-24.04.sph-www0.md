@@ -120,11 +120,15 @@ Previously, from the Ubuntu download site ...
 
 ... the Ubuntu Server live ISO image file was downloaded:
 
+```text
 ubuntu-24.04.1-live-server-amd64.iso
+```
 
 It has been saved to an installation media storage directory on the hypervisor:
 
+```text
 sph-infra0:/var/os-ISOs/
+```
 
 ### add xauth cookie
 
@@ -393,7 +397,7 @@ Layout: English (US)
 Variant: English (US)
 ```
 
-I hit \[tab\] a few times to move to the bottom of the screen and select
+I tabbed to move to the bottom of the screen and select
 ...
 
 ```text
@@ -410,92 +414,141 @@ I hit \[tab\] a few times to move to the bottom of the screen and select
 
 At the type-of-installation screen, I selected ...
 
+```text
 Ubuntu Server
+```
 
-I hit \[tab\] to move to the bottom of the screen and select ...
+I tabbed to move to the bottom of the screen and select ...
 
-\[Done\]
+```text
+[Done]
+```
 
-... then I hit \[Enter\]
+... then I hit
+
+```text
+[Enter]
+```
 
 #### network connections
 
 At the network connections screen, I tabbed to select ...
 
-\[enp1s0\]
+```text
+[enp1s0]
+```
 
-... and hit \[Enter\]
+... and hit
+
+```text
+[Enter]
+```
 
 In the drop-down menu, I selected ...
 
+```text
 Edit IPv4
+```
 
-... and hit \[enter\]
+... and hit
+
+```text
+[enter]
+```
 
 In the Method drop-down menu, I selected ...
 
+```text
 Manual
+```
 
 ... then I entered:
 
+```text
 Subnet: 10.171.246.128/25
-
 Address: 10.171.246.243
-
 Gateway: 10.171.246.129
-
 Name Servers: 128.95.120.1, 128.95.112.1
-
 Search Domains: hpc.sph.washington.edu, sph.washington.edu
+```
 
 I tabbed to select ...
 
-\[Save\]
+```text
+[Save]
+```
 
-... and hit \[Enter\]
+... and hit
+
+```text
+[Enter]
+```
 
 Back at the network connections screen, I tabbed to select ...
 
-\[enp2s0\]
+```text
+[enp2s0]
+```
 
-... and hit \[Enter\]
+... and hit
+
+```text
+[Enter]
+```
 
 In the drop-down menu, I selected ...
 
+```text
 Edit IPv4
+```
 
-... and hit \[enter\]
+... and hit
+
+```text
+[enter]
+```
 
 In the Method drop-down menu, I selected ...
 
+```text
 Manual
+```
 
 ... then I entered:
 
+```text
 Subnet: 10.66.48.0/21
-
 Address: 10.66.54.243
-
-Gateway: `<blank>`{=html}
-
-Name Servers: `<blank>`{=html}
-
-Search Domains: `<blank>`{=html}
+Gateway: <blank>
+Name Servers: <blank>
+Search Domains: <blank>
+```
 
 I tabbed to select ...
 
-\[Save\]
+```text
+[Save]
+```
 
-... and hit \[Enter\]
+... and hit
+
+```text
+[Enter]
+```
 
 Upon completion I tabbed to select ...
 
-\[Done\]
+```text
+[Done]
+```
 
-... and hit \[Enter\]
+... and hit
 
-Note: Later, a second IP address (for the compute subnet) will be
-assigned to the latter interface.
+```text
+[Enter]
+```
+
+Note: Later, a second IP address (for the compute subnet) will be assigned to the latter interface.
 
 #### internet settings
 

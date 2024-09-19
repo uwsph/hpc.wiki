@@ -489,6 +489,7 @@ Note: Later, a second IP address (for the compute subnet) will be assigned to th
 At the Proxy screen, I simply tabbed to select ...
 ```text
 [Done]
+```
 
 ... and hit
 ```text
@@ -841,65 +842,68 @@ diff /var/tmp/ufw /etc/default/ufw
 ```
 
 I set ufw to allow ssh traffic ...
-
-    ufw allow ssh/tcp
-    < output snipped >
+```bash
+ufw allow ssh/tcp
+```
 
 ... then I enabled and started the firewall:
-
-    systemctl enable --now ufw
-
-    ufw enable
-
-    ufw status
+```bash
+systemctl enable --now ufw
+ufw enable
+ufw status
+```
 
 'ufw status' output:
+```text
+Status: active
 
-    Status: active
-
-    To                         Action      From
-    --                         ------      ----
-    22/tcp                     ALLOW       Anywhere
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       Anywhere
+```
 
 ### enable root
 
 I enabled the root account by setting its password:
+```bash
+passwd root
+```
 
-    passwd root
-
-Note that SSH login for root is disabled by default.
-
-`grep #PermitRootLogin /etc/ssh/sshd_config`
+Note that SSH login for root is disabled by default:
+```bash
+grep #PermitRootLogin /etc/ssh/sshd_config`
+```
 
 output:
-
-`#PermitRootLogin prohibit-password`
+```text
+#PermitRootLogin prohibit-password`
+```
 
 ### set fqdn
 
 I set the fully-qualified domain name:
-
-    hostnamectl set-hostname sph-www0.hpc.sph.washington.edu
-
-    hostname -f
+```bash
+hostnamectl set-hostname sph-www0.hpc.sph.washington.edu
+hostname -f
+```
 
 'hostname' output:
-
-`sph-www0.hpc.sph.washington.edu`
+```text
+sph-www0.hpc.sph.washington.edu
+```
 
 ### update network interface config
 
 I edited the netplan file to assign a second IP address (compute) to one
 of the interfaces:
-
-    cp -p /etc/netplan/50-cloud-init.yaml /var/tmp/
-
-    vi /etc/netplan/50-cloud-init.yaml
-
-    cat /etc/netplan/50-cloud-init.yaml
+```bash
+cp -p /etc/netplan/50-cloud-init.yaml /var/tmp/
+vi /etc/netplan/50-cloud-init.yaml
+cat /etc/netplan/50-cloud-init.yaml
+```
 
 'cat' output:
-
+```yaml
     network:
         ethernets:
             enp1s0:
@@ -923,6 +927,7 @@ of the interfaces:
                     addresses: []
                     search: []
         version: 2
+```
 
 I applied the change:
 

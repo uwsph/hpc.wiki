@@ -1800,7 +1800,7 @@ There are 4 choices for the alternative editor (providing /usr/bin/editor).
 ```
 
 ... then I created a sadm_sudo sudoers config file:
-```
+```bash
 visudo /etc/sudoers.d/sadm_sudo
 cat /etc/sudoers.d/sadm_sudo
 ```

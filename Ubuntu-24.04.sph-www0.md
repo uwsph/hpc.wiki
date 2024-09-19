@@ -2293,7 +2293,7 @@ On the infrastructure servers, I viewed public keys:
 
 sph-infra0:
 ```bash
-cat .ssh/id_ecdsa.pub`
+cat .ssh/id_ecdsa.pub
 ```
 
 output:

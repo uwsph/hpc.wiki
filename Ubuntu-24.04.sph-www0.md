@@ -3,36 +3,36 @@
 -   [Solution](#solution)
 -   [Notes](#notes)
 -   [Steps taken](#steps-taken)
-    -   [create DNS records](#create-dns-records){#toc-create-dns-records}
-    -   [configure firewall](#configure-firewall){#toc-configure-firewall}
-    -   [obtain installation media](#obtain-installation-media){#toc-obtain-installation-media}
-    -   [add xauth cookie](#add-xauth-cookie){#toc-add-xauth-cookie}
-    -   [select bridges](#select-bridges){#toc-select-bridges}
-    -   [configure virtual machine](#configure-virtual-machine){#toc-configure-virtual-machine}
-    -   [proceed with initial Ubuntu setup](#proceed-with-initial-ubuntu-setup){#toc-proceed-with-initial-ubuntu-setup}
-    -   [enable firewall](#enable-firewall){#toc-enable-firewall}
-    -   [enable root](#enable-root){#toc-enable-root}
-    -   [set fqdn](#set-fqdn){#toc-set-fqdn}
-    -   [update network interface config](#update-network-interface-config){#toc-update-network-interface-config}
-    -   [update system](#update-system){#toc-update-system}
-    -   [install system utilities](#install-system-utilities){#toc-install-system-utilities}
-    -   [configure fail2ban](#configure-fail2ban){#toc-configure-fail2ban}
-    -   [configure time sync](#configure-time-sync){#toc-configure-time-sync}
-    -   [set up postfix](#set-up-postfix){#toc-set-up-postfix}
-    -   [set scratch dir perms](#set-scratch-dir-perms){#toc-set-scratch-dir-perms}
-    -   [modify motd](#modify-motd){#toc-modify-motd}
-    -   [configure rsyslog](#configure-rsyslog){#toc-configure-rsyslog}
-    -   [install splunkforwarder](#install-splunkforwarder){#toc-install-splunkforwarder}
-    -   [join netid domain](#join-netid-domain){#toc-join-netid-domain}
-    -   [configure automount](#configure-automount){#toc-configure-automount}
-    -   [modify sshd config](#modify-sshd-config){#toc-modify-sshd-config}
-    -   [test auth and automount](#test-auth-and-automount){#toc-test-auth-and-automount}
-    -   [install cron-apt](#install-cron-apt){#toc-install-cron-apt}
-    -   [enable public key auth](#enable-public-key-auth){#toc-enable-public-key-auth}
-    -   [enable config-file backups](#enable-config-file-backups){#toc-enable-config-file-backups}
-    -   [install apache](#install-apache){#toc-install-apache}
-    -   [install mariaDB](#install-mariadb){#toc-install-mariadb}
-    -   [install php](#install-php){#toc-install-php}
+    -   [create DNS records](#create-dns-records)
+    -   [configure firewall](#configure-firewall)
+    -   [obtain installation media](#obtain-installation-media)
+    -   [add xauth cookie](#add-xauth-cookie)
+    -   [select bridges](#select-bridges)
+    -   [configure virtual machine](#configure-virtual-machine)
+    -   [proceed with initial Ubuntu setup](#proceed-with-initial-ubuntu-setup)
+    -   [enable firewall](#enable-firewall)
+    -   [enable root](#enable-root)
+    -   [set fqdn](#set-fqdn)
+    -   [update network interface config](#update-network-interface-config)
+    -   [update system](#update-system)
+    -   [install system utilities](#install-system-utilities)
+    -   [configure fail2ban](#configure-fail2ban)
+    -   [configure time sync](#configure-time-sync)
+    -   [set up postfix](#set-up-postfix)
+    -   [set scratch dir perms](#set-scratch-dir-perms)
+    -   [modify motd](#modify-motd)
+    -   [configure rsyslog](#configure-rsyslog)
+    -   [install splunkforwarder](#install-splunkforwarder)
+    -   [join netid domain](#join-netid-domain)
+    -   [configure automount](#configure-automount)
+    -   [modify sshd config](#modify-sshd-config)
+    -   [test auth and automount](#test-auth-and-automount)
+    -   [install cron-apt](#install-cron-apt)
+    -   [enable public key auth](#enable-public-key-auth)
+    -   [enable config-file backups](#enable-config-file-backups)
+    -   [install apache](#install-apache)
+    -   [install mariaDB](#install-mariadb)
+    -   [install php](#install-php)
 
 [Rmoulton](User:Rmoulton "wikilink")
 ([talk](User_talk:Rmoulton "wikilink")) 10:47, 19 September 2024 (PDT)

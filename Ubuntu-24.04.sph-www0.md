@@ -1817,6 +1817,7 @@ I tested kerberos:
 ```bash
 kinit rmoulton
 klist
+```
 
 'klist' output:
 ```

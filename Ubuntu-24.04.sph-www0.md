@@ -35,7 +35,7 @@
     -   [install php](#install-php){#toc-install-php}
 
 [Rmoulton](User:Rmoulton "wikilink")
-([talk](User_talk:Rmoulton "wikilink")) 10:47, 6 September 2024 (PDT)
+([talk](User_talk:Rmoulton "wikilink")) 10:47, 19 September 2024 (PDT)
 
 ## Hardware information
 
@@ -122,8 +122,7 @@ Previously, from the Ubuntu download site ...
 
 ubuntu-24.04.1-live-server-amd64.iso
 
-It has been saved to an installation media storage directory on the
-hypervisor:
+It has been saved to an installation media storage directory on the hypervisor:
 
 sph-infra0:/var/os-ISOs/
 
@@ -131,9 +130,7 @@ sph-infra0:/var/os-ISOs/
 
 I logged on to the hypervisor system as my admin user:
 
-Note: X forwarding must be enabled (with '-Y' option) in order to use
-the graphical virtual-machine utility in an upcoming step (VM
-configuration).
+Note: X forwarding must be enabled (with '-Y' option) in order to use the graphical virtual-machine utility in an upcoming step (VM configuration).
 
 ```bash
 ssh -Y -l sadm_rmoulton sph-www0.hpc.sph.washington.edu
@@ -143,7 +140,7 @@ I identified my newly-generated X authorization cookie (last one in the
 list) for the system:
 
 ```bash
-xauth list | tail -1`
+xauth list | tail -1
 ```
 
 output:
@@ -152,212 +149,262 @@ output:
 
 I switched to root and added the cookie:
 
-    sudo -i
-    < output snipped >
+```bash
+sudo -i
 
-    xauth add sph-infra0.hpc.sph.washington.edu/unix:10  MIT-MAGIC-COOKIE-1  faa23f11ec41dc482e18c81d9aeaf7fa
+xauth add sph-infra0.hpc.sph.washington.edu/unix:10  MIT-MAGIC-COOKIE-1  faa23f11ec41dc482e18c81d9aeaf7fa
+```
 
 ### select bridges
 
-The system needs two virtual network interfaces -- the first for an IP
-address on the 'public' subnet, the second for IPs on the 'storage' and
-'compute' subnets. This hypervisor provides a single bridge -- br0 and
-br1, respectively -- for each subnet.
+The system needs two virtual network interfaces -- the first for an IP address on the 'public' subnet, the second for IPs on the 'storage' and 'compute' subnets. This hypervisor provides a single bridge -- br0 and br1, respectively -- for each subnet.
 
 Reference:
 [Ubuntu-24.04.sph-infra0#configure_bridges](Ubuntu-24.04.sph-infra0#configure_bridges "wikilink")
 
 I viewed current bridge assignments:
 
-`grep "source bridge" /etc/libvirt/qemu/*.xml`
+```bash
+grep "source bridge" /etc/libvirt/qemu/*.xml
+```
 
 output:
 
 Note: On this new hypervisor system no VMs have been created yet.
 
-```{=html}
-<!-- -->
+```text
+grep: /etc/libvirt/qemu/*.xml: No such file or directory
 ```
-    grep: /etc/libvirt/qemu/*.xml: No such file or directory
 
 For this system, I will assign:
 
+```text
 public: br0
-
 storage/compute: br1
+```
 
 ### configure virtual machine
 
 I launched the graphical virtual-machine utility:
 
-    virt-manager &
+```bash
+virt-manager &
+```
 
-In the graphical "Virtual Machine Manager" window, with "localhost
-(QEMU)" selected
+In the graphical "Virtual Machine Manager" window, with "localhost (QEMU)" selected, I clicked
 
-I clicked \[Create a new virtual machine\]
+```text
+[Create a new virtual machine]
+```
 
 In the subsequent windows, I entered the following settings:
 
 In the "Create a new virtual machine Step 1 of 5" window
 
-\[x\] Local install media (ISO image or CDROM)
-
-I clicked \[Forward\]
-
-```{=html}
-<!-- -->
+```text
+[x] Local install media (ISO image or CDROM)
 ```
+
+I clicked
+
+```text
+[Forward]
+```
+
 In the "Create a new virtual machine Step 2 of 5" window
 
-Choose ISO or CDROM install media:
-/var/os-ISOs/ubuntu-24.04.1-live-server-amd64.iso
-
-\[x\] Automatically detect operating system based on install media
-
+```text
+Choose ISO or CDROM install media: /var/os-ISOs/ubuntu-24.04.1-live-server-amd64.iso
+[x] Automatically detect operating system based on install media
 Choose the operating system you are installing: Ubuntu 24.04 LTS
-
-I clicked \[Forward\]
-
-```{=html}
-<!-- -->
 ```
+
+I clicked
+
+```text
+[Forward]
+```
+
 In the "Create a new virtual machine Step 3 of 5" window
 
+```text
 Memory (RAM): 8192 MB
-
 CPUs: 2
-
-I clicked \[Forward\]
-
-```{=html}
-<!-- -->
 ```
+
+I clicked
+
+```text
+[Forward]
+```
+
 In the "Create a new virtual machine Step 4 of 5" window
 
-\[x\] Enable storage for this virtual machine
-
-\[x\] Select or create custom storage:
-
-I clicked \[Manage...\]
-
-```{=html}
-<!-- -->
+```text
+[x] Enable storage for this virtual machine
+[x] Select or create custom storage:
 ```
-In the pop-up locate-or-create storage window, in the left-hand panel I
-selected ...
 
+I clicked
+
+```text
+[Manage...]
+```
+
+In the pop-up locate-or-create storage window, in the left-hand panel I selected ...
+
+```text
 guest_images
+```
 
-... then in the right-hand panel in order to create a new volume I
-clicked the plus-symbol icon:
-
-\[+\]
+... then in the right-hand panel in order to create a new volume I clicked the plus-symbol icon:
+```text
+[+]
+```
 
 In the resulting create-storage-volume pop-up window, I entered ...
 
+```text
 Name: sph-www0
-
 Format: qcow2
-
 Capacity: 100.0 GiB
+[x] Allocate entire volume now
+```text
 
-\[x\] Allocate entire volume now
+... and clicked
 
-... and clicked \[Finish\]
+```text
+[Finish]
+```text
 
-Back at the locate-or-create-storage window, with sph-www0.qcow2
-auto-selected, I clicked \[Choose Volume\]
+Back at the locate-or-create-storage window, with sph-www0.qcow2 auto-selected, I clicked
 
-Back at the create-new-vm window, I clicked \[Forward\]
-
-```{=html}
-<!-- -->
+```text
+[Choose Volume]
 ```
-In the "Create a new virtual machine Step 5 of 5" window, a summary of
-installation settings was displayed, including an
-automatically-generated name:
 
+Back at the create-new-vm window, I clicked
+
+```text
+[Forward]
+```
+In the "Create a new virtual machine Step 5 of 5" window, a summary of installation settings was displayed, including an automatically-generated name:
+
+```text
 Name: ubuntu24.04
-
 OS: Ubuntu 24.04
-
 Install: Local CDROM/ISO
-
 Memory: 8192 MiB
-
 CPUs: 2
-
 Storage: 100.0 GiB /guest_images/sph-www0.qcow2
+```
 
 I changed the name:
 
+```text
 Name: sph-www0
+```
 
 I selected ...
 
-\[x\] Customize configuration before install
-
-... and in the "Network selection" section, from the drop-down network
-device list, I selected:
-
-Virtual network 'br0' : Bridge network
-
-I clicked \[Finish\]
-
-In the subsequent "sph-www0 on QEMU/KVM" window ...
-
-below the left-hand panel, click \[Add Hardware\]
-
-in left-hand menu select "Network"
-
-in right-hand window
-
-Network source: Virtual network 'br1' : Bridge network
-
-MAC address: \[x\] 52:54:00:98:2e:1e
-
-Device model: virtio
-
-I clicked \[Finish\]
-
-```{=html}
-<!-- -->
+```text
+[x] Customize configuration before install
 ```
-... then in the left-hand panel, I selected "Boot Options". In the
-right-hand panel, I selected:
 
-\[x\] Start virtual machine on host boot up
+... and in the "Network selection" section, from the drop-down network device list, I selected:
 
-I clicked \[Apply\]
+```text
+Virtual network 'br0' : Bridge network
+```
 
-I clicked \[Begin Installation\]
+I clicked
+
+```text
+[Finish]
+```
+
+In the subsequent "sph-www0 on QEMU/KVM" window, below the left-hand panel, I clicked
+
+```text
+[Add Hardware]
+```
+
+in the left-hand menu I selected
+
+```text
+Network
+```
+
+
+in the right-hand window
+
+```text
+Network source: Virtual network 'br1' : Bridge network
+MAC address: \[x\] 52:54:00:98:2e:1e
+Device model: virtio
+```
+
+I clicked ...
+
+```text
+[Finish]
+```
+
+... then in the left-hand panel, I selected "Boot Options". In the right-hand panel, I selected:
+
+```text
+[x] Start virtual machine on host boot up
+```
+
+I clicked
+
+```text
+[Apply]
+```
+
+I clicked
+
+```text
+[Begin Installation\]
+```
 
 ### proceed with initial Ubuntu setup
 
-The interactive Ubuntu Server installation utility loaded. I entered
-settings as follows.
+The interactive Ubuntu Server installation utility loaded. I entered settings as follows.
 
 #### language
 
 At the Language screen, I selected ...
 
+```text
 English
+```
 
-... and hit \[Enter\]
+... and hit
+
+```text
+[Enter]
+```
 
 At the Keyboard screen, I left the default settings unchanged:
 
+```text
 Layout: English (US)
-
 Variant: English (US)
+```
 
 I hit \[tab\] a few times to move to the bottom of the screen and select
 ...
 
-\[Done\]
+```text
+[Done]
+```
 
-... then I hit \[Enter\]
+... then I hit
+
+```text
+[Enter]
+```
 
 #### type
 

@@ -2317,6 +2317,7 @@ From the infrastructure servers, I verified that public key authentication is wo
 From sph-infra0, for example:
 ```bash
 ssh sph-www0 ls -al
+```
 
 output:
 ```

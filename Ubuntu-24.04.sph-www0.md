@@ -1,8 +1,8 @@
--   [Hardware information](#hardware-information){#toc-hardware-information}
--   [Problem](#problem){#toc-problem}
--   [Solution](#solution){#toc-solution}
--   [Notes](#notes){#toc-notes}
--   [Steps taken](#steps-taken){#toc-steps-taken}
+-   [Hardware information](#hardware-information)
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
     -   [create DNS records](#create-dns-records){#toc-create-dns-records}
     -   [configure firewall](#configure-firewall){#toc-configure-firewall}
     -   [obtain installation media](#obtain-installation-media){#toc-obtain-installation-media}

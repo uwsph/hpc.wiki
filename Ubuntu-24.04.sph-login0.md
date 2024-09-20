@@ -2582,6 +2582,139 @@ Thanks for using MariaDB!
 Note: MariaDB will be configured for Slurm use later.
 
 #### munge
+Munge is required for Slurm. I installed it as follows.
+
+I created a group and user:
+```bash
+groupadd -g 326 munge
+useradd -u 326 -g munge -d /nonexistent -M -s /usr/sbin/nologin munge
+```
+
+'useradd' output:
+```
+useradd warning: munge's uid 326 outside of the UID_MIN 1000 and UID_MAX 60000 range.
+```
+
+I installed packages:
+```bash
+apt install -y munge libmunge-dev
+```
+
+I viewed munge status:
+```bash
+systemctl status munge
+```
+
+output:
+```
+● munge.service - MUNGE authentication service
+     Loaded: loaded (/usr/lib/systemd/system/munge.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2024-08-12 16:29:07 PDT; 11s ago
+       Docs: man:munged(8)
+    Process: 37584 ExecStart=/usr/sbin/munged $OPTIONS (code=exited, status=0/SUCCESS)
+   Main PID: 37586 (munged)
+      Tasks: 4 (limit: 309306)
+     Memory: 676.0K (peak: 2.3M)
+        CPU: 7ms
+     CGroup: /system.slice/munge.service
+             └─37586 /usr/sbin/munged
+
+Aug 12 16:29:07 sph-login0.hpc.sph.washington.edu systemd[1]: Starting munge.service - MUNGE authentication service...
+Aug 12 16:29:07 sph-login0.hpc.sph.washington.edu (munged)[37584]: munge.service: Referenced but unset environment variable evalu>
+Aug 12 16:29:07 sph-login0.hpc.sph.washington.edu systemd[1]: Started munge.service - MUNGE authentication service.
+```
+
+I viewed munge-directory ownership and permissions:
+```bash
+ls -al /etc/munge/
+```
+
+output:
+```
+total 20
+drwx------   2 munge munge  4096 Aug 12 16:29 .
+drwxr-xr-x 149 root  root  12288 Aug 12 16:29 ..
+-rw-------   1 munge munge   128 Aug 12 16:29 munge.key
+```
+
+I viewed numeric user and group IDs:
+```bash
+ls -aln /etc/munge/
+```
+
+output:
+```
+total 20
+drwx------   2 326 326  4096 Aug 12 16:29 .
+drwxr-xr-x 149   0   0 12288 Aug 12 16:29 ..
+-rw-------   1 326 326   128 Aug 12 16:29 munge.key
+```
+
+I increased the default number of threads (2) as follows:
+
+I set aside a copy of the munge configuration file, then I edited the original file:
+```bash
+cp -p /etc/default/munge /etc/default/munge.release
+vi /etc/default/munge
+diff /etc/default/munge.release /etc/default/munge
+```
+
+'diff' output:
+```
+4a5
+> OPTIONS="--num-threads=10"
+```
+
+I restarted the daemon:
+```bash
+systemctl restart munge
+```
+
+I scanned the munge log for thread-related messages:
+```bash
+grep thread /var/log/munge/munged.log
+```
+
+output:
+```
+2024-08-12 16:29:07 -0700 Info:      Created 2 work threads
+2024-08-12 16:31:01 -0700 Info:      Created 10 work threads
+```
+
+In order to make the munge configuration directory (containing the key file) available on compute-node systems, I set up an nfs export for the cluster-control interface as follows.
+
+I identified the interface:
+```bash
+host sph-login0-c.hpc.sph.washington.edu
+```
+
+output:
+```
+sph-login0-c.hpc.sph.washington.edu has address 10.66.62.240
+```
+
+I added an export:
+```bash
+vi /etc/exports
+tail -1 /etc/exports
+```
+
+'tail' output:
+```
+/etc/munge 10.66.62.240/21(async,rw,no_subtree_check)
+```
+
+I enabled the export:
+```bash
+exportfs -r
+showmount -e localhost
+```
+
+'showmount' output:
+```
+Export list for localhost:
+/etc/munge 10.66.62.240/21
+```
 
 #### go
 

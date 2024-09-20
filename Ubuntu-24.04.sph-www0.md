@@ -82,7 +82,7 @@ Note: For use on Biostat and SPH systems, this 4096-address UW-allocated subnet 
 I verified that corresponding \*.243 IP addresses were available, then I proceeded to create three pairs of public A and PTR records:
 ```text
 Public network: sph-www0.hpc.sph.washington.edu - 10.171.246.243
-Storage (aka "NFS") network: sph-sss0-s.hpc.sph.washington.edu - 10.66.54.243
+Storage (aka "NFS") network: sph-www0-s.hpc.sph.washington.edu - 10.66.54.243
 Compute (aka "cluster") network: sph-www0-c.hpc.sph.washington.edu - 10.66.62.243
 ```
 

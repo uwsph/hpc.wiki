@@ -715,7 +715,7 @@ At the confirmation pop-up window, I tabbed to select ...
 At the server Profile screen, I entered:
 ```
 Your name: maint
-Your server's name: sph-login0
+Your server's name: sph-www0
 Pick a username: maint
 Choose a password: <-sph-hpc-root-password->
 Confirm your password: <-sph-hpc-root-password->
@@ -2202,7 +2202,7 @@ sudo -i
 
 I returned to the first ssh terminal where I was still logged on as maint, logged off, then verified that I could still log on:
 ```bash
-ssh -l maint sph-login0.hpc.sph.washington.edu
+ssh -l maint sph-www0.hpc.sph.washington.edu
 ```
 
 output:

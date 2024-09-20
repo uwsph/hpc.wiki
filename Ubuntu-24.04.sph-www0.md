@@ -706,6 +706,7 @@ At the confirmation pop-up window, I tabbed to select ...
 ```
 
 ... and hit
+```
 [Enter]
 ```
 
@@ -871,7 +872,7 @@ passwd root
 
 Note that SSH login for root is disabled by default:
 ```bash
-grep #PermitRootLogin /etc/ssh/sshd_config`
+grep PermitRootLogin
 ```
 
 output:

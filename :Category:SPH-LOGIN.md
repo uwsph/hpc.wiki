@@ -1,4 +1,4 @@
-**sph-login - installation/configuration logs**
+### sph-login - installation/configuration logs
 * [[FAI-setup.sph-login0]]
 * [[Nodes‐install.n01‐04.2024.sph‐login0]]
 * [[Ubuntu-24.04.sph-login0]]

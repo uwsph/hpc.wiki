@@ -2294,6 +2294,109 @@ The key's randomart image is:
 
 ### install build deps
 
+For R and its packages (as well as other software), I installed build dependences as follows.
+
+References:
+
+<https://docs.rstudio.com/resources/install-r-source>
+
+<https://askubuntu.com/questions/1512042/ubuntu-24-04-getting-error-you-must-put-some-deb-src-uris-in-your-sources-list>
+
+I temporarily enabled deb-src repositories by editing the apt package-sources file, after setting aside a backup copy of the original:
+```bash
+cp -p /etc/apt/sources.list.d/ubuntu.sources /var/tmp/
+
+vi /etc/apt/sources.list.d/ubuntu.sources
+
+diff /var/tmp/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources
+```
+
+'diff' output:
+```
+11a12,17
+>
+> Types: deb-src
+> URIs: http://us.archive.ubuntu.com/ubuntu/
+> Suites: noble noble-updates noble-backports noble-proposed
+> Components: main restricted universe multiverse
+> Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+```
+
+I refreshed package information: 
+```bash
+apt update
+```
+
+I initiated the R build-dependencies installation process:
+```bash
+apt build-dep r-base
+```
+
+output:
+```
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  at-spi2-common autoconf automake autopoint autotools-dev binutils binutils-common binutils-x86-64-linux-gnu bison
+  build-essential bzip2 ca-certificates-java cpp cpp-13 cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu dconf-gsettings-backend
+  dconf-service debhelper debugedit default-jdk default-jdk-headless default-jre default-jre-headless dh-autoreconf
+  dh-strip-nondeterminism dpkg-dev dwz fonts-lmodern g++ g++-13 g++-13-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-13
+  gcc-13-base gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu gettext gfortran gfortran-13 gfortran-13-x86-64-linux-gnu
+  gfortran-x86-64-linux-gnu gir1.2-freedesktop gir1.2-freedesktop-dev gir1.2-glib-2.0-dev gir1.2-harfbuzz-0.0 gir1.2-pango-1.0
+  icu-devtools intltool-debian java-common libapache-pom-java libarchive-zip-perl libasan8 libasound2-data libasound2t64
+  libatk-bridge2.0-0t64 libatk1.0-0t64 libatomic1 libatspi2.0-0t64 libbinutils libblas-dev libblas3 libblkid-dev libbrotli-dev
+  libbz2-dev libcairo-script-interpreter2 libcairo2-dev libcc1-0 libcolord2 libcommons-logging-java libcommons-parent-java
+  libctf-nobfd0 libctf0 libcurl4-openssl-dev libdatrie-dev libdconf1 libdebhelper-perl libdeflate-dev libdpkg-perl
+  libdrm-amdgpu1 libdrm-intel1 libdrm-nouveau2 libdrm-radeon1 libepoxy0 libexpat1-dev libffi-dev libfile-homedir-perl
+  libfile-stripnondeterminism-perl libfile-which-perl libfontbox-java libfontconfig-dev libfontconfig1-dev libfontenc1
+  libfreetype-dev libfribidi-dev libgcc-13-dev libgfortran-13-dev libgfortran5 libgif7 libgirepository-2.0-0 libgl1
+  libgl1-mesa-dri libglapi-mesa libglib2.0-dev libglib2.0-dev-bin libglvnd0 libglx-mesa0 libglx0 libgomp1 libgprofng0
+  libgraphite2-dev libgtk-3-0t64 libgtk-3-common libharfbuzz-cairo0 libharfbuzz-dev libharfbuzz-gobject0 libharfbuzz-icu0
+  libharfbuzz-subset0 libhwasan0 libice-dev libicu-dev libisl23 libitm1 libjbig-dev libjpeg-dev libjpeg-turbo8-dev libjpeg8-dev
+  libjs-jquery libkpathsea6 liblapack-dev liblapack3 liblcms2-2 liblerc-dev libllvm17t64 liblsan0 liblzma-dev
+  libmime-charset-perl libmount-dev libmpc3 libncurses-dev libpango1.0-dev libpangoxft-1.0-0 libpaper-utils libpaper1
+  libpciaccess0 libpcre2-16-0 libpcre2-32-0 libpcre2-dev libpcre2-posix3 libpcsclite1 libpdfbox-java libpixman-1-dev libpkgconf3
+  libpng-dev libpotrace0 libptexenc1 libpthread-stubs0-dev libquadmath0 libreadline-dev libselinux1-dev libsepol-dev libsframe1
+  libsharpyuv-dev libsm-dev libsombok3 libstdc++-13-dev libsub-override-perl libsynctex2 libteckit0 libtexlua53-5
+  libtext-unidecode-perl libthai-dev libtiff-dev libtiffxx6 libtirpc-dev libtk8.6 libtool libtsan2 libubsan1
+  libunicode-linebreak-perl libvulkan1 libwayland-client0 libwayland-cursor0 libwayland-egl1 libwebp-dev libwebpdecoder3
+  libwebpdemux2 libwebpmux3 libx11-dev libx11-xcb1 libxau-dev libxcb-dri2-0 libxcb-dri3-0 libxcb-glx0 libxcb-present0
+  libxcb-randr0 libxcb-render0-dev libxcb-shm0-dev libxcb-sync1 libxcb-xfixes0 libxcb1-dev libxcomposite1 libxcursor1
+  libxdamage1 libxdmcp-dev libxext-dev libxfixes3 libxfont2 libxft-dev libxi6 libxkbfile1 libxml-libxml-perl
+  libxml-namespacesupport-perl libxml-sax-base-perl libxml-sax-perl libxrandr2 libxrender-dev libxshmfence1 libxss-dev libxss1
+  libxt-dev libxtst6 libxxf86vm1 libyaml-tiny-perl libzstd-dev libzzip-0-13t64 lmodern lto-disabled-list m4 make mpack
+  openjdk-21-jdk openjdk-21-jdk-headless openjdk-21-jre openjdk-21-jre-headless pango1.0-tools pkgconf pkgconf-bin po-debconf
+  preview-latex-style python3-packaging t1utils tcl8.6-dev tex-common texinfo texinfo-lib texlive-base texlive-binaries
+  texlive-extra-utils texlive-fonts-extra texlive-fonts-recommended texlive-latex-base texlive-latex-extra
+  texlive-latex-recommended texlive-luatex texlive-pictures texlive-plain-generic tk8.6 tk8.6-dev uuid-dev x11-xkb-utils
+  x11proto-core-dev x11proto-dev xdg-utils xfonts-base xfonts-encodings xfonts-utils xorg-sgml-doctools xserver-common
+  xtrans-dev xvfb zlib1g-dev
+0 upgraded, 273 newly installed, 0 to remove and 4 not upgraded.
+Need to get 1,156 MB of archives.
+After this operation, 3,304 MB of additional disk space will be used.
+Do you want to continue? [Y/n]
+```
+
+At the prompt, I entered 'Y'
+
+Package installation proceeded to completion.
+
+I installed other desired packages:
+```bash
+apt install -y \
+cmake icewm x2goserver x2goserver-xsession nfs-kernel-server libxml2-dev libssl-dev libpq-dev \
+unixodbc-dev libgdal-dev default-libmysqlclient-dev libmysqlclient-dev libudunits2-dev libnode-dev \
+libgsl-dev libopenblas-dev liblapack-dev liblapacke-dev pipx python3-pip python3-venv virtualenvwrapper \
+python3-pandas rclone environment-modules libglpk-dev python-is-python3
+```
+
+I moved the backup copy of the package-sources file back into place:
+```bash
+cp -p /var/tmp/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources
+```
+
 ### install raid utilities
 
 \- nope, this system is using software raid -
@@ -2304,10 +2407,179 @@ The key's randomart image is:
 
 ### enable logon banner
 
+I enabled a logon banner as follows.
+
+I created a banner file:
+```bash
+cd /etc/ssh
+vi sshd_banner
+cat sshd_banner
+```
+
+'cat' output:
+```
+This system is for authorized users only.  Any unauthorized access is
+prohibited and may result in administrative or legal action.  Authorized
+users are subject to UW School of Public Health system use policies.  Activity
+may be monitored and/or recorded to ensure the activity is authorized, for
+system management, to facilitate protection against unauthorized access,
+and to verify security procedures.  System records may be audited, copied,
+inspected and/or disclosed to UW or law enforcement personnel.  Therefore
+no user, authorized or not, has any expectation of privacy.
+
+DISCONNECT IMMEDIATELY if you do not agree to these terms and conditions
+
+```
+
+I updated the sshd configuration file:
+```bash
+cp sshd_config /var/tmp/
+vi sshd_config
+diff /var/tmp/sshd_config sshd_config
+</pre>
+
+'rcsdiff' output:
+```
+109c109
+< #Banner none
+---
+> Banner /etc/ssh/sshd_banner
+```
+
+I restarted sshd:
+```bash
+systemctl restart ssh
+```
+
+I also updated the motd file (to include the system namesake information, etc ...):
+```bash
+cd /etc/
+vi motd
+cat motd
+```
+
+'cat' output:
+```
+sph-login0.hpc.sph.washington.edu
+(login.hpc.sph.washington.edu)
+------------------------
+
+```
+
+To verify, I did a new login:
+```bash
+ssh login.hpc.sph.washington.edu
+```
+
+output:
+```
+This system is for authorized users only.  Any unauthorized access is
+prohibited and may result in administrative or legal action.  Authorized
+users are subject to UW School of Public Health system use policies.  Activity
+may be monitored and/or recorded to ensure the activity is authorized, for
+system management, to facilitate protection against unauthorized access,
+and to verify security procedures.  System records may be audited, copied,
+inspected and/or disclosed to UW or law enforcement personnel.  Therefore
+no user, authorized or not, has any expectation of privacy.
+
+DISCONNECT IMMEDIATELY if you do not agree to these terms and conditions
+
+rmoulton@login.hpc.sph.washington.edu's password:
+sph-login0.hpc.sph.washington.edu
+(login.hpc.sph.washington.edu)
+------------------------
+
+Last login: Mon Aug 12 15:37:17 2024 from 10.104.148.72
+```
+
+I logged off:
+```bash
+exit
+```
+
 ### install cluster utils
 I installed and configured some cluster-specific utilities.
 
 #### mariadb
+MariaDB is required for Slurm. I installed it ...
+```bash
+apt -y install mariadb-server 
+```
+
+... then I ran the secure-installation script:
+```bash
+mysql_secure_installation
+```
+
+input/output:
+```
+NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MariaDB
+      SERVERS IN PRODUCTION USE!  PLEASE READ EACH STEP CAREFULLY!
+
+In order to log into MariaDB to secure it, we'll need the current
+password for the root user. If you've just installed MariaDB, and
+haven't set the root password yet, you should just press enter here.
+
+Enter current password for root (enter for none):
+OK, successfully used password, moving on...
+
+Setting the root password or using the unix_socket ensures that nobody
+can log into the MariaDB root user without the proper authorisation.
+
+You already have your root account protected, so you can safely answer 'n'.
+
+Switch to unix_socket authentication [Y/n] n
+ ... skipping.
+
+You already have your root account protected, so you can safely answer 'n'.
+
+Change the root password? [Y/n]
+New password:
+Re-enter new password:
+Password updated successfully!
+Reloading privilege tables..
+ ... Success!
+
+By default, a MariaDB installation has an anonymous user, allowing anyone
+to log into MariaDB without having to have a user account created for
+them.  This is intended only for testing, and to make the installation
+go a bit smoother.  You should remove them before moving into a
+production environment.
+
+Remove anonymous users? [Y/n]
+ ... Success!
+
+Normally, root should only be allowed to connect from 'localhost'.  This
+ensures that someone cannot guess at the root password from the network.
+
+Disallow root login remotely? [Y/n]
+ ... Success!
+
+By default, MariaDB comes with a database named 'test' that anyone can
+access.  This is also intended only for testing, and should be removed
+before moving into a production environment.
+
+Remove test database and access to it? [Y/n]
+ - Dropping test database...
+ ... Success!
+ - Removing privileges on test database...
+ ... Success!
+
+Reloading the privilege tables will ensure that all changes made so far
+will take effect immediately.
+
+Reload privilege tables now? [Y/n]
+ ... Success!
+
+Cleaning up...
+
+All done!  If you've completed all of the above steps, your MariaDB
+installation should now be secure.
+
+Thanks for using MariaDB!
+```
+
+Note: MariaDB will be configured for Slurm use later.
 
 #### munge
 

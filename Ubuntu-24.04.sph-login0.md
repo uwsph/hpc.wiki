@@ -2436,9 +2436,9 @@ I updated the sshd configuration file:
 cp sshd_config /var/tmp/
 vi sshd_config
 diff /var/tmp/sshd_config sshd_config
-</pre>
+```
 
-'rcsdiff' output:
+'diff' output:
 ```
 109c109
 < #Banner none

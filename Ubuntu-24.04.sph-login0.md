@@ -2762,8 +2762,8 @@ showmount -e localhost
 'showmount' output:
 ```
 Export list for localhost:
-/usr/local 10.66.63.141/21
-/etc/munge 10.66.63.141/21
+/usr/local 10.66.62.240/21
+/etc/munge 10.66.62.240/21
 ```
 
 #### slurm
@@ -2772,7 +2772,7 @@ I installed and configured Slurm:
 [[Slurm-23.11.6.sph-login0]]
 
 #### apache
-For various web services (ubuntu package repo, Grafana, other?), I installed apache:
+For various web services (ubuntu package repo, Grafana, other tbd? ...), I installed apache:
 
 [[Apache.install.sph-login0]]
 
@@ -2785,20 +2785,44 @@ I installed and configured Grafana (and Prometheus):
 I installed some essential research software.
 
 #### mkl
+I installed and configured oneMKL:
+
+[[MKL-2022.0.2.cbs]]
 
 #### mpi
+I installed and configured Open MPI:
+
+[[Openmpi-4.1.4.cbs]]
 
 #### singularity
+I installed and configured Singularity
+
+[[Singularity-4.1.4.cbs]]
 
 #### R
+I installed and configured R:
+
+[[R-4.3.3.cbs]]
 
 #### texlive
+I installed texlive:
+
+[[Texlive-2024.cbs]]
 
 #### emacs
+I installed emacs and ESS:
+
+[[Emacs-29.1.cbs]]
 
 ### install fai
+I installed and configured FAI:
+
+[[FAI-setup.sph-login0]]
 
 ### build nodes
+I (re)built compute nodes. This process is logged separately.
+
+[[Nodes-install.all.2024.cbs-divid]]
 
 ### install additional software
 

@@ -74,13 +74,13 @@ Then for "private" (non-routed) storage and compute IP address assignments, I na
 <https://networks.uw.edu/networks/dns/subnet/owner/uw/network/10.66.48.0/20>
 
 Note: For use on Biostat and SPH systems, this 4096-address UW-allocated subnet range is privately utilized as two /21 (2048-address) ranges:
-```text
+```
 10.66.48.0/21
 10.66.56.0/21
 ```
 
 I verified that corresponding \*.243 IP addresses were available, then I proceeded to create three pairs of public A and PTR records:
-```text
+```
 Public network: sph-www0.hpc.sph.washington.edu - 10.171.246.243
 Storage (aka "NFS") network: sph-www0-s.hpc.sph.washington.edu - 10.66.54.243
 Compute (aka "cluster") network: sph-www0-c.hpc.sph.washington.edu - 10.66.62.243
@@ -115,12 +115,12 @@ Previously, from the Ubuntu download site ...
 <https://ubuntu.com/download/server>
 
 ... the Ubuntu Server live ISO image file was downloaded:
-```text
+```
 ubuntu-24.04.1-live-server-amd64.iso
 ```
 
 It has been saved to an installation media storage directory on the hypervisor:
-```text
+```
 sph-infra0:/var/os-ISOs/
 ```
 
@@ -140,7 +140,7 @@ xauth list | tail -1
 ```
 
 output:
-```text
+```
 sph-infra0.hpc.sph.washington.edu/unix:10  MIT-MAGIC-COOKIE-1  faa23f11ec41dc482e18c81d9aeaf7fa
 ```
 
@@ -164,13 +164,13 @@ grep "source bridge" /etc/libvirt/qemu/*.xml
 ```
 
 output:
-```text
+```
 grep: /etc/libvirt/qemu/*.xml: No such file or directory
 ```
 Note: On this new hypervisor system no VMs have been created yet.
 
 For this system, I will assign:
-```text
+```
 public: br0
 storage/compute: br1
 ```
@@ -183,68 +183,68 @@ virt-manager &
 ```
 
 In the graphical "Virtual Machine Manager" window, with "localhost (QEMU)" selected, I clicked
-```text
+```
 [Create a new virtual machine]
 ```
 
 In the subsequent windows, I entered the following settings:
 
 In the "Create a new virtual machine Step 1 of 5" window
-```text
+```
 [x] Local install media (ISO image or CDROM)
 ```
 
 I clicked
-```text
+```
 [Forward]
 ```
 
 In the "Create a new virtual machine Step 2 of 5" window
-```text
+```
 Choose ISO or CDROM install media: /var/os-ISOs/ubuntu-24.04.1-live-server-amd64.iso
 [x] Automatically detect operating system based on install media
 Choose the operating system you are installing: Ubuntu 24.04 LTS
 ```
 
 I clicked
-```text
+```
 [Forward]
 ```
 
 In the "Create a new virtual machine Step 3 of 5" window
-```text
+```
 Memory (RAM): 8192 MB
 CPUs: 2
 ```
 
 I clicked
-```text
+```
 [Forward]
 ```
 
 In the "Create a new virtual machine Step 4 of 5" window
-```text
+```
 [x] Enable storage for this virtual machine
 [x] Select or create custom storage:
 ```
 
 I clicked
-```text
+```
 [Manage...]
 ```
 
 In the pop-up locate-or-create storage window, in the left-hand panel I selected ...
-```text
+```
 guest_images
 ```
 
 ... then in the right-hand panel in order to create a new volume I clicked the plus-symbol icon:
-```text
+```
 [+]
 ```
 
 In the resulting create-storage-volume pop-up window, I entered ...
-```text
+```
 Name: sph-www0
 Format: qcow2
 Capacity: 100.0 GiB
@@ -252,21 +252,21 @@ Capacity: 100.0 GiB
 ```
 
 ... and clicked
-```text
+```
 [Finish]
 ```
 
 Back at the locate-or-create-storage window, with sph-www0.qcow2 auto-selected, I clicked
-```text
+```
 [Choose Volume]
 ```
 
 Back at the create-new-vm window, I clicked
-```text
+```
 [Forward]
 ```
 In the "Create a new virtual machine Step 5 of 5" window, a summary of installation settings was displayed, including an automatically-generated name:
-```text
+```
 Name: ubuntu24.04
 OS: Ubuntu 24.04
 Install: Local CDROM/ISO
@@ -276,59 +276,59 @@ Storage: 100.0 GiB /guest_images/sph-www0.qcow2
 ```
 
 I changed the name:
-```text
+```
 Name: sph-www0
 ```
 
 I selected ...
-```text
+```
 [x] Customize configuration before install
 ```
 
 ... and in the "Network selection" section, from the drop-down network device list, I selected:
-```text
+```
 Virtual network 'br0' : Bridge network
 ```
 
 I clicked
-```text
+```
 [Finish]
 ```
 
 In the subsequent "sph-www0 on QEMU/KVM" window, below the left-hand panel, I clicked
-```text
+```
 [Add Hardware]
 ```
 
 in the left-hand menu I selected
-```text
+```
 Network
 ```
 
 in the right-hand window
-```text
+```
 Network source: Virtual network 'br1' : Bridge network
 MAC address: \[x\] 52:54:00:98:2e:1e
 Device model: virtio
 ```
 
 I clicked ...
-```text
+```
 [Finish]
 ```
 
 ... then in the left-hand panel, I selected "Boot Options". In the right-hand panel, I selected:
-```text
+```
 [x] Start virtual machine on host boot up
 ```
 
 I clicked
-```text
+```
 [Apply]
 ```
 
 I clicked
-```text
+```
 [Begin Installation]
 ```
 
@@ -339,78 +339,78 @@ The interactive Ubuntu Server installation utility loaded. I entered settings as
 #### language
 
 At the Language screen, I selected ...
-```text
+```
 English
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the Keyboard screen, I left the default settings unchanged:
-```text
+```
 Layout: English (US)
 Variant: English (US)
 ```
 
 I tabbed to move to the bottom of the screen and select
 ...
-```text
+```
 [Done]
 ```
 
 ... then I hit
-```text
+```
 [Enter]
 ```
 
 #### type
 
 At the type-of-installation screen, I selected ...
-```text
+```
 Ubuntu Server
 ```
 
 I tabbed to move to the bottom of the screen and select ...
-```text
+```
 [Done]
 ```
 
 ... then I hit
-```text
+```
 [Enter]
 ```
 
 #### network connections
 
 At the network connections screen, I tabbed to select ...
-```text
+```
 [enp1s0]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 In the drop-down menu, I selected ...
-```text
+```
 Edit IPv4
 ```
 
 ... and hit
-```text
+```
 [enter]
 ```
 
 In the Method drop-down menu, I selected ...
-```text
+```
 Manual
 ```
 
 ... then I entered:
-```text
+```
 Subnet: 10.171.246.128/25
 Address: 10.171.246.243
 Gateway: 10.171.246.129
@@ -419,42 +419,42 @@ Search Domains: hpc.sph.washington.edu, sph.washington.edu
 ```
 
 I tabbed to select ...
-```text
+```
 [Save]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 Back at the network connections screen, I tabbed to select ...
-```text
+```
 [enp2s0]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 In the drop-down menu, I selected ...
-```text
+```
 Edit IPv4
 ```
 
 ... and hit
-```text
+```
 [enter]
 ```
 
 In the Method drop-down menu, I selected ...
-```text
+```
 Manual
 ```
 
 ... then I entered:
-```text
+```
 Subnet: 10.66.48.0/21
 Address: 10.66.54.243
 Gateway: <blank>
@@ -463,22 +463,22 @@ Search Domains: <blank>
 ```
 
 I tabbed to select ...
-```text
+```
 [Save]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 Upon completion I tabbed to select ...
-```text
+```
 [Done]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
@@ -487,143 +487,143 @@ Note: Later, a second IP address (for the compute subnet) will be assigned to th
 #### internet settings
 
 At the Proxy screen, I simply tabbed to select ...
-```text
+```
 [Done]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the Ubuntu archive mirror screen, I simply tabbed to select ...
-```text
+```
 [Done]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the "Installer update available" screen, I simply tabbed to select ...
-```text
+```
 [Continue without updating]
-```text
+```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 #### storage config
 
 At the storage configuration screen, I tabbed down to ...
-```text
+```
 [ ] Custom storage layout
 ```
 
 ... and hit \[space\] to enable it:
-```text
+```
 [x] Custom storage layout
 ```
 
 Note: Doing so effectively disables the default guided-storage option.
 
 Then I tabbed to select ...
-```text
+```
 [Done]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the subsequent screen, I proceeded to create partitions as follows.
 
 In the AVAILABLE DEVICES section, a single device was listed:
-```text
+```
 [ /dev/vda local disk 100.000G > ]
 ```
 
 Under that device, I selected ...
-```text
+```
 [free space 99.998G >]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 In the resulting drop-down menu, I selected ...
-```text
+```
 [ Add GPT Partition > ]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the add-gpt-partition pop-up window, I specified the desired size ...
 
 Note that this will be used for the boot partition.
-```text
+```
 Size: 1G
 ```
 
 ... and in the Format drop-down menu, I selected:
-```text
+```
 Format: [ Leave unformatted ]
 ```
 
 Then I tabbed to select ...
-```text
+```
 [ Create ]
 ```
 
 ... and hit
-```text
+```
 [Enter]
-```text
+```
 
 Back at the main storage-configuration screen, I returned to the same device, selected 'free space' again, and hit
-```text
+```
 [Enter]
 ```
 
 In the resulting drop-down menu, I selected the GPT option again ...
-```text
+```
 [ Add GPT Partition > ]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 In the add-gpt-partition pop-up window, in order to create a 'root' partition, I entered ...
-```text
+```
 Size: 10G
 Format: ext4
 Mount: /
 ```
 
 ... then I tabbed to select ...
-```text
+```
 [ Create ]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 Back at the main storage-configuration screen, I repeated this add-partition step several times, in order to create other desired
 partitions:
-```text
+```
 ------------------------------------------------------------------------
 Size: 10G
 Format: ext4
@@ -692,16 +692,16 @@ Back at the main storage-configuration screen, I reviewed the resulting configur
      -------------------------------------------------------------------------------------
 
 Satisfied with the storage configuration, I tabbed to select ...
-```text
+```
 [Done]
 ```
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the confirmation pop-up window, I tabbed to select ...
-```text
+```
 [Continue]
 ```
 
@@ -712,7 +712,7 @@ At the confirmation pop-up window, I tabbed to select ...
 #### profile
 
 At the server Profile screen, I entered:
-```text
+```
 Your name: maint
 Your server's name: sph-login0
 Pick a username: maint
@@ -721,64 +721,64 @@ Confirm your password: <-sph-hpc-root-password->
 ```
 
 Upon completion, I tabbed to select ...
-```text
+```
 [Done]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 #### ubuntu pro
 
 At the upgrade-to-ubuntu-pro screen, I left the default setting selected ...
-```text
+```
 [ ] Enable Ubuntu Pro
 [x] Skip for now
 ```
 
 ... and simply tabbed to select ...
-```text
+```
 [Continue]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 #### ssh
 
 At the ssh setup screen, I arrowed down to ...
-```text
+```
 [ ] Install OpenSSH server
 ```
 
 ... and hit \[space\] to enable it:
-```text
+```
 [x] Install OpenSSH server
 ```
 
 Then I tabbed to select ...
-```text
+```
 [Done]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 #### snaps
 
 At the Snaps (application-and-dependency bundles) screen, I simply tabbed to select ...
-```text
+```
 [Done]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
@@ -787,12 +787,12 @@ Installation proceeded.
 Ultimately, installation took about fifteen minutes.
 
 Upon successful completion, I tabbed to select ...
-```text
+```
 [Reboot Now]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
@@ -804,7 +804,7 @@ ping -c1 google.com`
 ```
 
 'ping' output (example):
-```text
+```
 PING google.com (142.251.33.110) 56(84) bytes of data.
 64 bytes from sea30s10-in-f14.1e100.net (142.251.33.110): icmp_seq=1 ttl=57 time=1.20 ms
 --- google.com ping statistics ---
@@ -834,7 +834,7 @@ diff /var/tmp/ufw /etc/default/ufw
 ```
 
 'diff' output:
-```text
+```
 7c7
 < IPV6=yes
 ---
@@ -854,7 +854,7 @@ ufw status
 ```
 
 'ufw status' output:
-```text
+```
 Status: active
 
 To                         Action      From
@@ -875,7 +875,7 @@ grep #PermitRootLogin /etc/ssh/sshd_config`
 ```
 
 output:
-```text
+```
 #PermitRootLogin prohibit-password`
 ```
 
@@ -888,7 +888,7 @@ hostname -f
 ```
 
 'hostname' output:
-```text
+```
 sph-www0.hpc.sph.washington.edu
 ```
 
@@ -936,7 +936,7 @@ ip a
 ```
 
 'ip' output:
-```text
+```
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
         link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
         inet 127.0.0.1/8 scope host lo
@@ -975,7 +975,7 @@ ping -c1 sph-login0-c`
 ```
 
 output:
-```text
+```
 PING sph-login0-c.hpc.sph.washington.edu (10.66.62.240) 56(84) bytes of data.
 64 bytes from sph-login0-c.hpc.sph.washington.edu (10.66.62.240): icmp_seq=1 ttl=64 time=0.707 ms
 --- sph-login0-c.hpc.sph.washington.edu ping statistics ---
@@ -1021,17 +1021,17 @@ links autofs rcs acct chrony rename fail2ban
 For the 'postfix' package (a 'mailutils' dependency), an interactive package-configuration utility was automatically launched.
 
 At the postfix-configuration screen I arrowed down to select ...
-```text
+```
 No configuration
 ```
 
 ... then I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
@@ -1047,7 +1047,7 @@ fail2ban-client status
 ```
 
 output:
-```text
+```
 Status
 |- Number of jail:  1
 `- Jail list:   sshd
@@ -1059,7 +1059,7 @@ cat jail.d/defaults-debian.conf`
 ```
 
 output:
-```text
+```
 [sshd]
 enabled = true
 ```
@@ -1078,7 +1078,7 @@ diff /var/tmp/jail.local jail.local
 ```
 
 'diff' output:
-```text
+```
 16c16,17
 < sender = root@<fq-hostname>
 ---
@@ -1113,7 +1113,7 @@ fail2ban-client status
 ```
 
 'fail2ban-client' output:
-```text
+```
 Status
     |- Number of jail:  1
     `- Jail list:   sshd
@@ -1148,7 +1148,7 @@ timedatectl status
 ```
 
 output:
-```text
+```
                    Local time: Fri 2024-09-06 16:03:33 PDT
                Universal time: Fri 2024-09-06 23:03:33 UTC
                      RTC time: Fri 2024-09-06 23:03:33
@@ -1164,7 +1164,7 @@ egrep -v '^\s*(#|$)' /etc/chrony/chrony.conf
 ```
 
 output:
-```text
+```
 confdir /etc/chrony/conf.d
 pool ntp.ubuntu.com        iburst maxsources 4
 pool 0.ubuntu.pool.ntp.org iburst maxsources 1
@@ -1190,127 +1190,127 @@ dpkg-reconfigure postfix
 ```
 
 At the configuration-type screen I arrowed down to select ...
-```text
+```
 Internet Site
 ```
 
 ... then I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```bash
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I left the fully-qualified host name unchanged:
-```text
+```
 System mail name: sph-www0.hpc.sph.washington.edu
 ```
 
 ... then I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I entered the root mail alias:
-```text
+```
 Root and postmaster mail recipient: bstatsys@uw.edu
 ```
 
 ... then I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I noted that default accept-for-delivery destinations were automatically set:
-```text
+```
 Other domains to accept mail for (blank for none):
 $myhostname, sph-infra0.hpc.sph.washington.edu, localhost.hpc.sph.washington.edu, , localhost
 ```
 
 I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I noted that force-synchronous-updates was disabled by default:
-```text
+```
 Force synchronous updates on mail queue?
 Yes
 [No]
 ```
 
 I hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I noted that default network blocks were automatically set:
-```text
+```
 Local networks: 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
 ```
 
 I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I noted that default mailbox size was automatically set to 'no limit':
-```text
+```
 Mailbox size limit: 0
 ```
 
 I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I noted that the address extension character was set to '+':
-```text
+```
 Local address extension character: +
 ```
 
 In order to disable address extensions I deleted the '+' symbol.
 
 Then I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
 At the next screen, I noted that all network protocols were enabled by default:
-```text
+```
 Internet protocols to use:
 [all]
 ipv6
@@ -1318,12 +1318,12 @@ ipv4
 ```
 
 I tabbed to the bottom of the screen to select ...
-```text
+```
 [Ok]
 ```
 
 ... and hit
-```text
+```
 [Enter]
 ```
 
@@ -1338,7 +1338,7 @@ cat aliases
 ```
 
 'cat' output:
-```text
+```
 # See man 5 aliases for format
 postmaster:    root
 servermon-notify:    root
@@ -1378,7 +1378,7 @@ cat /etc/postfix/sasl_passwd
 ```bash
 
 'cat' output:
-```text
+```
 [smtp.washington.edu] biostatsmtp:<-actual pw from keepass->
 ```
 
@@ -1405,7 +1405,7 @@ systemctl status postfix
 ```
 
 'systemctl status' output:
-```text
+```
     ● postfix.service - Postfix Mail Transport Agent
          Loaded: loaded (/usr/lib/systemd/system/postfix.service; enabled; preset: enabled)
          Active: active (exited) since Mon 2024-09-09 09:45:23 PDT; 17ms ago
@@ -1441,7 +1441,7 @@ cat /etc/motd
 ```
 
 'cat' output:
-```text
+```
 sph-www0.hpc.sph.washington.edu
 ------------------------
 ```
@@ -1485,7 +1485,7 @@ ssh -l maint sph-www0.hpc.sph.washington.edu
 ```
 
 'ssh' output:
-```text
+```
 maint@sph-www0.hpc.sph.washington.edu's password:
 sph-www0.hpc.sph.washington.edu
 ------------------------
@@ -1507,7 +1507,7 @@ diff /var/tmp/00logwatch /etc/cron.daily/00logwatch
 ```
 
 'diff' output:
-```text
+```
 7c7
 < /usr/sbin/logwatch --output mail
 ---

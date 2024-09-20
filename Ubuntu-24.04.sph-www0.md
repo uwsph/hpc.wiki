@@ -2076,7 +2076,7 @@ systemctl restart ssh
 
 ### test auth and automount
 
-I tested authentication (but not automount, since it isn't in use) as follows.
+I tested authentication and automount as follows.
 
 I verified that user/group enumeration was working:
 ```bash

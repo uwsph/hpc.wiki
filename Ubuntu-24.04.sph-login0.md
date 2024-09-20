@@ -2717,14 +2717,69 @@ Export list for localhost:
 ```
 
 #### go
+Go is needed for compilation of some essential applications. I installed it as follows.
+
+References:
+
+<https://docs.sylabs.io/guides/latest/admin-guide/installation.html#install-go>
+
+<https://go.dev/dl/>
+
+After identifying the current version, I downloaded, unpacked, and installed it ...
+```bash
+export VERSION=1.22.4 OS=linux ARCH=amd64 && \
+wget https://dl.google.com/go/go$VERSION.$OS-$ARCH.tar.gz && \
+tar -C /usr/local -xzvf go$VERSION.$OS-$ARCH.tar.gz && \
+rm go$VERSION.$OS-$ARCH.tar.gz
+```
+... then I set its environment:
+```bash
+echo 'export GOPATH=${HOME}/go' >> ~/.bashrc && \
+echo 'export PATH=/usr/local/go/bin:${PATH}:${GOPATH}/bin' >> ~/.bashrc && \
+source ~/.bashrc
+```
+
+to do: update above to reflect subsequent installation of newer version
 
 #### shared-software mount
+Some applications are expected to be compiled and installed in /usr/local. In order to make that directory available on compute-node systems, I set up an nfs export:
+```bash
+vi /etc/exports
+tail -1 /etc/exports
+```
+
+'tail' output:
+```
+/usr/local 10.66.62.240/21(async,rw,no_subtree_check)
+```
+
+I enabled the export:
+```bash
+exportfs -r
+showmount -e localhost
+```
+
+'showmount' output:
+```
+Export list for localhost:
+/usr/local 10.66.63.141/21
+/etc/munge 10.66.63.141/21
+```
 
 #### slurm
+I installed and configured Slurm:
+
+[[Slurm-23.11.6.sph-login0]]
 
 #### apache
+For various web services (ubuntu package repo, Grafana, other?), I installed apache:
+
+[[Apache.install.sph-login0]]
 
 #### grafana
+I installed and configured Grafana (and Prometheus):
+
+[[Grafana%2BPrometheus.install.sph-login0]]
 
 ### install essential software
 I installed some essential research software.

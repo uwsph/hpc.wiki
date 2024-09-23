@@ -208,7 +208,7 @@ Search Domains: hpc.sph.washington.edu, sph.washington.edu
 
 I tabbed to select [Save] and hit [Enter]
 
-Back at the network connections screen, I selected 'bond0' and entered the appropriate settings for the storage subnet:
+Back at the network connections screen, I selected 'bond1' and entered the appropriate settings for the storage subnet:
 ```
 Subnet: 10.66.48.0/21
 Address: 10.66.54.240
@@ -250,81 +250,41 @@ In the AVAILABLE DEVICES section, three devices were listed:
 [ ST4000NM0024-1HT178_Z4F0KDQA local disk 3.638T > ]
 ```
 
-I selected the first-listed device:
+I selected the first-listed device ...
 ```
 [ ST4000NM0024-1HT178_Z4F0KC2D local disk 3.638T > ]
 ```
 
-In its corresponding drop-down menu I selected:
-```
-[Use as Boot Device]
-```
+... then in its corresponding drop-down menu I selected [Use as Boot Device]
 
-Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, I selected the second-listed device:
+Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, I selected the second-listed device ...
 ```
 [ ST4000NM0024-1HT178_Z4F0KD9X local disk 3.638T > ]
 ```
 
-In its corresponding drop-down menu I selected:
-```
-[Add As Another Boot Device]
-```
+... then in its corresponding drop-down menu I selected [Add As Another Boot Device]
 
-Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, I selected the third-listed device:
+Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, I selected the third-listed device ...
 ```
 [ ST4000NM0024-1HT178_Z4F0KDQA local disk 3.638T > ]
 ```
 
-In its corresponding drop-down menu I selected:
-```
-[Add As Another Boot Device]
-```
+... then in its corresponding drop-down menu I selected [Add As Another Boot Device]
+
 Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, under the first device, I selected ...
 ```
 [ free space 3.638T > ]
 ```
 
-... and hit
-```
-[Enter]
-```
+... and hit [Enter]
 
-In the resulting drop-down menu, I selected ...
-```
-[ Add GPT Partition > ]
-```
+In the resulting drop-down menu, I selected [ Add GPT Partition > ] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
-
-At the add-gpt-partition pop-up window, I left size unspecified (in order to use all space), and in the Format drop-down menu, I selected:
-```
-Format: [ Leave unformatted ]
-```
-
-Then I tabbed to select ...
-```
-[ Create ]
-```
-
-... and hit
-```
-[Enter]
-```
+At the add-gpt-partition pop-up window, I left size unspecified (in order to use all space), and in the Format drop-down menu, I selected [Leave unformatted] then I tabbed to select [Create] and hit [Enter]
 
 Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, for the free space of the second and third devices, I repeated the above add-gpt-partition steps.
 
-Back at the main storage-configuration screen, I tabbed down to ...
-```
-[ Create software RAID (md) > ]
-```
-
-... and hit
-```
-[Enter]
-```
+Back at the main storage-configuration screen, I tabbed down to [ Create software RAID (md) > ] and hit [Enter]
 
 In the software-RAID configuration pop-up window, I left name and raid level unchanged ...
 ```
@@ -339,20 +299,7 @@ Back at the main storage-configuration screen, in the AVAILABLE DEVICES section,
 [ md0 (new, unused) software RAID 1 3.638T > ]
 ```
 
-Under that device, I selected:
-```
-[ free space 3.638T > ]
-```
-
-In its corresponding drop-down menu I selected:
-```
-[Add GPT Partition]
-```
-
-... and hit
-```
-[Enter]
-```
+Under that device, I selected [ free space 3.638T > ] and in its corresponding drop-down menu I selected [Add GPT Partition] and hit [Enter]
 
 In the add-gpt-partition pop-up window, in order to create a 'root' partition, I entered ...
 ```
@@ -361,15 +308,7 @@ Format: ext4
 Mount: /
 ```
 
-... then I tabbed to select ...
-```
-[ Create ]
-```
-
-... and hit
-```
-[Enter]
-```
+... then I tabbed to select [ Create ] and hit [Enter]
 
 Back at the main storage-configuration screen, I repeated this add-partition step several times, in order to create other desired
 partitions:
@@ -478,24 +417,9 @@ Back at the main storage-configuration screen, I reviewed the resulting configur
       -------------------------------------------------------------------------------------
 
 
-Satisfied with the storage configuration, I tabbed to select ...
-```
-[Done]
-```
-... and hit
-```
-[Enter]
-```
+Satisfied with the storage configuration, I tabbed to select [Done] and hit [Enter]
 
-At the confirmation pop-up window, I tabbed to select ...
-```
-[Continue]
-```
-
-... and hit
-```
-[Enter]
-```
+At the confirmation pop-up window, I tabbed to select [Continue] and hit [Enter]
 
 #### profile
 
@@ -508,15 +432,7 @@ Choose a password: <-sph-hpc-root-password->
 Confirm your password: <-sph-hpc-root-password->
 ```
 
-Upon completion, I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+Upon completion, I tabbed to select [Done] and hit [Enter]
 
 #### ubuntu pro
 
@@ -526,63 +442,22 @@ At the upgrade-to-ubuntu-pro screen, I left the default setting selected ...
 [x] Skip for now
 ```
 
-... and simply tabbed to select ...
-```
-[Continue]
-```
-
-... and hit
-```
-[Enter]
-```
+... and simply tabbed to select [Continue] and hit [Enter]
 
 #### ssh
 
-At the ssh setup screen, I arrowed down to ...
-```
-[ ] Install OpenSSH server
-```
-
-... and hit \[space\] to enable it:
-```
-[x] Install OpenSSH server
-```
-
-Then I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+At the ssh setup screen, I arrowed down to '[ ] Install OpenSSH server' and hit [space] to enable the option. Then I tabbed to select [Done]
+ and hit [Enter]
 
 #### snaps
 
-At the Snaps (application-and-dependency bundles) screen, I simply tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+At the Snaps (application-and-dependency bundles) screen, I simply tabbed to select [Done] and hit [Enter]
 
 Installation proceeded.
 
 Ultimately, installation took about fifteen minutes.
 
-Upon successful completion, I tabbed to select ...
-```
-[Reboot Now]
-```
-
-... and hit
-```
-[Enter]
-```
+Upon successful completion, I tabbed to select [Reboot Now] and hit [Enter]
 
 The system rebooted.
 

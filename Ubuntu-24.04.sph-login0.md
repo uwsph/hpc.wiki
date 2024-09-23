@@ -416,7 +416,6 @@ Back at the main storage-configuration screen, I reviewed the resulting configur
       |     [ Back ]                                                                      |
       -------------------------------------------------------------------------------------
 
-
 Satisfied with the storage configuration, I tabbed to select [Done] and hit [Enter]
 
 At the confirmation pop-up window, I tabbed to select [Continue] and hit [Enter]

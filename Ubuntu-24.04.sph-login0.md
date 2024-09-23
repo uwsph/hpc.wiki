@@ -2443,17 +2443,17 @@ Export list for localhost:
 #### slurm
 I installed and configured Slurm:
 
-[[Slurm-23.11.6.sph-login0]]
+[Slurm-23.11.6.sph-login0](Slurm-23.11.6.sph-login0)
 
 #### apache
 For various web services (ubuntu package repo, Grafana, other tbd? ...), I installed apache:
 
-[[Apache.install.sph-login0]]
+[Apache.install.sph-login0](Apache.install.sph-login0)
 
 #### grafana
 I installed and configured Grafana (and Prometheus):
 
-[[Grafana%2BPrometheus.install.sph-login0]]
+[Grafana.install.sph-login0](Grafana.install.sph-login0)
 
 ### install essential software
 I installed some essential research software.
@@ -2461,42 +2461,42 @@ I installed some essential research software.
 #### mkl
 I installed and configured oneMKL:
 
-[[MKL-2022.0.2.cbs]]
+[MKL-2022.0.2](MKL-2022.0.2)
 
 #### mpi
 I installed and configured Open MPI:
 
-[[Openmpi-4.1.4.cbs]]
+[Openmpi-4.1.4](Openmpi-4.1.4)
 
 #### singularity
 I installed and configured Singularity
 
-[[Singularity-4.1.4.cbs]]
+[Singularity-4.1.4](Singularity-4.1.4)
 
 #### R
 I installed and configured R:
 
-[[R-4.3.3.cbs]]
+[R-4.3.3](R-4.3.3)
 
 #### texlive
 I installed texlive:
 
-[[Texlive-2024.cbs]]
+[Texlive-2024](Texlive-2024)
 
 #### emacs
 I installed emacs and ESS:
 
-[[Emacs-29.1.cbs]]
+[Emacs-29.1](Emacs-29.1)
 
 ### install fai
 I installed and configured FAI:
 
-[[FAI-setup.sph-login0]]
+[FAI-setup.sph-login0](FAI-setup.sph-login0)
 
 ### build nodes
 I (re)built compute nodes. This process is logged separately.
 
-[[Nodes-install.all.2024.cbs-divid]]
+[Nodes‐install.n01‐04.2024.sph‐login0](Nodes‐install.n01‐04.2024.sph‐login0)
 
 ### install additional software
 
@@ -2509,5 +2509,3 @@ I installed additional research software as requested/needed.
 #### plink1
 
 #### plink2
-
-[Category:SPH-LOGIN-MISC](Category:SPH-LOGIN-MISC "wikilink")

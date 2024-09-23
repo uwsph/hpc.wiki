@@ -153,15 +153,7 @@ The interactive Ubuntu Server installation utility loaded. I entered settings as
 
 #### language
 
-At the Language screen, I selected ...
-```
-English
-```
-
-... and hit
-```
-[Enter]
-```
+At the Language screen, I selected 'English and hit [Enter]
 
 At the Keyboard screen, I left the default settings unchanged:
 ```
@@ -169,44 +161,15 @@ Layout: English (US)
 Variant: English (US)
 ```
 
-I tabbed to move to the bottom of the screen and select ...
-```
-[Done]
-```
-
-... then I hit
-```
-[Enter]
-```
+I tabbed to move to the bottom of the screen and select [Done] then I hit [Enter]
 
 #### type
 
-At the type-of-installation screen, I selected ...
-```
-Ubuntu Server
-```
-
-I tabbed to move to the bottom of the screen and select ...
-```
-[Done]
-```
-
-... then I hit
-```
-[Enter]
-```
+At the type-of-installation screen, I selected 'Ubuntu Server' then tabbed to select [Done] and hit [Enter]
 
 #### network connections
 
-At the network connections screen, I tabbed to select ...
-```
-[Create Bond]
-```
-
-... and hit
-```
-[Enter]
-```
+At the network connections screen, I tabbed to select [Create Bond] and hit [Enter]
 
 In the create-bond pop-up screen, I entered ...
 ```
@@ -220,17 +183,7 @@ LACP rate: [slow]
 ```
 ... and hit [Create]
 
-Back at the network connections screen, I repeated the process in order to create a second bond:
-
-I tabbed to select ...
-```
-[Create Bond]
-```
-
-... and hit
-```
-[Enter]
-```
+Back at the network connections screen, in order to create a second bond, I repeated the process. I tabbed to select [Create Bond] and hit [Enter]
 
 In the create-bond pop-up screen, I entered ...
 ```
@@ -253,15 +206,7 @@ Name Servers: 128.95.120.1, 128.95.112.1
 Search Domains: hpc.sph.washington.edu, sph.washington.edu
 ```
 
-I tabbed to select ...
-```
-[Save]
-```
-
-... and hit
-```
-[Enter]
-```
+I tabbed to select [Save] and hit [Enter]
 
 Back at the network connections screen, I selected 'bond0' and entered the appropriate settings for the storage subnet:
 ```
@@ -272,85 +217,29 @@ Name Servers: <blank>
 Search Domains: <blank>
 ```
 
-I tabbed to select ...
-```
-[Save]
-```
+I tabbed to select [Save] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
-
-Upon completion I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+Upon completion I tabbed to select [Done] and hit [Enter]
 
 Note: Later, a second IP address (for the compute subnet) will be assigned to the latter interface.
 
 #### internet settings
 
-At the Proxy screen, I simply tabbed to select ...
-```
-[Done]
-```
+At the Proxy screen, I simply tabbed to select [Done] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
+At the Ubuntu archive mirror screen, I simply tabbed to select [Done] and hit [Enter]
 
-At the Ubuntu archive mirror screen, I simply tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
-
-At the "Installer update available" screen, I simply tabbed to select ...
-```
-[Continue without updating]
-```
-
-... and hit
-```
-[Enter]
-```
+At the "Installer update available" screen, I simply tabbed to select [Continue without updating] and hit [Enter]
 
 #### storage config
 
 Note: This system doesn't have a RAID controller, so software RAID will be used.
 
-At the storage configuration screen, I tabbed down to ...
-```
-[ ] Custom storage layout
-```
-
-... and hit \[space\] to enable it:
-```
-[x] Custom storage layout
-```
+At the storage configuration screen, I tabbed down to '[ ] Custom storage layout' and hit [space] to enable the option.
 
 Note: Doing so effectively disables the default guided-storage option.
 
-Then I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+Then I tabbed to select [Done] and hit [Enter]
 
 At the subsequent screen, I proceeded to create partitions as follows.
 

@@ -182,66 +182,43 @@ I launched the graphical virtual-machine utility:
 virt-manager &
 ```
 
-In the graphical "Virtual Machine Manager" window, with "localhost (QEMU)" selected, I clicked
-```
-[Create a new virtual machine]
-```
+In the graphical "Virtual Machine Manager" window, with "localhost (QEMU)" selected, I clicked [Create a new virtual machine]
 
-In the subsequent windows, I entered the following settings:
+In the subsequent windows, I entered the following settings.
 
-In the "Create a new virtual machine Step 1 of 5" window
+In the "Create a new virtual machine Step 1 of 5" window I selected/enabled ...
 ```
 [x] Local install media (ISO image or CDROM)
 ```
 
-I clicked
-```
-[Forward]
-```
+... then I clicked [Forward]
 
-In the "Create a new virtual machine Step 2 of 5" window
+In the "Create a new virtual machine Step 2 of 5" window, I entered ...
 ```
 Choose ISO or CDROM install media: /var/os-ISOs/ubuntu-24.04.1-live-server-amd64.iso
 [x] Automatically detect operating system based on install media
 Choose the operating system you are installing: Ubuntu 24.04 LTS
 ```
 
-I clicked
-```
-[Forward]
-```
+... then I clicked [Forward]
 
-In the "Create a new virtual machine Step 3 of 5" window
+In the "Create a new virtual machine Step 3 of 5" window I entered ...
 ```
 Memory (RAM): 8192 MB
 CPUs: 2
 ```
 
-I clicked
-```
-[Forward]
-```
+... then I clicked [Forward]
 
-In the "Create a new virtual machine Step 4 of 5" window
+In the "Create a new virtual machine Step 4 of 5" window I entered ...
 ```
 [x] Enable storage for this virtual machine
 [x] Select or create custom storage:
 ```
 
-I clicked
-```
-[Manage...]
-```
+... then I clicked [Manage...]
 
-In the pop-up locate-or-create storage window, in the left-hand panel I selected ...
-```
-guest_images
-```
-
-... then in the right-hand panel in order to create a new volume I clicked the plus-symbol icon:
-```
-[+]
-```
+In the pop-up locate-or-create storage window, in the left-hand panel I selected 'guest_images', then in the right-hand panel in order to create a new volume I clicked the plus-symbol icon: [+]
 
 In the resulting create-storage-volume pop-up window, I entered ...
 ```
@@ -250,21 +227,12 @@ Format: qcow2
 Capacity: 100.0 GiB
 [x] Allocate entire volume now
 ```
+... then I clicked [Finish]
 
-... and clicked
-```
-[Finish]
-```
+Back at the locate-or-create-storage window, with sph-www0.qcow2 auto-selected, I clicked [Choose Volume]
 
-Back at the locate-or-create-storage window, with sph-www0.qcow2 auto-selected, I clicked
-```
-[Choose Volume]
-```
+Back at the create-new-vm window, I clicked [Forward]
 
-Back at the create-new-vm window, I clicked
-```
-[Forward]
-```
 In the "Create a new virtual machine Step 5 of 5" window, a summary of installation settings was displayed, including an automatically-generated name:
 ```
 Name: ubuntu24.04
@@ -275,62 +243,37 @@ CPUs: 2
 Storage: 100.0 GiB /guest_images/sph-www0.qcow2
 ```
 
-I changed the name:
-```
-Name: sph-www0
-```
-
-I selected ...
+I changed the name to 'sph-www0', and I selected/enabled ...
 ```
 [x] Customize configuration before install
 ```
 
-... and in the "Network selection" section, from the drop-down network device list, I selected:
+... then in the "Network selection" section, from the drop-down network device list, I selected ...
 ```
 Virtual network 'br0' : Bridge network
 ```
 
-I clicked
-```
-[Finish]
-```
+... and clicked [Finish]
 
-In the subsequent "sph-www0 on QEMU/KVM" window, below the left-hand panel, I clicked
-```
-[Add Hardware]
-```
+In the subsequent "sph-www0 on QEMU/KVM" window, below the left-hand panel, I clicked [Add Hardware]
 
-in the left-hand menu I selected
-```
-Network
-```
-
-in the right-hand window
+in the left-hand menu I selected 'Network', then in the right-hand window I entered:
 ```
 Network source: Virtual network 'br1' : Bridge network
 MAC address: \[x\] 52:54:00:98:2e:1e
 Device model: virtio
 ```
 
-I clicked ...
-```
-[Finish]
-```
+Note: MAC address and Device model were set automatically.
 
-... then in the left-hand panel, I selected "Boot Options". In the right-hand panel, I selected:
+I clicked [Finish]
+
+In the left-hand panel, I selected "Boot Options". In the right-hand panel, I selected/enabled ...
 ```
 [x] Start virtual machine on host boot up
 ```
 
-I clicked
-```
-[Apply]
-```
-
-I clicked
-```
-[Begin Installation]
-```
+Finally, I clicked [Apply] then clicked [Begin Installation]
 
 ### proceed with initial Ubuntu setup
 
@@ -338,15 +281,7 @@ The interactive Ubuntu Server installation utility loaded. I entered settings as
 
 #### language
 
-At the Language screen, I selected ...
-```
-English
-```
-
-... and hit
-```
-[Enter]
-```
+At the Language screen, I selected 'English and hit [Enter]
 
 At the Keyboard screen, I left the default settings unchanged:
 ```
@@ -354,62 +289,19 @@ Layout: English (US)
 Variant: English (US)
 ```
 
-I tabbed to move to the bottom of the screen and select
-...
-```
-[Done]
-```
-
-... then I hit
-```
-[Enter]
-```
+I tabbed to move to the bottom of the screen and select [Done] then I hit [Enter]
 
 #### type
 
-At the type-of-installation screen, I selected ...
-```
-Ubuntu Server
-```
-
-I tabbed to move to the bottom of the screen and select ...
-```
-[Done]
-```
-
-... then I hit
-```
-[Enter]
-```
+At the type-of-installation screen, I selected 'Ubuntu Server' then tabbed to select [Done] and hit [Enter]
 
 #### network connections
 
-At the network connections screen, I tabbed to select ...
-```
-[enp1s0]
-```
+At the network connections screen, I tabbed to select [enp1s0] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
+In the drop-down menu, I selected [Edit IPv4] and hit [Enter], then in the Method drop-down menu, I selected [Manual]
 
-In the drop-down menu, I selected ...
-```
-Edit IPv4
-```
-
-... and hit
-```
-[enter]
-```
-
-In the Method drop-down menu, I selected ...
-```
-Manual
-```
-
-... then I entered:
+I entered the appropriate settings for the public subnet:
 ```
 Subnet: 10.171.246.128/25
 Address: 10.171.246.243
@@ -418,42 +310,13 @@ Name Servers: 128.95.120.1, 128.95.112.1
 Search Domains: hpc.sph.washington.edu, sph.washington.edu
 ```
 
-I tabbed to select ...
-```
-[Save]
-```
+I tabbed to select [Save] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
+Back at the network connections screen, I tabbed to select [enp2s0] and hit [Enter]
 
-Back at the network connections screen, I tabbed to select ...
-```
-[enp2s0]
-```
+In the drop-down menu, I selected [Edit IPv4] and hit [Enter], then in the Method drop-down menu, I selected [Manual]
 
-... and hit
-```
-[Enter]
-```
-
-In the drop-down menu, I selected ...
-```
-Edit IPv4
-```
-
-... and hit
-```
-[enter]
-```
-
-In the Method drop-down menu, I selected ...
-```
-Manual
-```
-
-... then I entered:
+I entered the appropriate settings for the storage subnet:
 ```
 Subnet: 10.66.48.0/21
 Address: 10.66.54.243
@@ -462,83 +325,27 @@ Name Servers: <blank>
 Search Domains: <blank>
 ```
 
-I tabbed to select ...
-```
-[Save]
-```
+I tabbed to select [Save] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
-
-Upon completion I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+Upon completion I tabbed to select [Done] and hit [Enter]
 
 Note: Later, a second IP address (for the compute subnet) will be assigned to the latter interface.
 
 #### internet settings
 
-At the Proxy screen, I simply tabbed to select ...
-```
-[Done]
-```
+At the Proxy screen, I simply tabbed to select [Done] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
+At the Ubuntu archive mirror screen, I simply tabbed to select [Done] and hit [Enter]
 
-At the Ubuntu archive mirror screen, I simply tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
-
-At the "Installer update available" screen, I simply tabbed to select ...
-```
-[Continue without updating]
-```
-
-... and hit
-```
-[Enter]
-```
+At the "Installer update available" screen, I simply tabbed to select [Continue without updating] and hit [Enter]
 
 #### storage config
 
-At the storage configuration screen, I tabbed down to ...
-```
-[ ] Custom storage layout
-```
-
-... and hit \[space\] to enable it:
-```
-[x] Custom storage layout
-```
+At the storage configuration screen, I tabbed down to '[ ] Custom storage layout' and hit [space] to enable the option.
 
 Note: Doing so effectively disables the default guided-storage option.
 
-Then I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+Then I tabbed to select [Done] and hit [Enter]
 
 At the subsequent screen, I proceeded to create partitions as follows.
 
@@ -552,78 +359,25 @@ Under that device, I selected ...
 [free space 99.998G >]
 ```
 
-... and hit
-```
-[Enter]
-```
+... and hit [Enter]
 
-In the resulting drop-down menu, I selected ...
-```
-[ Add GPT Partition > ]
-```
+In the resulting drop-down menu, I selected [ Add GPT Partition > ] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
-
-At the add-gpt-partition pop-up window, I specified the desired size ...
-
-Note that this will be used for the boot partition.
+In the add-gpt-partition pop-up window, in order to create a 'boot' partition, I entered ...
 ```
 Size: 1G
-```
-
-... and in the Format drop-down menu, I selected:
-```
 Format: [ Leave unformatted ]
 ```
 
-Then I tabbed to select ...
-```
-[ Create ]
-```
-
-... and hit
-```
-[Enter]
-```
-
-Back at the main storage-configuration screen, I returned to the same device, selected 'free space' again, and hit
-```
-[Enter]
-```
-
-In the resulting drop-down menu, I selected the GPT option again ...
-```
-[ Add GPT Partition > ]
-```
-
-... and hit
-```
-[Enter]
-```
-
-In the add-gpt-partition pop-up window, in order to create a 'root' partition, I entered ...
-```
-Size: 10G
-Format: ext4
-Mount: /
-```
-
-... then I tabbed to select ...
-```
-[ Create ]
-```
-
-... and hit
-```
-[Enter]
-```
+... then I tabbed to select [ Create ] and hit [Enter]
 
 Back at the main storage-configuration screen, I repeated this add-partition step several times, in order to create other desired
 partitions:
 ```
+------------------------------------------------------------------------
+Size: 10G
+Format: ext4
+Mount: /
 ------------------------------------------------------------------------
 Size: 10G
 Format: ext4
@@ -691,24 +445,9 @@ Back at the main storage-configuration screen, I reviewed the resulting configur
      |     [ Back ]                                                                      |
      -------------------------------------------------------------------------------------
 
-Satisfied with the storage configuration, I tabbed to select ...
-```
-[Done]
-```
-... and hit
-```
-[Enter]
-```
+Satisfied with the storage configuration, I tabbed to select [Done] and hit [Enter]
 
-At the confirmation pop-up window, I tabbed to select ...
-```
-[Continue]
-```
-
-... and hit
-```
-[Enter]
-```
+At the confirmation pop-up window, I tabbed to select [Continue] and hit [Enter]
 
 #### profile
 
@@ -721,15 +460,7 @@ Choose a password: <-sph-hpc-root-password->
 Confirm your password: <-sph-hpc-root-password->
 ```
 
-Upon completion, I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+Upon completion, I tabbed to select [Done] and hit [Enter]
 
 #### ubuntu pro
 
@@ -739,63 +470,22 @@ At the upgrade-to-ubuntu-pro screen, I left the default setting selected ...
 [x] Skip for now
 ```
 
-... and simply tabbed to select ...
-```
-[Continue]
-```
-
-... and hit
-```
-[Enter]
-```
+... and simply tabbed to select [Continue] and hit [Enter]
 
 #### ssh
 
-At the ssh setup screen, I arrowed down to ...
-```
-[ ] Install OpenSSH server
-```
-
-... and hit \[space\] to enable it:
-```
-[x] Install OpenSSH server
-```
-
-Then I tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+At the ssh setup screen, I arrowed down to '[ ] Install OpenSSH server' and hit [space] to enable the option. Then I tabbed to select [Done]
+ and hit [Enter]
 
 #### snaps
 
-At the Snaps (application-and-dependency bundles) screen, I simply tabbed to select ...
-```
-[Done]
-```
-
-... and hit
-```
-[Enter]
-```
+At the Snaps (application-and-dependency bundles) screen, I simply tabbed to select [Done] and hit [Enter]
 
 Installation proceeded.
 
 Ultimately, installation took about fifteen minutes.
 
-Upon successful completion, I tabbed to select ...
-```
-[Reboot Now]
-```
-
-... and hit
-```
-[Enter]
-```
+Upon successful completion, I tabbed to select [Reboot Now] and hit [Enter]
 
 The system rebooted.
 

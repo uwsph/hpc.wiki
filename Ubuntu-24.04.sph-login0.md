@@ -534,12 +534,12 @@ passwd root
 
 Note that SSH login for root is disabled by default:
 ```bash
-grep #PermitRootLogin /etc/ssh/sshd_config`
+grep PermitRootLogin /etc/ssh/sshd_config
 ```
 
 output:
 ```
-#PermitRootLogin prohibit-password`
+#PermitRootLogin prohibit-password
 ```
 
 ### set fqdn
@@ -877,50 +877,21 @@ With Postfix installed (in a previous step), I re-ran the package-configuration 
 dpkg-reconfigure postfix
 ```
 
-At the configuration-type screen I arrowed down to select ...
-```
-Internet Site
-```
+At the configuration-type screen I arrowed down to select 'Internet Site' then I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
-... then I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
-
-At the next screen, I left the fully-qualified host name unchanged:
+At the next screen, I left the fully-qualified host name unchanged ...
 ```
 System mail name: sph-login0.hpc.sph.washington.edu
 ```
 
-... then I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
+... then I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
-... and hit
-```
-[Enter]
-```
-
-At the next screen, I entered the root mail alias:
+At the next screen, I entered the root mail alias ...
 ```
 Root and postmaster mail recipient: bstatsys@uw.edu
 ```
 
-... then I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
+... then I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At the next screen, I noted that default accept-for-delivery destinations were automatically set:
 ```
@@ -928,15 +899,7 @@ Other domains to accept mail for (blank for none):
 $myhostname, sph-login0.hpc.sph.washington.edu, localhost.hpc.sph.washington.edu, , localhost
 ```
 
-I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
+I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At the next screen, I noted that force-synchronous-updates was disabled by default:
 ```
@@ -945,40 +908,21 @@ Yes
 [No]
 ```
 
-I hit
-```
-[Enter]
-```
+I hit [Enter]
 
 At the next screen, I noted that default network blocks were automatically set:
 ```
 Local networks: 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
 ```
 
-I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
+I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At the next screen, I noted that default mailbox size was automatically set to 'no limit':
 ```
 Mailbox size limit: 0
 ```
 
-I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
+I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At the next screen, I noted that the address extension character was set to '+':
 ```
@@ -987,15 +931,7 @@ Local address extension character: +
 
 In order to disable address extensions I deleted the '+' symbol.
 
-Then I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
+Then I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At the next screen, I noted that all network protocols were enabled by default:
 ```
@@ -1005,15 +941,7 @@ ipv6
 ipv4
 ```
 
-I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
+I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At this point, the interactive package-configuration utility closed, and configuration completed.
 
@@ -1277,42 +1205,20 @@ At the domain-realm screen, I left the default setting unchanged (for the moment
 Default Kerberos version 5 realm: HPC.SPH.WASHINGTON.EDU
 ```
 
-... then I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-... and hit
-```
-[Enter]
-```
+... then I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At the kerberos-server screen, I left the default setting blank (for the moment) ...
 ```
 Kerberos servers for your realm: < blank >
 ```
 
-... then I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-
-... and hit
-```
-[Enter]
-```
+... then I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 At the admin-server screen, I left the default setting blank (for the moment) ...
 ```Administrative server for your Kerberos realm: < blank >
 ```
 
-... then I tabbed to the bottom of the screen to select ...
-```
-[Ok]
-```
-... and hit
-```
-[Enter]
-```
+... then I tabbed to the bottom of the screen to select [Ok] and hit [Enter]
 
 The interactive installation utility closed and package installation proceeded to completion.
 
@@ -1732,10 +1638,11 @@ Aug 26 16:19:14 sph-login0.hpc.sph.washington.edu systemd[1]: Started autofs.ser
 
 With netid auth enabled, I proceeded to secure ssh as follows.
 
-I changed to the ssh configuration directory, checked in an 'sshd_config' file revision, and edited the file, explicitly enabling admin and other selected group logins:
+I changed to the ssh configuration directory, set aside a copy of the 'sshd_config' file, and edited the original, explicitly enabling admin and other selected group logins:
 ```bash
 cd /etc/ssh/
 cp sshd_config /var/tmp/ 
+vi sshd_config
 diff /var/tmp/sshd_config sshd_config
 ```
 
@@ -1829,8 +1736,6 @@ I logged out:
 ```bash
 exit
 ```
-
-Note: As a member of the multiple allowed groups, I was permitted to log on.
 
 I attempted to log on as a test user belonging to none of the permitted groups. The attempt failed as expected:
 ```bash
@@ -1942,7 +1847,7 @@ cat /etc/cron-apt/action.d/7-dist-upgrade
 dist-upgrade -y -o APT::Get::Show-Upgraded=true
 ```
 
-Normally, I would to set the cron-apt cron job to run on the first Sat of every month. In this case, as it may not be desirable to run automatic updates on a webserver system, I opted to disable it for now.
+Normally, I would set the cron-apt cron job to run on the first Sat of every month. In this case, as it may not be desirable to run automatic updates on a cluster frontend, I opted to disable it for now.
 ```bash
 cp /etc/cron.d/cron-apt /var/tmp/
 vi /etc/cron.d/cron-apt
@@ -2154,6 +2059,11 @@ cmake icewm x2goserver x2goserver-xsession nfs-kernel-server libxml2-dev libssl-
 unixodbc-dev libgdal-dev default-libmysqlclient-dev libmysqlclient-dev libudunits2-dev libnode-dev \
 libgsl-dev libopenblas-dev liblapack-dev liblapacke-dev pipx python3-pip python3-venv virtualenvwrapper \
 python3-pandas rclone environment-modules libglpk-dev python-is-python3
+```
+
+Note: Later, other desired packages were installed, including:
+```
+- to do: review apt logs and add relevant packages here -
 ```
 
 I moved the backup copy of the package-sources file back into place:
@@ -2414,7 +2324,7 @@ drwxr-xr-x 149   0   0 12288 Aug 12 16:29 ..
 -rw-------   1 326 326   128 Aug 12 16:29 munge.key
 ```
 
-I increased the default number of threads (2) as follows:
+The default number of threads munge threads is two. I increased it to ten as follows:
 
 I set aside a copy of the munge configuration file, then I edited the original file:
 ```bash
@@ -2503,7 +2413,7 @@ echo 'export PATH=/usr/local/go/bin:${PATH}:${GOPATH}/bin' >> ~/.bashrc && \
 source ~/.bashrc
 ```
 
-to do: update above to reflect subsequent installation of newer version
+to do: update above to reflect subsequent installation of newer version required for apptainer
 
 #### shared-software mount
 Some applications are expected to be compiled and installed in /usr/local. In order to make that directory available on compute-node systems, I set up an nfs export:

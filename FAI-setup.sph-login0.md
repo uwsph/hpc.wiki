@@ -683,41 +683,44 @@ diff /etc/ssh/ssh_config.orig /etc/ssh/ssh_config
 >     EnableSSHKeysign yes
 ```
 
+#### mirror
+
+For compute-node installation and update purposes, I set up an ubuntu package repository.
+
+[https://blog.programster.org/set-up-a-local-ubuntu-mirror-with-apt-mirror](https://blog.programster.org/set-up-a-local-ubuntu-mirror-with-apt-mirror)
+[https://www.osradar.com/create-ubuntu-20-04-repository-server](https://www.osradar.com/create-ubuntu-20-04-repository-server)
+
+Anticipating that a lot of space would be required for the mirror, when I set up the system I created a 500GB '/var' partition. I verified its size and that it had enough space available:
+``` bash
+df -Th /var/
 ```
-====mirror====
-For compute-node installation and update purposes, I set up an ubuntu package repository. 
-:https://blog.programster.org/set-up-a-local-ubuntu-mirror-with-apt-mirror
-:https://www.osradar.com/create-ubuntu-20-04-repository-server/
 
-Anticipating that 100-200GB of space would be required for the mirror, when I set up the system I created a 500GB '/var' partition:
-I verified its size and that it had enough space available:
- df -Th /var/
-
-'df' output:
-<pre>
+output:
+```
 Filesystem     Type  Size  Used Avail Use% Mounted on
 /dev/md0p9     ext4  492G  4.9G  462G   2% /var
-</pre>
+```
 
 I installed apt-mirror:
- apt -y install apt-mirror
- < output snipped >
+``` bash
+apt -y install apt-mirror
+```
 
 I refreshed repository/package information:
- apt update
- < output snipped >
+``` bash
+apt update
+```
 
 I made a copy of the mirror.list file, then I edited the original:
-<pre>
+``` bash
 cp -p /etc/apt/mirror.list /etc/apt/mirror.list.release
-
 vi /etc/apt/mirror.list
-
 diff /etc/apt/mirror.list.release /etc/apt/mirror.list
-</pre>
+```
 
 'diff' output:
-<pre>
+```
+
 17,21c17,21
 < deb http://archive.ubuntu.com/ubuntu kinetic main restricted universe multiverse
 < deb http://archive.ubuntu.com/ubuntu kinetic-security main restricted universe multiverse
@@ -742,21 +745,27 @@ diff /etc/apt/mirror.list.release /etc/apt/mirror.list
 > #deb-src http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
 > #deb-src http://archive.ubuntu.com/ubuntu noble-proposed main restricted universe multiverse
 > #deb-src http://archive.ubuntu.com/ubuntu noble-backports main restricted universe multiverse
-</pre>
+```
 
 Anticipating that the initial package download process would take a long time, I opted to do it within a detachable 'screen' session (in case my connection was interrupted) as follows.
 
 I launched a screen session:
- screen
+``` bash
+screen
+```
 
 I switched to user 'apt-mirror':
- sudo su apt-mirror
+``` bash
+sudo su apt-mirror
+```
 
 Then I ran the apt-mirror script:
- apt-mirror
+``` bash
+apt-mirror
+```
 
-'apt-mirror' output (partial):
-<pre>
+output (partial):
+```
 [...]
 190.3 GiB will be downloaded into archive.
 Downloading 77918 archive files using 20 threads...
@@ -770,89 +779,102 @@ Run /var/spool/apt-mirror/var/clean.sh for this purpose.
 Running the Post Mirror script ...
 (/var/spool/apt-mirror/var/postmirror.sh)
 
-
 Post Mirror script has completed. See above output for any possible errors.
-</pre>
+```
 
 I reverted to user 'root':
- exit
+``` bash
+exit
+```
 
 Then I exited/closed the screen session:
- exit
+``` bash
+exit
+```
 
-'exit' output:
+output:
+```
  [screen is terminating]
+```
 
 I viewed the updated disk space usage for /var partition:
- df -Th /var/
+``` bash
+df -Th /var/
+```
 
-'df' output:
-<pre>
+output:
+```
 Filesystem     Type  Size  Used Avail Use% Mounted on
 /dev/md0p9     ext4  492G  197G  270G  43% /var
-</pre>
+```
 
 I made a copy of the apt-mirror cron job, then I edited the original in order to enable a daily 6am job and add a clean-up script job:
-
-<pre>
+``` bash
 cp /etc/cron.d/apt-mirror /var/tmp/
-
 vi /etc/cron.d/apt-mirror
-
 diff /var/tmp/apt-mirror /etc/cron.d/apt-mirror
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 4c4,5
 < #0 4  * * *   apt-mirror      /usr/bin/apt-mirror > /var/spool/apt-mirror/var/cron.log
 ---
 > 0 4     * * *   apt-mirror      /var/spool/apt-mirror/var/clean.sh >> /var/spool/apt-mirror/var/cron.log
 > 0 5     * * * apt-mirror      /usr/bin/apt-mirror >> /var/spool/apt-mirror/var/cron.log
-</pre>
+```
 
 For web access, I created a symlink pointing to the mirror:
- ln -s /var/spool/apt-mirror/mirror/archive.ubuntu.com/ubuntu/ /var/www/html/ubuntu
+``` bash
+ln -s /var/spool/apt-mirror/mirror/archive.ubuntu.com/ubuntu/ /var/www/html/ubuntu
+```
 
 I adjusted ownership:
- chown www-data:www-data /var/www/html/ubuntu
+``` bash
+chown www-data:www-data /var/www/html/ubuntu
+```
 
 I restarted apache:
- systemctl restart apache2
+``` bash
+systemctl restart apache2
+```
 
-===prepare build env===
+### prepare build env
+
 I set up the compute-node deployment environment as follows.
 
-====nfsroot====
+#### nfsroot
+
 When nfsroot was created an ssh known_hosts file was automatically generated for root. I verified that keys were added for its 'sph-login0-c' (for compute/control subnet) hostname:
-:Note: The keys are used for non-interactive secure shell connections for the FAI installation-routine tasks 'chboot' and 'savelog'.
- grep sph-login0-c /srv/fai/nfsroot/root/.ssh/known_hosts
+
+Note: The keys are used for non-interactive secure shell connections for the FAI installation-routine tasks 'chboot' and 'savelog'.
+``` bash
+grep sph-login0-c /srv/fai/nfsroot/root/.ssh/known_hosts
+```
 
 output:
-<pre>
+```
 10.66.62.240,sph-login0-c.hpc.sph.washington.edu ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDe7+I7ej9wlrs6Kphdlani2s6ySWAzjrXMj6yOmXG18 root@sph-login0
 10.66.62.240,sph-login0-c.hpc.sph.washington.edu ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDF0GahXuyqXnQ1bb+WKWN3UVQbtmQHsEHO5j1zvLWCybPt6MVqQE7S9bWte9qq7LwSnLuXTsp7ILKbDZx8ElwFawoJQJC2uDiC1Nm3IY+YlKyIKJ/cwLcEcSSr/tUZSMU4UyMPX4pEdi3Z6WY9X9384fQgVbZ9baM7zB00BsSB+4RYP2ZA8XA+K1TNhAwK9m+I70PTkkpEyq8iOJApwC7uHlyiE49H2PHXv/N9xEI2lTFzcEON+KoQkOiMiZrpRt/2guJRC6Cr0Vr2B6GtGQGquBepSKFuKb8yA5qXdEwRRXGUXXeW9pVln4WjRbOTyaKkv+q++OfrKhzTVIxaDQyl9ORWwDLteyZQ/hWsV41jEu4PDsmA0EmzBcl2zg+Kl6Fb2NCxI+R9YCJqylpMBlLTfL/j74K+7JPk+h7IcdGaJG/9D8liUliSD+VbSagg/87u91gK7aZqixXvtWEviJmIqfnr1lhnJaUCHv/cObJgADRyDFiXGgUSbFJxsP3Cmnk=
 10.66.62.240,sph-login0-c.hpc.sph.washington.edu ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNW2GmTvLcsyp3lp9Yqou/F/ucz5n9vYpWpkKoBY7+Ivt+uG9smbynYyJ2tiCJwrqMgO0Mpr6xI+Alx9hbersKQ=
-</pre>
+```
 
-====cluster keys====
+#### cluster keys
+
 For use by cluster compute nodes, I created shared host keys as follows.
 
-:Note: The frontend will continue to use its own set of keys.
-<pre>
+Note: The frontend will continue to use its own set of keys.
+``` bash
 mkdir /etc/ssh/cluster-keys
-
 cd /etc/ssh/cluster-keys/
-
 ssh-keygen -N '' -q -C 'sph-login0-cluster-key' -t ecdsa -f ssh_host_ecdsa_key
 ssh-keygen -N '' -q -C 'sph-login0-cluster-key' -t ed25519 -f ssh_host_ed25519_key
 ssh-keygen -N '' -q -C 'sph-login0-cluster-key' -t rsa -f ssh_host_rsa_key
-
 ls -al
-</pre>
+```
 
 'ls' output:
-<pre>
+```
 total 32
 drwxr-xr-x 2 root root 4096 Aug 14 12:54 .
 drwxr-xr-x 6 root root 4096 Aug 14 12:53 ..
@@ -862,90 +884,84 @@ drwxr-xr-x 6 root root 4096 Aug 14 12:53 ..
 -rw-r--r-- 1 root root  104 Aug 14 12:54 ssh_host_ed25519_key.pub
 -rw------- 1 root root 2610 Aug 14 12:54 ssh_host_rsa_key
 -rw-r--r-- 1 root root  576 Aug 14 12:54 ssh_host_rsa_key.pub
-</pre>
+```
 
 I copied the keys into place in nfsroot, in order to make them available for use for ssh connections during the compute-node build process:
-<pre>
+``` bash
 cp *host* /srv/fai/nfsroot/etc/ssh/
-
 ls -al /srv/fai/nfsroot/etc/ssh/*host*
-</pre>
+```
 
 'ls' output:
-<pre>
+```
 -rw------- 1 root root  513 Jul 17 15:21 /srv/fai/nfsroot/etc/ssh/ssh_host_ecdsa_key
 -rw-r--r-- 1 root root  183 Jul 17 15:21 /srv/fai/nfsroot/etc/ssh/ssh_host_ecdsa_key.pub
 -rw------- 1 root root  411 Jul 17 15:21 /srv/fai/nfsroot/etc/ssh/ssh_host_ed25519_key
 -rw-r--r-- 1 root root  103 Jul 17 15:21 /srv/fai/nfsroot/etc/ssh/ssh_host_ed25519_key.pub
 -rw------- 1 root root 2610 Jul 17 15:21 /srv/fai/nfsroot/etc/ssh/ssh_host_rsa_key
 -rw-r--r-- 1 root root  575 Jul 17 15:21 /srv/fai/nfsroot/etc/ssh/ssh_host_rsa_key.pub
-</pre>
+```
 
 I created a known hosts file, adding three frontend-specific entries ...
-<pre>
+``` bash
 cd /etc/ssh
-
 echo "sph-login0.hpc.sph.washington.edu" "$(</etc/ssh/ssh_host_ecdsa_key.pub)" >> ssh_known_hosts
 echo "sph-login0-c.hpc.sph.washington.edu" "$(</etc/ssh/ssh_host_ecdsa_key.pub)" >> ssh_known_hosts
 echo "sph-login0-s.hpc.sph.washington.edu" "$(</etc/ssh/ssh_host_ecdsa_key.pub)" >> ssh_known_hosts
-</pre>
+```
 
 ... and two cluster-specific subnet entries:
-<pre>
+``` bash
 echo "*-c.hpc.sph.washington.edu" "$(</etc/ssh/cluster-keys/ssh_host_ecdsa_key.pub)" >> ssh_known_hosts
 echo "*-s.hpc.sph.washington.edu" "$(</etc/ssh/cluster-keys/ssh_host_ecdsa_key.pub)" >> ssh_known_hosts
-
 cat ssh_known_hosts
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 sph-login0.hpc.sph.washington.edu ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNW2GmTvLcsyp3lp9Yqou/F/ucz5n9vYpWpkKoBY7+Ivt+uG9smbynYyJ2tiCJwrqMgO0Mpr6xI+Alx9hbersKQ= root@sph-login0
 sph-login0-c.hpc.sph.washington.edu ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNW2GmTvLcsyp3lp9Yqou/F/ucz5n9vYpWpkKoBY7+Ivt+uG9smbynYyJ2tiCJwrqMgO0Mpr6xI+Alx9hbersKQ= root@sph-login0
 sph-login0-s.hpc.sph.washington.edu ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNW2GmTvLcsyp3lp9Yqou/F/ucz5n9vYpWpkKoBY7+Ivt+uG9smbynYyJ2tiCJwrqMgO0Mpr6xI+Alx9hbersKQ= root@sph-login0
 *-c.hpc.sph.washington.edu ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJRQ12gpyAy8/z6K+Btlp/CWYBZnXeokxK+ZcHViac6yWHJTPZFUrYMTb4KqWGwP4WPccQMI+28PsWspYIOZ4L4= sph-login0-cluster-key
 *-s.hpc.sph.washington.edu ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJRQ12gpyAy8/z6K+Btlp/CWYBZnXeokxK+ZcHViac6yWHJTPZFUrYMTb4KqWGwP4WPccQMI+28PsWspYIOZ4L4= sph-login0-cluster-key
-</pre>
+```
 
 Note: Later, host-specific entries specifying the ssh-ed25519 public cluster key (/etc/ssh/cluster-keys/ssh_host_ed25519_key.pub) will be added, of this form:
- sph-n01 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
+```
+sph-n01 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
  ... etc ...
+```
 
-====basefile====
+#### basefile
+
 In order to build ubuntu 24.04 hosts, an appropriate basefile is needed. I downloaded it:
-<pre>
+``` bash
 cd
-
 wget https://fai-project.org/download/basefiles/NOBLE64.tar.xz -P /srv/fai/config/basefiles
-< output snipped >
-
 ls -al /srv/fai/config/basefiles/
-</pre>
+```
 
 'ls' output:
-<pre>
+```
 total 75728
 drwxr-xr-x  2 root root     4096 Aug 14 12:59 .
 drwxr-xr-x 12 root root     4096 Aug 13 17:15 ..
 -rwxr-xr-x  1 root root     8311 Mar  1 01:00 mk-basefile
 -rw-r--r--  1 root root 77520932 May  3 06:41 NOBLE64.tar.xz
-</pre>
+```
 
 Note: If a desired basefile isn't available for download, it can be generated as follows.
 
 Edit the FAI-provided mk-basefile script, adding the desired operating-system option. For example:
-<pre>
+``` bash
 cd /srv/fai/config/basefiles/
-
 cp -p mk-basefile mk-basefile.release
-
 vi mk-basefile
-
 diff mk-basefile.release mk-basefile
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 43a44
 > EXCLUDE_NOBLE=udhcpc,dibbler-client,info
 240a242
@@ -954,139 +970,150 @@ diff mk-basefile.release mk-basefile
 <     TRUSTY*|XENIAL*|BIONIC*|FOCAL*|JAMMY*)
 ---
 >     TRUSTY*|XENIAL*|BIONIC*|FOCAL*|JAMMY*|NOBLE*)
-</pre>
+```
 
 Run the script and verify. For example:
-<pre>
+``` bash
 ./mk-basefile -J NOBLE64
-< output snipped >
-
 ls -al
-</pre>
+```
 
 'ls' output:
-<pre>
+```
 total 84192
 drwxr-xr-x  2 root root     4096 Jan  3 14:33 .
 drwxr-xr-x 11 root root     4096 Dec 28 13:32 ..
 -rwxr-xr-x  1 root root     8190 Jan  1 18:45 mk-basefile
 -rwxr-xr-x  1 root root     8117 Jul 17 18:07 mk-basefile.release
 -rw-r--r--  1 root root 86186308 Jan  1 19:26 NOBLE64.tar.xz
-</pre>
+```
 
-====host class====
-I added a host class assignment for 'cbs-d*' compute-node systems:
-<pre>
+#### host class
+
+I added a host class assignment for 'sph-n*' compute-node systems:
+``` bash
 cp -p /srv/fai/config/class/50-host-classes /var/tmp/
-
 vi /srv/fai/config/class/50-host-classes
-
 diff /var/tmp/50-host-classes /srv/fai/config/class/50-host-classes
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 9a10,11
 >     sph-n*)
 >         echo "FAIBASE DEBIAN DEMO UBUNTU NOBLE NOBLE64 COMPUTE";;
-</pre>
+```
 
-====time zone====
+#### time zone
+
 I set the timezone:
-<pre>
+``` bash
 cp -p /srv/fai/config/class/FAIBASE.var /var/tmp/
-
 vi /srv/fai/config/class/FAIBASE.var
-
 diff /var/tmp/FAIBASE.var /srv/fai/config/class/FAIBASE.var
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 8c8
 < TIMEZONE=Europe/Berlin
 ---
 > TIMEZONE=America/Los_Angeles
-</pre>
+```
 
-====distribution====
+#### distribution
+
 For the UBUNTU class, I verified that the distribution variable was set to 'noble' (Ubuntu 24.04):
- grep dist /srv/fai/config/class/UBUNTU.var
+``` bash
+grep dist /srv/fai/config/class/UBUNTU.var
+```
 
 output:
- ubuntudist=noble
+```
+ubuntudist=noble
+```
 
-====variables====
+#### variables
+
 I set some COMPUTE-class-specific variables as follows.
 
-The FAI setup routine automatically creates an admin user (username 'demo') and sets its password, along with the root password. I changed the admin user name to 'maint' and set the two passwords to the appropriate Biostat values as follows.
+The FAI setup routine automatically creates an admin user (username 'demo') and sets its password, along with the root password. I changed the admin user name to 'maint' and set the two passwords to the appropriate SPH values as follows.
 
 I created a temporary file containing the actual plain-text password ...
- vi pw
+``` bash
+vi pw
+```
 
 ... then I generated a hash of that password:
-<pre>
+``` bash
 echo "$(<pw)" | mkpasswd -m md5 -s
-</pre>
+```
 
 output:
-<pre>
+```
 $1$vRr4SlNB$Za2ESW1669Fem.k8M66L8/
-</pre>
+```
 
 I removed the temporary password file:
- rm pw
+``` bash
+rm pw
+```
 
 I created the COMPUTE-class variables file, adding the desired admin and root password values from above.
-<pre>
+``` bash
 vi /srv/fai/config/class/COMPUTE.var
 cat /srv/fai/config/class/COMPUTE.var
-</pre>
+```
 
 output:
-<pre>
+```
 # define admin user and set its password
 username=maint
 USERPW='$1$vRr4SlNB$Za2ESW1669Fem.k8M66L8/'
+
 # set root password
 ROOTPW='$1$vRr4SlNB$Za2ESW1669Fem.k8M66L8/'
-</pre>
+```
 
 The FAI setup routine automatically sets up the first interface, but nothing is done for the second interface. I set two variables to be used for the interface setup script:
-:Note: The script will be created in an upcoming step.
-<pre>
+
+Note: The script will be created in an upcoming step.
+``` bash
 vi /srv/fai/config/class/COMPUTE.var
 cat /srv/fai/config/class/COMPUTE.var
-</pre>
+```
 
 output (partial):
-<pre>
+```
 [...]
 # identify storage-subnet ip address and set its variable -- including the trailing network identifier (21-bit in this case) 
 CIDR2=`ping -w 1 $(hostname -s)-s.cbs.biostat.washington.edu | awk -vORS=' ' '{ print $0 }' | awk -F'[()]' '{ print $2 }'`/21
 # identify second network device name and set its variable
 NIC2=`ip -o -f inet link show |awk -vORS=' ' '$2 !~ "lo|docker" {print $2;}' | awk -F'[: ]' '{ print $3 }'`
-</pre>
+```
 
 I set the LOGUSER variable:
-:Reference: https://lists.uni-koeln.de/pipermail/linux-fai/2018-June/012027.html
-<pre>
+
+Reference: [https://lists.uni-koeln.de/pipermail/linux-fai/2018-June/012027.html](https://lists.uni-koeln.de/pipermail/linux-fai/2018-June/012027.html)
+``` bash
 vi /srv/fai/config/class/COMPUTE.var
 cat /srv/fai/config/class/COMPUTE.var
-</pre>
+```
 
 output (partial):
-<pre>
+```
 [...]
 # set loguser
 LOGUSER=fai
-</pre>
+```
 
 The complete variables file, for the record:
- cat /srv/fai/config/class/COMPUTE.var
+``` bash
+cat /srv/fai/config/class/COMPUTE.var
+```
 
 output:
-<pre>
+```
 # define admin user and set its password
 username=maint
 USERPW='$1$vRr4SlNB$Za2ESW1669Fem.k8M66L8/'
@@ -1101,26 +1128,30 @@ NIC2=`ip -o -f inet link show |awk -vORS=' ' '$2 !~ "lo|docker" {print $2;}' | a
 
 # set loguser
 LOGUSER=fai
-</pre>
+```
 
 Note: The storage-subnet variables are based on code in an FAI-provided interface-setup script:
-:/srv/fai/config/scripts/DEBIAN/30-interface
+```
+/srv/fai/config/scripts/DEBIAN/30-interface
+```
 
-====partitioning====
+#### partitioning
+
 I created a COMPUTE-specific disk-configuration scheme as follows.
 
 I made a copy of an existing scheme ...
- cp /srv/fai/config/disk_config/LVM_EFI /srv/fai/config/disk_config/COMPUTE
+``` bash
+cp /srv/fai/config/disk_config/LVM_EFI /srv/fai/config/disk_config/COMPUTE
+```
 
 ... then I updated the newly-created file as appropriate for the desired compute-node partition scheme:
-<pre>
+``` bash
 vi /srv/fai/config/disk_config/COMPUTE
-
 cat /srv/fai/config/disk_config/COMPUTE
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 # <type> <mountpoint> <size>   <fs type> <mount options> <misc options>
 
 # entire disk with LVM, separate /scratch
@@ -1138,28 +1169,35 @@ vg1-root        /               3G-100G ext4    noatime,rw
 vg1-swap        swap            200-8G  swap    sw
 vg1-tmp         /tmp            250G    ext4    noatime,rw
 vg1-scratch     /scratch        600-    ext4    noatime,rw
-</pre>
+```
 
 The above COMPUTE disk-config file is referenced when the FAI installation routine detects that legacy BIOS is in use. However, if EFI is detected, an alternative disk-config file (FAIBASE_EFI) is automatically referenced instead. After setting aside a copy of the latter file ...
- cp /srv/fai/config/disk_config/FAIBASE_EFI /srv/fai/config/disk_config/FAIBASE_EFI.orig
-... I copied the COMPUTE disk-config file into its place, to ensure that it would be used for EFI systems:
- cp /srv/fai/config/disk_config/COMPUTE /srv/fai/config/disk_config/FAIBASE_EFI
+``` bash
+cp /srv/fai/config/disk_config/FAIBASE_EFI /srv/fai/config/disk_config/FAIBASE_EFI.orig
+```
 
-====packages====
+... I copied the COMPUTE disk-config file into its place, to ensure that it would be used for EFI systems:
+``` bash
+cp /srv/fai/config/disk_config/COMPUTE /srv/fai/config/disk_config/FAIBASE_EFI
+```
+
+#### packages
+
 I created a COMPUTE-specific package-installation list as follows.
 
 I made a copy of an existing list ...
- cp /srv/fai/config/package_config/UBUNTU /srv/fai/config/package_config/COMPUTE
+``` bash
+cp /srv/fai/config/package_config/UBUNTU /srv/fai/config/package_config/COMPUTE
+```
 
 ... then I updated the newly-created file as appropriate for the desired compute-node packages:
-<pre>
+``` bash
 vi /srv/fai/config/package_config/COMPUTE
-
 cat /srv/fai/config/package_config/COMPUTE
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 # packages for compute nodes
 
 PACKAGES install
@@ -1218,28 +1256,27 @@ virtualenvwrapper
 wget
 xterm
 zip
-</pre>
+```
 
 For postfix installation, I made a related adjustment -- updating a DEBIAN-specific package installation list to remove a conflicting package:
-<pre>
+``` bash
 cp /srv/fai/config/package_config/DEBIAN /var/tmp/
-
 vi /srv/fai/config/package_config/DEBIAN
-
 diff /var/tmp/DEBIAN /srv/fai/config/package_config/DEBIAN
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 13d12
 < nullmailer
-</pre>
+```
 
-====config files====
+#### config files
+
 I created appropriate COMPUTE-class-specific versions of various config files as follows.
 
-I created config-file placeholder directories:
-<pre>
+I created config-file placeholder directories (with directory names based on corresponding file names):
+``` bash
 mkdir -p /srv/fai/config/files/etc/aliases
 mkdir -p /srv/fai/config/files/etc/apt/sources.list
 mkdir -p /srv/fai/config/files/etc/{auto.home,auto.master,auto.projects}
@@ -1271,10 +1308,10 @@ mkdir -p /srv/fai/config/files/etc/systemd/system/slurmd.service
 mkdir -p /srv/fai/config/files/etc/tmpfiles.d/munge.conf
 mkdir -p /srv/fai/config/files/etc/tmpfiles.d/slurm.conf
 mkdir -p /srv/fai/config/files/root/.ssh/authorized_keys
-</pre>
+```
 
 I created corresponding COMPUTE-specific files:
-<pre>
+``` bash
 cp /etc/aliases /srv/fai/config/files/etc/aliases/COMPUTE
 vi /srv/fai/config/files/etc/apt/sources.list/COMPUTE
 cp /etc/auto.home /srv/fai/config/files/etc/auto.home/COMPUTE
@@ -1311,43 +1348,46 @@ vi /srv/fai/config/files/etc/systemd/system/slurmd.service/COMPUTE
 vi /srv/fai/config/files/etc/tmpfiles.d/munge.conf/COMPUTE
 cp /etc/tmpfiles.d/slurm.conf /srv/fai/config/files/etc/tmpfiles.d/slurm.conf/COMPUTE
 cp /root/.ssh/id_ecdsa.pub /srv/fai/config/files/root/.ssh/authorized_keys/COMPUTE
-</pre>
+```
 
-The resulting files:
-:[[Media:sph-login0-fai-config-files-20240813.txt]]
+to do: generate single file showing contents of the newly-created compute-node-specific files (as opposed to those simply copied into place)
 
 With their default permission mode of 0600, the hostkey files cannot be copied into place from the nfs mount during the build routine. I adjusted the permissions:
-<pre>
+``` bash
 chmod 0644 /srv/fai/config/files/etc/ssh/*key/COMPUTE
-
 ls -al /srv/fai/config/files/etc/ssh/*key/COMPUTE
-</pre>
+```
 
 'ls' output:
-<pre>
+```
 -rw-r--r-- 1 root root  513 Aug 14 15:23 /srv/fai/config/files/etc/ssh/ssh_host_ecdsa_key/COMPUTE
 -rw-r--r-- 1 root root  419 Aug 14 15:23 /srv/fai/config/files/etc/ssh/ssh_host_ed25519_key/COMPUTE
 -rw-r--r-- 1 root root 2610 Aug 14 15:23 /srv/fai/config/files/etc/ssh/ssh_host_rsa_key/COMPUTE
-</pre>
+```
 
 The script to be used to copy those hostkey files into place will subsequently set their permissions to 0600.
 
-====scripts====
+#### scripts
+
 I created some COMPUTE-class-specific configuration scripts as follows.
 
 I created a scripts directory
- mkdir /srv/fai/config/scripts/COMPUTE
+``` bash
+mkdir /srv/fai/config/scripts/COMPUTE
+```
 
-=====misc=====
+##### misc
+
 I created a miscellaneous-task script:
-:Note: The script is based on: /srv/fai/config/scripts/DEBIAN/40-misc
-<pre>
+
+Note: The script is based on: /srv/fai/config/scripts/DEBIAN/40-misc
+``` bash
 vi /srv/fai/config/scripts/COMPUTE/40-misc
 cat /srv/fai/config/scripts/COMPUTE/40-misc
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #! /bin/bash
 
 #if [ ! -e $target/etc/adjtime ]; then
@@ -1429,8 +1469,9 @@ $ROOTCMD chown slurm:adm /var/log/slurm
 # Note: Evidently addditional steps are required to make the scratch dir usable for temp-dir use:
 # https://bugs.schedmd.com/show_bug.cgi?id=2664 Bug 2664 - Configure a TMPDIR other than /tmp
 /usr/bin/mkdir -p $target/scratch/singularity/mnt/session
-</pre>
+```
 
+```
 I made the script executable:
  chmod 755 /srv/fai/config/scripts/COMPUTE/40-misc
 

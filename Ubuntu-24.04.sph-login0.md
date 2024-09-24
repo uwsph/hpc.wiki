@@ -658,7 +658,7 @@ sph-login0-c.hpc.sph.washington.edu has address 10.66.62.240
 
 ... and verified that the host was reachable at that 'compute' IP address:
 ```bash
-ping -c1 sph-login0-c`
+ping -c1 sph-login0-c
 ```
 
 output:

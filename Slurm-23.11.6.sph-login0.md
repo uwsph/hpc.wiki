@@ -1,3 +1,18 @@
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [download](#download)
+    -   [unpack](#unpack)
+    -   [configure build](#configure-build)
+    -   [install](#install)
+    -   [create current
+        symlink](#create-current-symlink)
+    -   [update library cache](#update-library-cache)
+    -   [create user](#create-user)
+    -   [configure](#configure)
+    -   [test](#test)
+
 ## Problem
 
 Slurm workload manager needs to be set up on this new cluster
@@ -353,6 +368,7 @@ MariaDB [mysql]> select host, user, password from user;
 I exited:
 ```
 quit;
+```
 
 mysql session input/output:
 ```
@@ -1008,10 +1024,6 @@ root                                          0.000000           0      1.000000
  sph                                     1    0.500000           0      0.000000
   sph                  rmoulton          1    1.000000           0      0.000000   0.000000
 ```
-
-As root, I added some known users manually as follows.
-
- nope, not applicable
 
 ### test
 

@@ -275,6 +275,7 @@ attributes:
   desktop: "xfce"
   bc_email_on_started: null
   bc_queue: null
+  bc_num_slots: 1
   sph_cpus:
     widget: "number_field"
     label: "Number of cores"

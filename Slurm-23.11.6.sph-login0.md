@@ -439,99 +439,104 @@ drwxrwxr-x  2 slurm slurm   40 Aug 13 09:53 .
 drwxr-xr-x 39 root  root  1340 Aug 13 09:53 ..
 ```
 
-```
-====shell-init====
-I created a shell-initialization file:
-<pre>
-vi /etc/profile.d/slurm.sh
+#### shell-init
 
+I created a shell-initialization file:
+```bash
+vi /etc/profile.d/slurm.sh
 cat /etc/profile.d/slurm.sh
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 PATH=${PATH}:/opt/slurm/current/bin:/opt/slurm/current/sbin
-</pre>
+```
 
 I sourced the file, in order to make the shell adjustment effective immediately:
- source /etc/profile.d/slurm.sh
+```bash
+source /etc/profile.d/slurm.sh
+```
 
-====tmpdir====
+#### tmpdir
+
 I configured /scratch directory for use as tmpdir as follows.
 
 I created a scripts directory:
- mkdir /opt/slurm/scripts
+```bash
+mkdir /opt/slurm/scripts
+```
+
+Note: The slurm config file includes corresponding script-location directives:
+```bash
+grep scripts /opt/slurm/current/etc/slurm.conf
+```
+
+output:
+```
+Prolog=/opt/slurm/scripts/prolog
+TaskProlog=/opt/slurm/scripts/task-prolog
+Epilog=/opt/slurm/scripts/epilog
+```
 
 I created a prolog script:
-<pre>
+```bash
 vi /opt/slurm/scripts/prolog
-
 cat /opt/slurm/scripts/prolog
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #!/bin/sh
 
 mkdir -m 700 -p /scratch/${SLURM_JOB_USER}/${SLURM_JOB_ID}
 chown -R ${SLURM_JOB_USER}.domain_users /scratch/${SLURM_JOB_USER}
 chmod 700 /scratch/${SLURM_JOB_USER}/${SLURM_JOB_ID}
-</pre>
+```
 
 I created a task-prolog script:
-<pre>
+```bash
 vi /opt/slurm/scripts/task-prolog
-
 cat /opt/slurm/scripts/task-prolog
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #!/bin/sh
 
 echo "export TMPDIR=/scratch/$SLURM_JOB_USER/$SLURM_JOB_ID"
 echo "unset XDG_RUNTIME_DIR"
 echo "unset XDG_SESSION_ID"
 echo "unset XDG_DATA_DIRS"
-</pre>
+```
 
 I created an epilog script:
-<pre>
+```bash
 vi /opt/slurm/scripts/epilog
-
 cat /opt/slurm/scripts/epilog
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #!/bin/sh
 
 rm -rf /scratch/${SLURM_JOB_USER}/${SLURM_JOB_ID}
-</pre>
+```
 
 I made the scripts executable:
- chmod a+x /opt/slurm/scripts/*
+```
+chmod a+x /opt/slurm/scripts/*
+```
 
-Note: The slurm config file includes appropriate directives:
- grep scripts /opt/slurm/current/etc/slurm.conf
+#### logrotate
 
-output:
-<pre>
-Prolog=/opt/slurm/scripts/prolog
-TaskProlog=/opt/slurm/scripts/task-prolog
-Epilog=/opt/slurm/scripts/epilog
-</pre>
-
-====logrotate====
 I created a logrotate file:
-<pre>
+```bash
 vi /etc/logrotate.d/slurm
-
 cat /etc/logrotate.d/slurm
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 ##
 # Slurm Logrotate Configuration
 ##
@@ -554,36 +559,40 @@ cat /etc/logrotate.d/slurm
                 exit 0
         endscript
 }
-</pre>
+```
 
-====firewall====
+#### firewall
+
 For previous cluster builds, I enabled access to various slurm and mariadb/mysql ports at this point:
-<pre>
+```bash
 ufw allow 6817
 ufw allow 6818
 ufw allow 60001:63000/tcp
 ufw allow 60001:63000/udp
 ufw allow mysql
-</pre>
+```
 
 However, I ultimately decided to enable access to *all* frontend/controller ports instead, but from the private compute subnet only. That will be done later, as part of the compute-node-deployment setup routine.
-:Reference: [[FAI-setup.sph-login0#firewall]]
 
-====services====
+Reference: [FAI-setup.sph-login0#firewall](FAI-setup.sph-login0#firewall)
+
+#### services
+
 I created systemd service files as follows.
 
-From the slurm source code, I copied an auto-generated (by 'make install' build process) controller service file into place:
- cp -p /var/tmp/slurm-23.11.6/etc/slurmctld.service /etc/systemd/system/
+From the slurm source code, I copied an auto-generated (during build process) controller service file into place:
+```bash
+cp -p /var/tmp/slurm-23.11.6/etc/slurmctld.service /etc/systemd/system/
+```
 
 I edited the file and viewed the changes:
-<pre>
+```bash
 vi /etc/systemd/system/slurmctld.service
-
 diff /var/tmp/slurm-23.11.6/etc/slurmctld.service /etc/systemd/system/slurmctld.service
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 5c5
 < ConditionPathExists=/opt/slurm/23.11.6/etc/slurm.conf
 ---
@@ -592,13 +601,15 @@ diff /var/tmp/slurm-23.11.6/etc/slurmctld.service /etc/systemd/system/slurmctld.
 < ExecStart=/opt/slurm/23.11.6/sbin/slurmctld --systemd $SLURMCTLD_OPTIONS
 ---
 > ExecStart=/opt/slurm/current/sbin/slurmctld --systemd $SLURMCTLD_OPTIONS
-</pre>
+```
 
 I viewed the resulting file:
- cat /etc/systemd/system/slurmctld.service
+```bash
+cat /etc/systemd/system/slurmctld.service
+```
 
 output:
-<pre>
+```
 [Unit]
 Description=Slurm controller daemon
 After=network-online.target remote-fs.target munge.service sssd.service
@@ -625,20 +636,21 @@ TasksMax=infinity
 
 [Install]
 WantedBy=multi-user.target
-</pre>
+```
 
-I copied an auto-generated (by 'make install' build process) database service file into place:
- cp -p /var/tmp/slurm-23.11.6/etc/slurmdbd.service /etc/systemd/system/
+I copied an auto-generated database service file into place:
+```bash
+cp -p /var/tmp/slurm-23.11.6/etc/slurmdbd.service /etc/systemd/system/
+```
 
 I edited the file and viewed the changes:
-<pre>
+```bash
 vi /etc/systemd/system/slurmdbd.service
-
 diff /var/tmp/slurm-23.11.6/etc/slurmdbd.service /etc/systemd/system/slurmdbd.service
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 5c5
 < ConditionPathExists=/opt/slurm/23.11.6/etc/slurmdbd.conf
 ---
@@ -647,13 +659,15 @@ diff /var/tmp/slurm-23.11.6/etc/slurmdbd.service /etc/systemd/system/slurmdbd.se
 < ExecStart=/opt/slurm/23.11.6/sbin/slurmdbd -D -s $SLURMDBD_OPTIONS
 ---
 > ExecStart=/opt/slurm/current/sbin/slurmdbd -D -s $SLURMDBD_OPTIONS
-</pre>
+```
 
 I viewed the resulting file:
- cat /etc/systemd/system/slurmdbd.service
+```basdh
+cat /etc/systemd/system/slurmdbd.service
+```
 
 output:
-<pre>
+```
 [Unit]
 Description=Slurm DBD accounting daemon
 After=network-online.target remote-fs.target munge.service mysql.service mysqld.service mariadb.service sssd.service
@@ -680,22 +694,22 @@ TasksMax=infinity
 
 [Install]
 WantedBy=multi-user.target
-</pre>
+```
 
 I loaded the new files:
- systemctl daemon-reload
+```bash
+systemctl daemon-reload
+```
 
 I started and enabled the db service:
-<pre>
+```bash
 systemctl start slurmdbd
-
 systemctl enable slurmdbd
-
 systemctl status slurmdbd
-</pre>
+```
 
-'systemctl status' output:
-<pre>
+'status' output:
+```
 ● slurmdbd.service - Slurm DBD accounting daemon
      Loaded: loaded (/etc/systemd/system/slurmdbd.service; enabled; preset: enabled)
      Active: active (running) since Tue 2024-08-13 10:10:56 PDT; 16s ago
@@ -711,19 +725,17 @@ Aug 13 10:10:56 sph-login0.hpc.sph.washington.edu (slurmdbd)[309842]: slurmdbd.s
 Aug 13 10:10:56 sph-login0.hpc.sph.washington.edu slurmdbd[309842]: slurmdbd: Not running as root. Can't drop supplementary groups
 Aug 13 10:10:56 sph-login0.hpc.sph.washington.edu slurmdbd[309842]: slurmdbd: accounting_storage/as_mysql: _check_mysql_concat_is>
 Aug 13 10:10:59 sph-login0.hpc.sph.washington.edu slurmdbd[309842]: slurmdbd: slurmdbd version 23.11.6 started
-</pre>
+```
 
 I started and enabled the controller service:
-<pre>
+```bash
 systemctl start slurmctld
-
 systemctl enable slurmctld
-
 systemctl status slurmctld
-</pre>
+```
 
-'systemctl status' output:
-<pre>
+'status' output:
+```bash
 ● slurmctld.service - Slurm controller daemon
      Loaded: loaded (/etc/systemd/system/slurmctld.service; enabled; preset: enabled)
      Active: active (running) since Tue 2024-08-13 10:11:53 PDT; 8s ago
@@ -745,29 +757,31 @@ Aug 13 10:11:59 sph-login0.hpc.sph.washington.edu slurmctld[310123]: slurmctld: 
 Aug 13 10:11:59 sph-login0.hpc.sph.washington.edu slurmctld[310123]: slurmctld: select/cons_tres: select_p_reconfigure: select/co>
 Aug 13 10:11:59 sph-login0.hpc.sph.washington.edu slurmctld[310123]: slurmctld: Running as primary controller
 Aug 13 10:11:59 sph-login0.hpc.sph.washington.edu slurmctld[310123]: slurmctld: error: No fed_mgr state file (/opt/slurm/state/sl>
-</pre>
+```
 
 Noting the error messages, I viewed the contents of the state directory:
- ls -al /opt/slurm/state/slurmctld/
+```bash
+ls -al /opt/slurm/state/slurmctld/
+```
 
 output:
-<pre>
+```
 total 20
 drwxr-xr-x 2 slurm root  4096 Aug 13 10:11 .
 drwxr-xr-x 3 root  root  4096 Aug 13 09:52 ..
 -rw-r--r-- 1 slurm slurm    8 Aug 13 10:11 clustername
 -rw------- 1 slurm slurm   42 Aug 13 10:11 last_config_lite
 -rw------- 1 slurm slurm   16 Aug 13 10:11 priority_last_decay_ran
-</pre>
+```
 
 I restarted the controller:
-<pre>
+```bash
 systemctl restart slurmctld
 systemctl status slurmctld
-</pre>
+```
 
 'status' output:
-<pre>
+```
 ● slurmctld.service - Slurm controller daemon
      Loaded: loaded (/etc/systemd/system/slurmctld.service; enabled; preset: enabled)
      Active: active (running) since Tue 2024-08-13 10:13:06 PDT; 7s ago
@@ -789,13 +803,15 @@ Aug 13 10:13:07 sph-login0.hpc.sph.washington.edu slurmctld[310488]: slurmctld: 
 Aug 13 10:13:07 sph-login0.hpc.sph.washington.edu slurmctld[310488]: slurmctld: read_slurm_conf: backup_controller not specified
 Aug 13 10:13:07 sph-login0.hpc.sph.washington.edu slurmctld[310488]: slurmctld: select/cons_tres: select_p_reconfigure: select/co>
 Aug 13 10:13:07 sph-login0.hpc.sph.washington.edu slurmctld[310488]: slurmctld: Running as primary controller
-</pre>
+```
 
 State directory contents:
- ls -al /opt/slurm/state/slurmctld/
+```bash
+ls -al /opt/slurm/state/slurmctld/
+```
 
 output:
-<pre>
+```
 total 68
 drwxr-xr-x 2 slurm root  4096 Aug 13 10:13 .
 drwxr-xr-x 3 root  root  4096 Aug 13 09:52 ..
@@ -815,41 +831,44 @@ drwxr-xr-x 3 root  root  4096 Aug 13 09:52 ..
 -rw------- 1 slurm slurm   35 Aug 13 10:13 qos_usage
 -rw------- 1 slurm slurm   35 Aug 13 10:13 resv_state
 -rw------- 1 slurm slurm   31 Aug 13 10:13 trigger_state
-</pre>
+```
 
-====export====
+#### export
+
 I set up an nfs export:
-<pre>
+```bash
 vi /etc/exports
-
 tail -1 /etc/exports
-</pre>
+```
 
 'tail' output:
-<pre>
+```
 /opt/slurm 10.66.62.240/21(async,rw,no_subtree_check)
-</pre>
+```
 
-<pre>
+I enabled the export:
+```bash
 exportfs -r
-
 showmount -e localhost
-</pre>
+```
 
 'showmount' output:
-<pre>
+```
 Export list for localhost:
 /opt/slurm 10.66.62.240/21
 /usr/local 10.66.62.240/21
 /etc/munge 10.66.62.240/21
-</pre>
+```
 
-====usage tracking====
+#### usage tracking
+
 I added a usage-tracking account:
- sacctmgr -i add account name=sph cluster=sph-demo description='sph users'
+```bash
+sacctmgr -i add account name=sph cluster=sph-demo description='sph users'
+```
 
 output:
-<pre>
+```
  Adding Account(s)
   sph
  Settings
@@ -858,17 +877,16 @@ output:
  Associations =
   C = sph-demo   A = sph
  Settings
-</pre>
+```
 
 I created an add-slurm-user script:
-<pre>
+```bash
 vi /usr/local/sbin/add-slurm-users.sh
-
 cat /usr/local/sbin/add-slurm-users.sh
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #!/bin/bash
 
 #############################################
@@ -899,16 +917,20 @@ for user in $(last -ws -15min | egrep -v '^$|^wtmp|^reboot' | cut -d' ' -f1)
       /opt/slurm/current/bin/sacctmgr -i add user name=$user cluster=$clust account=$acc DefaultAccount=$acc
     fi
   done
-</pre>
+```
 
 I made it executable:
- chmod u+x /usr/local/sbin/add-slurm-users.sh
+```bash
+chmod u+x /usr/local/sbin/add-slurm-users.sh
+```
 
 I created a cron job to run the script:
- crontab -e
+```bash
+crontab -e
+```
 
 output:
-<pre>
+```
 no crontab for root - using an empty one
 
 Select an editor.  To change later, run 'select-editor'.
@@ -919,24 +941,15 @@ Select an editor.  To change later, run 'select-editor'.
 
 Choose 1-4 [1]: 2
 crontab: installing new crontab
-</pre>
+```
 
 I viewed the newly-created crontab:
- crontab -l
+```bash
+crontab -l
+```
 
 output:
-<pre>
-no crontab for root - using an empty one
-
-Select an editor.  To change later, run 'select-editor'.
-  1. /bin/nano        <---- easiest
-  2. /usr/bin/vim.basic
-  3. /usr/bin/vim.tiny
-  4. /bin/ed
-
-Choose 1-4 [1]: 2
-crontab: installing new crontab
-root@gac-pearson1:~# crontab -l
+```
 # explicitly set shell to bash (default is 'dash')
 SHELL=/bin/bash
 
@@ -950,14 +963,17 @@ SHELL=/bin/bash
 
 # add first-time users to slurm db
 */15 * * * * /usr/local/sbin/add-slurm-users.sh >> /var/log/slurm/slurm-users.log
-</pre>
-:Note: The job is set to run every fifteen minutes.
+```
+
+Note: The job is set to run every fifteen minutes.
 
 To test the script, I logged in as myself, waited for the cron job to run, then I viewed the newly-created script-output log:
- cat /var/log/slurm/slurm-users.log
+```bash
+cat /var/log/slurm/slurm-users.log
+```
 
 output:
-<pre>
+```
  - - -
 Tue Aug 13 10:30:01 AM PDT 2024
  - - -
@@ -967,49 +983,64 @@ Tue Aug 13 10:30:01 AM PDT 2024
   Default Account = sph
  Associations =
   C = sph-demo   A = sph                  U = rmoulton
-</pre>
+```
 
 I viewed my user-association details:
- sacctmgr show association -np user=rmoulton
+```bash
+sacctmgr show association -np user=rmoulton
+```
 
 output:
- sph-demo|sph|rmoulton||1|||||||||||||normal|||
+```
+sph-demo|sph|rmoulton||1|||||||||||||normal|||
+```
 
 I viewed my fair-share details:
- sshare
+```bash
+sshare
+```
 
 output:
-<pre>
+```
 Account                    User  RawShares  NormShares    RawUsage  EffectvUsage  FairShare
 -------------------- ---------- ---------- ----------- ----------- ------------- ----------
 root                                          0.000000           0      1.000000
  sph                                     1    0.500000           0      0.000000
   sph                  rmoulton          1    1.000000           0      0.000000   0.000000
-</pre>
+```
 
 As root, I added some known users manually as follows.
-- n/a -
 
-===test===
+ nope, not applicable
+
+### test
+
 To verify that slurm was working in general, I entered some simple test commands:
- sinfo -V
+```bash
+sinfo -V
+```
 
 output:
- slurm 23.11.6
+```
+slurm 23.11.6
+```
 
- sinfo -l
+```bash
+sinfo -l
+```
 
 output:
-<pre>
+```
 Tue Aug 13 10:22:21 2024
 PARTITION AVAIL  TIMELIMIT   JOB_SIZE ROOT OVERSUBS     GROUPS  NODES       STATE RESERVATION NODELIST
-</pre>
+```
 
- squeue -l
+```bash
+squeue -l
+```
 
 output:
-</pre>
+```
 Tue Aug 13 10:22:40 2024
              JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
-</pre>
 ```

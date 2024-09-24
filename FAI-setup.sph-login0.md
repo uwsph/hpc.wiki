@@ -1443,17 +1443,17 @@ hostname -f > $target/etc/motd
 echo "------------------------" >> $target/etc/motd
 
 mv -f $target/usr/local $target/usr/local.release
-echo "sph-login0-c.hpc.sph.washington.edu:/usr/local  /usr/local  nfs  nfsvers=3" >> $target/etc/fstab
+echo "sph-login0-c.hpc.sph.washington.edu:/usr/local  /usr/local  nfs" >> $target/etc/fstab
 mkdir $target/usr/local
 
 $ROOTCMD groupadd -g 326 munge
 $ROOTCMD useradd -u 326 -g munge -d /nonexistent -M -s /usr/sbin/nologin munge
 $ROOTCMD apt-get update
 $ROOTCMD apt-get -y install munge libmunge-dev
-echo "sph-login0-c.hpc.sph.washington.edu:/etc/munge  /etc/munge  nfs  nfsvers=3" >> $target/etc/fstab
+echo "sph-login0-c.hpc.sph.washington.edu:/etc/munge  /etc/munge  nfs" >> $target/etc/fstab
 
 $ROOTCMD useradd -m -c SlurmUser -d /var/lib/slurm -u 574 -U -r slurm
-echo "sph-login0-c.hpc.sph.washington.edu:/opt/slurm  /opt/slurm  nfs  nfsvers=3" >> $target/etc/fstab
+echo "sph-login0-c.hpc.sph.washington.edu:/opt/slurm  /opt/slurm  nfs" >> $target/etc/fstab
 mkdir $target/opt/slurm
 
 $ROOTCMD chmod 644 /etc/systemd/system/slurmd.service
@@ -1471,39 +1471,38 @@ $ROOTCMD chown slurm:adm /var/log/slurm
 /usr/bin/mkdir -p $target/scratch/singularity/mnt/session
 ```
 
-```
 I made the script executable:
- chmod 755 /srv/fai/config/scripts/COMPUTE/40-misc
+``` bash
+chmod 755 /srv/fai/config/scripts/COMPUTE/40-misc
+```
 
 For the motd, I made a related adjustment -- updating a FAIBASE-specific configuration script to prevent a conflicting motd file from being copied into place:
-<pre>
+``` bash
 cp /srv/fai/config/scripts/FAIBASE/10-misc /var/tmp/
-
 vi /srv/fai/config/scripts/FAIBASE/10-misc
-
 diff /var/tmp/10-misc /srv/fai/config/scripts/FAIBASE/10-misc
-</pre>
+```
 
 'diff' output:
-<pre>
+```
 22c22
 < fcopy -iM /etc/hosts /etc/motd
 ---
 > fcopy -iM /etc/hosts
-</pre>
+```
 
-=====interfaces=====
-The FAI setup routine automatically sets up the first interface with a dhcp connection. I created a script in order to customize the interface-setup routine as follows.
-:Note: The script is based on: /srv/fai/config/scripts/DEBIAN/30-interface
+##### interfaces
 
-I created a script to set up a static bonded-interface connection for the compute and storage subnets:
-<pre>
+I customized the interface-setup routine, creating a script to set up a static bonded-interface connection for the compute and storage subnets:
+
+Note: The script is based on: /srv/fai/config/scripts/DEBIAN/30-interface
+``` bash
 vi /srv/fai/config/scripts/COMPUTE/30-interface-bond
 cat /srv/fai/config/scripts/COMPUTE/30-interface-bond
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #! /bin/bash
 netplan_yaml() {
     # network configuration using ubuntu's netplan.io
@@ -1638,33 +1637,31 @@ esac
 ##fcopy -iM /etc/network/interfaces /etc/networks
 
 exit $error
-</pre>
+```
 
 I made the script executable:
- chmod 755 /srv/fai/config/scripts/COMPUTE/30-interface-bond
+``` bash
+chmod 755 /srv/fai/config/scripts/COMPUTE/30-interface-bond
+```
 
-=====firstboot=====
+##### firstboot
+
 Certain configuration steps cannot be done until the newly-built system has been rebooted. For this purpose, the previously-created systemd unit 'one-time.service' will be used to run a script upon first post-installation boot.
 
-I created the first-boot script specified in the unit file, editing it to include:
-:postfix customization/restart commands
-:chrony customization/restart commands
-:auth-setup-related commands
-:splunk installation-related commands
-:... etc ...
-<pre>
+I created the first-boot script specified in the unit file, editing it to include various configuration-related commands:
+``` bash
 vi /usr/local/sbin/firstboot.sh
 cat /usr/local/sbin/firstboot.sh
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #! /bin/bash
 
 # first-boot configuration steps begin here
 
 # update postfix config
-postconf -e 'relayhost = cbs-divid-c.cbs.biostat.washington.edu'
+postconf -e 'relayhost = sph-login0-c.hpc.sph.washington.edu'
 newaliases
 systemctl restart postfix
 
@@ -1699,23 +1696,23 @@ ldap_id_mapping = False
 access_provider = simple
 override_homedir = /home/users/%u
 
-#Disble gpo access controls
+# disable gpo access controls
 ad_gpo_access_control = disabled
 
-#Renew tickets automatically every 600 seconds for 90 days
+# renew tickets automatically every 600 seconds for 90 days
 krb5_renewable_lifetime = 90d
 krb5_renew_interval = 600
 
-#Domain Users is not readable, so force it here.
+# Domain Users isn't readable so force it here
 override_gid = 147849729
 
-#Group searches
-ldap_group_search_base = OU=Standard,OU=GDS,OU=Groups,DC=netid,DC=washington,DC=edu?sub?(cn=uw_sph_biostat_computing_*)
+# group search
+ldap_group_search_base = OU=Standard,OU=GDS,OU=Groups,DC=netid,DC=washington,DC=edu?sub?(cn=uw_sph_hpc_*)
 ldap_use_tokengroups = False
-ldap_group_nesting_level = 0
+ldap_group_nesting_level = 2
 
-#Which groups to allow access to the system
-simple_allow_groups = uw_sph_biostat_computing_serveradmins,uw_sph_biostat_computing_cbs
+# groups allowed access to the system
+simple_allow_groups = uw_sph_hpc_admins,uw_sph_hpc_users
 EOT
 
 chmod 600 /etc/sssd/sssd.conf
@@ -1740,50 +1737,53 @@ rdns = false
 EOT
 
 # install and enable splunkforwarder
-/usr/bin/mkdir -p /opt/splunkforwarder/etc/system/local
-
-cat << 'EOT' > /opt/splunkforwarder/etc/system/local/user-seed.conf
-[user_info]
-USERNAME = splunkfwd
-HASHED_PASSWORD =$6$gbcj691WyXneQjAA$RHf7mYiskN3EqpKRba5mKjtmMO2IIDEGN4ktLS/4VQLq6uWhN/195CMvhERaA6Tnxn6kiM.kpuw0R9QJ1WO9b0
-EOT
-
-cat << 'EOT' > /opt/splunkforwarder/etc/system/local/deploymentclient.conf
-[target-broker:deploymentServer]
-targetUri = loghost.biostat.washington.edu:8089
-EOT
-
-/usr/sbin/groupadd -g 597 splunk
-/usr/sbin/useradd -u 597 -g 597 -d /opt/splunkforwarder splunk
-/usr/bin/chown -R splunk:splunk /opt/splunkforwarder
-
-dpkg -i /usr/local/pkgs/splunkforwarder-8.2.0-e053ef3c985f-linux-2.6-amd64.deb
-
-/usr/bin/chmod -R g+r /var/log
-/usr/sbin/usermod -aG adm splunk
-/usr/bin/su - splunk -c "/opt/splunkforwarder/bin/splunk start --accept-license --answer-yes --no-prompt"
-/opt/splunkforwarder/bin/splunk enable boot-start -user splunk
-/usr/bin/systemctl restart splunk
-sleep 5
-/usr/bin/systemctl restart splunk
+#/usr/bin/mkdir -p /opt/splunkforwarder/etc/system/local
+#
+#cat << 'EOT' > /opt/splunkforwarder/etc/system/local/user-seed.conf
+#[user_info]
+#USERNAME = splunkfwd
+#HASHED_PASSWORD =$6$gbcj691WyXneQjAA$RHf7mYiskN3EqpKRba5mKjtmMO2IIDEGN4ktLS/4VQLq6uWhN/195CMvhERaA6Tnxn6kiM.kpuw0R9QJ1WO9b0
+#EOT
+#
+#cat << 'EOT' > /opt/splunkforwarder/etc/system/local/deploymentclient.conf
+#[target-broker:deploymentServer]
+#targetUri = loghost.biostat.washington.edu:8089
+#EOT
+#
+#/usr/sbin/groupadd -g 597 splunk
+#/usr/sbin/useradd -u 597 -g 597 -d /opt/splunkforwarder splunk
+#/usr/bin/chown -R splunk:splunk /opt/splunkforwarder
+#
+#dpkg -i /usr/local/pkgs/splunkforwarder-8.2.0-e053ef3c985f-linux-2.6-amd64.deb
+#
+#/usr/bin/chmod -R g+r /var/log
+#/usr/sbin/usermod -aG adm splunk
+#/usr/bin/su - splunk -c "/opt/splunkforwarder/bin/splunk start --accept-license --answer-yes --no-prompt"
+#/opt/splunkforwarder/bin/splunk enable boot-start -user splunk
+#/usr/bin/systemctl restart splunk
+#sleep 5
+#/usr/bin/systemctl restart splunk
 
 # last step: disable service
 systemctl disable one-time.service
-</pre>
+```
 
 I made the script executable:
- chmod 755 /usr/local/sbin/firstboot.sh
+``` bash
+chmod 755 /usr/local/sbin/firstboot.sh
+```
 
 For the splunk installation routine, I placed the above script-specified package in the nfs-exported /usr/local directory:
-- nope. n/a at the moment -
 
-<pre>
+nope. n/a at the moment
+
+``` bash
 mkdir /usr/local/pkgs
-
 cp /var/tmp/splunkforwarder/splunkforwarder-8.2.0-e053ef3c985f-linux-2.6-amd64.deb /usr/local/pkgs/
-</pre>
-
-===build nodes===
-I (re)built compute nodes. This process is logged separately.
-:[[Nodes-install.n01-04.2024.sph-login0]]
 ```
+
+### build nodes
+
+I (re)built compute nodes. This process is logged separately.
+
+[Nodes‐install.n01‐04.2024.sph‐login0](Nodes‐install.n01‐04.2024.sph‐login0)

@@ -50,8 +50,8 @@
 
 ```
 packing slip: [[Media:Pearson-head-node-20160212.pdf]]
-:UW tag #: c1240842
-:SN #: SM101004
+ UW tag #: c1240842
+ SN #: SM101004
 ```
 
 ## Problem
@@ -127,7 +127,7 @@ Installation media was prepared previously.
 
 ### mount in rack
 
-The system is in rack 6H07, slot ??.
+The system is in rack 6H07, slot 38.
 
 ### connect cables
 

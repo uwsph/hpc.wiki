@@ -1,3 +1,13 @@
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [install fai](#install-fai)
+    -   [create nfsroot](#create-nfsroot)
+    -   [configure services](#configure-services)
+    -   [prepare build env](#prepare-build-env)
+    -   [build nodes](#build-nodes)
+
 ## Problem
 
 FAI (Fully Automatic Installation) needs to be set up on this new cluster
@@ -10,9 +20,9 @@ Install and configure FAI
 
 Among other references, installation and configuration steps are based on:
 
-[https://wiki.debian.org/FAI](https://wiki.debian.org/FAI)
+<https://wiki.debian.org/FAI>
 
-[https://fai-project.org/fai-guide/#_a_id_setup_a_setup_your_faiserver](https://fai-project.org/fai-guide/#_a_id_setup_a_setup_your_faiserver)
+<https://fai-project.org/fai-guide/#_a_id_setup_a_setup_your_faiserver>
 
 ## Steps taken
 
@@ -687,8 +697,11 @@ diff /etc/ssh/ssh_config.orig /etc/ssh/ssh_config
 
 For compute-node installation and update purposes, I set up an ubuntu package repository.
 
-[https://blog.programster.org/set-up-a-local-ubuntu-mirror-with-apt-mirror](https://blog.programster.org/set-up-a-local-ubuntu-mirror-with-apt-mirror)
-[https://www.osradar.com/create-ubuntu-20-04-repository-server](https://www.osradar.com/create-ubuntu-20-04-repository-server)
+References:
+
+<https://blog.programster.org/set-up-a-local-ubuntu-mirror-with-apt-mirror>
+
+<https://www.osradar.com/create-ubuntu-20-04-repository-server>
 
 Anticipating that a lot of space would be required for the mirror, when I set up the system I created a 500GB '/var' partition. I verified its size and that it had enough space available:
 ``` bash
@@ -1094,7 +1107,7 @@ NIC2=`ip -o -f inet link show |awk -vORS=' ' '$2 !~ "lo|docker" {print $2;}' | a
 
 I set the LOGUSER variable:
 
-Reference: [https://lists.uni-koeln.de/pipermail/linux-fai/2018-June/012027.html](https://lists.uni-koeln.de/pipermail/linux-fai/2018-June/012027.html)
+Reference: <https://lists.uni-koeln.de/pipermail/linux-fai/2018-June/012027.html>
 ``` bash
 vi /srv/fai/config/class/COMPUTE.var
 cat /srv/fai/config/class/COMPUTE.var

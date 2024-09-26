@@ -2062,7 +2062,26 @@ python3-pandas rclone environment-modules libglpk-dev python-is-python3
 
 Note: Later, other desired packages were installed, including:
 ```
-- to do: review apt logs and add relevant packages here -
+libcanberra-gtk-module libcanberra-gtk3-module \
+gsfonts imagemagick libmagick++-dev \
+evince libopenmpi-dev liblapack-dev \
+pdsh \
+libpcap-dev libpcap0.8t64 \
+fakeroot dh-apparmor libfuse3-dev
+```
+two packages were installed with the '--no-install-recommends' option specified:
+```
+r-base
+xfce4
+```
+
+and rstudio package was downloaded and installed manually:
+```
+wget 'https://download1.rstudio.org/electron/jammy/amd64/rstudio-2024.04.2-764-amd64.deb'
+apt update
+dpkg -i ./rstudio-2024.04.2-764-amd64.deb
+apt -f install
+chmod 4755 /usr/lib/rstudio/chrome-sandbox
 ```
 
 I moved the backup copy of the package-sources file back into place:

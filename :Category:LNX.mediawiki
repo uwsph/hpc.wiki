@@ -1,4 +1,0 @@
-<h3>Current Systems</h3>
-*[[:Category:SPH-INFRA|sph-infra]] admin/infrastructure system(s)
-*[[:Category:SPH-LOGIN|sph-login]] Ubuntu/FAI cluster
-*[[:Category:SPH-WWW|sph-www]] web system(s)

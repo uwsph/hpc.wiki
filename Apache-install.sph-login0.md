@@ -1,3 +1,17 @@
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [install](#install)
+    -   [adjust firewall](#adjust-firewall)
+    -   [configure](#configure)
+    -   [enable ssl](#enable-ssl)
+    -   [test](#test)
+    -   [enable f2b jails](#enable-f2b-jails)
+    -   [enable nagios checks](#enable-nagios-checks)
+    -   [enable sudo access](#enable-sudo-access)
+    -   [adjust log config](#adjust-log-config)
+
 ## Problem
 
 Apache webserver needs to be installed on this new Ubuntu cluster frontend

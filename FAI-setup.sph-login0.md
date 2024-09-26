@@ -1269,6 +1269,26 @@ virtualenvwrapper
 wget
 xterm
 zip
+
+# new packages for demo-cluster nodes
+
+libcanberra-gtk-module
+libcanberra-gtk3-module
+gsfonts
+imagemagick
+libmagick++-dev
+evince
+libopenmpi-dev
+liblapack-dev
+libpcap-dev
+libpcap0.8t64
+fakeroot
+dh-apparmor
+libfuse3-dev
+
+PACKAGES install-norec
+r-base
+xfce4
 ```
 
 For postfix installation, I made a related adjustment -- updating a DEBIAN-specific package installation list to remove a conflicting package:
@@ -1777,6 +1797,10 @@ EOT
 #sleep 5
 #/usr/bin/systemctl restart splunk
 
+# install rstudio
+dpkg -i /usr/local/pkgs/rstudio-2024.04.2-764-amd64.deb
+chmod 4755 /usr/lib/rstudio/chrome-sandbox
+
 # last step: disable service
 systemctl disable one-time.service
 ```
@@ -1793,6 +1817,13 @@ nope. n/a at the moment
 ``` bash
 mkdir /usr/local/pkgs
 cp /var/tmp/splunkforwarder/splunkforwarder-8.2.0-e053ef3c985f-linux-2.6-amd64.deb /usr/local/pkgs/
+```
+
+For rstudio installation, I placed the above script-specified package in the nfs-exported /usr/local directory:
+
+``` bash
+mkdir /usr/local/pkgs
+cp /var/tmp/rstudio-2024.04.2-764-amd64.deb /usr/local/pkgs/
 ```
 
 ### build nodes

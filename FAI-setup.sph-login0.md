@@ -1311,6 +1311,7 @@ I created appropriate COMPUTE-class-specific versions of various config files as
 I created config-file placeholder directories (with directory names based on corresponding file names):
 ``` bash
 mkdir -p /srv/fai/config/files/etc/aliases
+mkdir -p /srv/fai/config/files/etc/apparmor.d/apptainer
 mkdir -p /srv/fai/config/files/etc/apt/sources.list
 mkdir -p /srv/fai/config/files/etc/{auto.home,auto.master,auto.projects}
 mkdir -p /srv/fai/config/files/etc/chrony/chrony.conf
@@ -1346,6 +1347,7 @@ mkdir -p /srv/fai/config/files/root/.ssh/authorized_keys
 I created corresponding COMPUTE-specific files:
 ``` bash
 cp /etc/aliases /srv/fai/config/files/etc/aliases/COMPUTE
+cp /etc/apparmor.d/apptainer /srv/fai/config/files/etc/apparmor.d/apptainer/COMPUTE
 vi /srv/fai/config/files/etc/apt/sources.list/COMPUTE
 cp /etc/auto.home /srv/fai/config/files/etc/auto.home/COMPUTE
 cp /etc/auto.master /srv/fai/config/files/etc/auto.master/COMPUTE
@@ -1502,6 +1504,7 @@ $ROOTCMD chown slurm:adm /var/log/slurm
 # Note: Evidently addditional steps are required to make the scratch dir usable for temp-dir use:
 # https://bugs.schedmd.com/show_bug.cgi?id=2664 Bug 2664 - Configure a TMPDIR other than /tmp
 /usr/bin/mkdir -p $target/scratch/singularity/mnt/session
+/usr/bin/mkdir -p $target/scratch/apptainer/mnt/session
 ```
 
 I made the script executable:

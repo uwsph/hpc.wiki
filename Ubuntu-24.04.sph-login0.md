@@ -66,7 +66,7 @@ Install Ubuntu 24.04 LTS Server
 
 Among other references, installation and configuration steps are based on:
 
-[Ubuntu-24.04.cbs-david](Ubuntu-24.04.cbs-divid "wikilink")
+[Ubuntu-24.04.cbs-david](Ubuntu-24.04.cbs-david "wikilink")
 
 ## Steps taken
 

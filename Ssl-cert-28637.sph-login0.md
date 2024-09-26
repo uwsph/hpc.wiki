@@ -1,3 +1,16 @@
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [generate csr](#generate-csr)
+    -   [request cert](#request-cert)
+    -   [retrieve cert](#retrieve-cert)
+    -   [note expiration date](#note-expiration-date)
+    -   [enable cert](#enable-cert)
+    -   [test](#test)
+    -   [record cert status](#record-cert-status)
+    -   [set renewal reminder](#set-renewal-reminder)
+
 ## Problem
 
 An inCommon SSL cert needs to be obtained and installed for this new cluster frontend

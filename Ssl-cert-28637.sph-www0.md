@@ -1,35 +1,45 @@
-[[:Category:SPH-WWW]]
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [install cert files](#install-cert-files)
+    -   [enable cert](#enable-cert)
+    -   [test](#test)
+    -   [record cert status](#record-cert-status)
+    -   [set renewal reminder](#set-renewal-reminder)
 
-==Problem==
+## Problem
+
 An inCommon SSL cert needs to be installed for this new server.
 
-==Solution==
+## Solution
+
 Install inCommon SSL cert
 
-==Notes==
+## Notes
+
 A wildcard cert was obtained previously:
-:[[Ssl-cert-28637.sph-login0]]
 
-==Steps taken==
+[[Ssl-cert-28637.sph-login0]]
 
-===install cert files===
-I logged on to an infrastructure server (sph-infra0) and became root ...
-<pre>
+## Steps taken
+
+### install cert files
+
+I logged on to an infrastructure server (sph-infra0) and became root, then I copied the apache-specific certificate-storage directory to this system:
+``` bash
 ssh -l sadm_rmoulton sph-infra0.hpc.sph.washington.edu
-
 sudo -i
-</pre>
-
-... then I copied the apache-specific certificate-storage directory to this system:
-<pre>
 rsync -a /etc/ssl/apache sph-www0:/etc/ssl/
-</pre>
+```
 
 Back on this system, I viewed the cert files:
- tree -a /etc/ssl/apache
+``` bash
+tree -a /etc/ssl/apache
+```
 
 output:
-<pre>
+```
 /etc/ssl/apache
 ├── certs
 │   ├── ic-intermediate.crt
@@ -41,35 +51,26 @@ output:
     └── sph-hpc.key
 
 4 directories, 5 files
-</pre>
+```
 
-===enable cert===
+### enable cert
+
 With the new certificate in place, I enabled it for apache use as follows.
 
 I configured the apache default-ssl site, specifying the newly-obtained certificate, along with its corresponding key and the incommon cert:
-<pre>
+``` bash
 cd /etc/apache2/sites-available/
-
-mkdir RCS
-
-cp -p default-ssl.conf default-ssl.conf.release
-
-ci -i default-ssl.conf
-
-co -l ./default-ssl.conf
-
+cp -p default-ssl.conf /var/tmp/
 vi default-ssl.conf
+diff /var/tmp/default-ssl.conf default-ssl.conf
+```
 
-rcsdiff default-ssl.conf
-</pre>
-:Note: I left Strict-Transport-Security disabled for the moment; I plan to enable it later.
-::Reference: https://https.cio.gov/hsts/
+Note: I left Strict-Transport-Security disabled for the moment; I plan to enable it later.
 
-'rcsdiff' output:
-<pre>
-RCS file: ./RCS/default-ssl.conf,v
-retrieving revision 1.1
-diff -r1.1 ./default-ssl.conf
+Reference: <https://https.cio.gov/hsts/>
+
+'diff' output:
+```
 1a2
 > 	#Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 24a26,28
@@ -86,13 +87,15 @@ diff -r1.1 ./default-ssl.conf
 < 	#SSLCertificateChainFile /etc/apache2/ssl.crt/server-ca.crt
 ---
 > 	SSLCertificateChainFile /etc/ssl/apache/certs/ic-intermediate.crt
-</pre>
+```
 
 I enabled the ssl module:
- a2enmod ssl
+``` bash
+a2enmod ssl
+```
 
-'a2enmod' output:
-<pre>
+output:
+```
 Considering dependency mime for ssl:
 Module mime already enabled
 Considering dependency socache_shmcb for ssl:
@@ -101,38 +104,45 @@ Enabling module ssl.
 See /usr/share/doc/apache2/README.Debian.gz on how to configure SSL and create self-signed certificates.
 To activate the new configuration, you need to run:
   systemctl restart apache2
-</pre>
+```
 
 I enabled the default ssl site:
- a2ensite default-ssl.conf
+``` bash
+a2ensite default-ssl.conf
+```
 
-'a2ensite' output:
-<pre>
+output:
+```
 Enabling site default-ssl.
 To activate the new configuration, you need to run:
   systemctl reload apache2
-</pre>
+```
 
 I enabled the headers module:
-:Note: It is required for the "Header" directive in the above ssl site config file.
- a2enmod headers
 
-'a2enmod' output:
-<pre>
+Note: It is required for the "Header" directive in the above ssl site config file.
+``` bash
+a2enmod headers
+```
+
+output:
+```
 Enabling module headers.
 To activate the new configuration, you need to run:
   systemctl restart apache2
-</pre>
+```
 
 I reloaded and restarted apache:
-<pre>
+``` bash
 systemctl reload apache2
 systemctl restart apache2
-</pre>
+```
 
-===test===
+### test
+
 In a web browser (Chrome), I entered the following URL:
-:https://sph-www0.hpc.sph.washington.edu
+
+<https://sph-www0.hpc.sph.washington.edu>
 
 The site loaded.
 
@@ -146,13 +156,14 @@ The Certificate Viewer pop-up window was displayed:
 
 I closed all of the pop-up windows.
 
-===record cert status===
-- nope -
+### record cert status
 
 I updated the procedure used to track cert status:
-::[[SSL_Certificate_Renewal.1]]
 
-===set renewal reminder===
-- nope -
+nope
+
+### set renewal reminder
+
+nope
 
 On the BITE events calendar, I added a cert-renewal reminder for an appropriate date (a few days prior to expiration).

@@ -539,7 +539,7 @@ output:
 sph-login0.hpc.sph.washington.edu has address 10.171.246.240
 ```
 
-... and its corresponding interface name, eno1np0:
+... and its corresponding interface name, bond0:
 ``` bash
 ip a | grep 10.171.246.240
 ```
@@ -1088,7 +1088,7 @@ USERPW='$1$vRr4SlNB$Za2ESW1669Fem.k8M66L8/'
 ROOTPW='$1$vRr4SlNB$Za2ESW1669Fem.k8M66L8/'
 ```
 
-The FAI setup routine automatically sets up the first interface, but nothing is done for the second interface. I set two variables to be used for the interface setup script:
+For an interface-setup script, I set two variables:
 
 Note: The script will be created in an upcoming step.
 ``` bash
@@ -1437,6 +1437,7 @@ cat /srv/fai/config/scripts/COMPUTE/40-misc
 #fi
 
 fcopy -iB /etc/aliases
+fcopy -iB /etc/apparmor.d/apptainer
 fcopy -iB /etc/apt/sources.list
 fcopy -iB /etc/chrony/chrony.conf
 fcopy -iB /etc/cron-apt/action.d/7-dist-upgrade
@@ -1803,7 +1804,7 @@ EOT
 #/usr/bin/systemctl restart splunk
 
 # install rstudio
-dpkg -i /usr/local/pkgs/rstudio-2024.04.2-764-amd64.deb
+#dpkg -i /usr/local/pkgs/rstudio-2024.04.2-764-amd64.deb <-- nope - this is now handled by FAI
 chmod 4755 /usr/lib/rstudio/chrome-sandbox
 
 # last step: disable service
@@ -1824,11 +1825,12 @@ mkdir /usr/local/pkgs
 cp /var/tmp/splunkforwarder/splunkforwarder-8.2.0-e053ef3c985f-linux-2.6-amd64.deb /usr/local/pkgs/
 ```
 
-For rstudio installation, I placed the above script-specified package in the nfs-exported /usr/local directory:
+For rstudio installation, I downloaded the above script-specified package to a newly-created COMPUTE-class pkgs directory:
 
 ``` bash
-mkdir /usr/local/pkgs
-cp /var/tmp/rstudio-2024.04.2-764-amd64.deb /usr/local/pkgs/
+mkdir /srv/fai/config/pkgs/COMPUTE
+cd /srv/fai/config/pkgs/COMPUTE
+wget 'https://download1.rstudio.org/electron/jammy/amd64/rstudio-2024.04.2-764-amd64.deb'
 ```
 
 ### build nodes

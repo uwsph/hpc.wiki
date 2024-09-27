@@ -1,126 +1,149 @@
-[[:Category:SPH-LOGIN]]
+## Hardware information
 
-==Hardware information==
-:References:
-::[[Install-clients.p93-p96#Hardware_information]]
+References:
 
-==Problem==
+[[Install-clients.p93-p96#Hardware_information]]
+
+## Problem
+
 Four compute nodes need to be re-built for this newly-built cluster.
 
-==Solution==
+## Solution
+
 Configure and build the client nodes
 
-==Notes==
+## Notes
+
 MAC addresses were identified previously, recorded in the installation logs above.
 
-==Steps taken==
-===pre-create accounts===
+## Steps taken
+
+### pre-create accounts
+
 Netid accounts and SPNs were created previously.
-:Reference: [[Ubuntu-24.04.sph-infra0#pre-create_account]]
 
-===update dhcp===
+Reference:
+
+### update dhcp
+
 I added new host entries to dhcpd.conf:
-<pre>
+``` bash
 vi /etc/dhcp/dhcpd.conf
-
 tail -4 /etc/dhcp/dhcpd.conf
-</pre>
+```
 
 'tail' output:
-<pre>
+```
 host sph-n01 {hardware ethernet 0c:c4:7a:03:ee:10;fixed-address sph-n01;}
 host sph-n02 {hardware ethernet 0c:c4:7a:03:ee:8e;fixed-address sph-n02;}
 host sph-n03 {hardware ethernet 0c:c4:7a:03:ed:f0;fixed-address sph-n03;}
 host sph-n04 {hardware ethernet 0c:c4:7a:03:ee:34;fixed-address sph-n04;}
-</pre>
+```
 
 I added new host entries to the hosts file:
-<pre>
+``` bash
 vi /etc/hosts
-
 tail -4 /etc/hosts
-</pre>
+```
 
 'tail' output:
-<pre>
+```
 10.66.62.1    sph-n01-c.hpc.sph.washington.edu    sph-n01
 10.66.62.2    sph-n02-c.hpc.sph.washington.edu    sph-n02
 10.66.62.3    sph-n03-c.hpc.sph.washington.edu    sph-n03
 10.66.62.4    sph-n04-c.hpc.sph.washington.edu    sph-n04
-</pre>
+```
 
 I restarted the dhcp service:
- systemctl restart isc-dhcp-server
+``` bash
+systemctl restart isc-dhcp-server
+```
 
-===update ssh===
+### update ssh
+
 I identified the previously-generated ssh-ed25519 cluster public key:
- cat /etc/ssh/cluster-keys/ssh_host_ed25519_key.pub
+``` bash
+cat /etc/ssh/cluster-keys/ssh_host_ed25519_key.pub
+```
 
-'cat' output:
- ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
+output:
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
+```
 
 I edited ssh_known_hosts, adding host-specific entries for that key:
-<pre>
+``` bash
 vi /etc/ssh/ssh_known_hosts
-
 tail -4 /etc/ssh/ssh_known_hosts
-</pre>
+```
 
 'tail' output:
-<pre>
+```
 sph-n01 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
 sph-n02 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
 sph-n03 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
 sph-n04 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE8RmSqeBOWNSAMZRC/xG2AnZ78EbeLeoi38LZIsvKZe sph-login0-cluster-key
-</pre>
+```
 
 I copied the newly-updated file to the compute-node deployment environment:
- cp /etc/ssh/ssh_known_hosts /srv/fai/config/files/etc/ssh/ssh_known_hosts/COMPUTE
+``` bash
+cp /etc/ssh/ssh_known_hosts /srv/fai/config/files/etc/ssh/ssh_known_hosts/COMPUTE
+```
 
-===update dns===
-On the DNS server, corresponding records were added previously.
-:Reference: [[Ubuntu-24.04.sph-infra0#create_DNS_records]]
+### update dns
 
-===update slurm===
+On the UWT DNS Resources site, corresponding records were added previously.
+
+### update slurm
+
 Node and partition settings were added to the slurm configuration file previously, but in a disabled state.
-:Reference: [[Slurm-23.11.6.sph-login0#main_config]]
- tail -2 /opt/slurm/current/etc/slurm.conf
+
+Reference: [[Slurm-23.11.6.sph-login0#main_config]]
+``` bash
+tail -2 /opt/slurm/current/etc/slurm.conf
+```
 
 output:
-<pre>
+```
 #NodeName=sph-n[01-04] CPUs=12 Boards=1 SocketsPerBoard=2 CoresPerSocket=6 ThreadsPerCore=1 RealMemory=128876 State=UNKNOWN
 #PartitionName=12c128g Nodes=sph-n[01-04] Default=YES DefMemPerCPU=10740 MaxMemPerCPU=128876 DefaultTime=30-00:00:00 MaxTime=INFINITE State=UP AllowGroups=all
-</pre>
+```
 
 I edited the file to enable the nodes and partition:
-<pre>
+``` bash
 vi /opt/slurm/current/etc/slurm.conf
 tail -2 /opt/slurm/current/etc/slurm.conf
-</pre>
+```
 
-output:
-<pre>
+'tail' output:
+```
 NodeName=sph-n[01-04] CPUs=12 Boards=1 SocketsPerBoard=2 CoresPerSocket=6 ThreadsPerCore=1 RealMemory=128876 State=UNKNOWN
 PartitionName=12c128g Nodes=sph-n[01-04] Default=YES DefMemPerCPU=10740 MaxMemPerCPU=128876 DefaultTime=30-00:00:00 MaxTime=INFINITE State=UP AllowGroups=all
-</pre>
+```
 
 Note: Based on previous experience I already knew the appropriate hardware settings for the nodes; otherwise I would have left them unset and updated them later, after using the following command to view the actual hardware configuration on a specific node itself:
- slurmd -C
+``` bash
+slurmd -C
+```
 
 I restarted the slurm controller:
- systemctl restart slurmctld
+``` bash
+systemctl restart slurmctld
+```
 
 I instructed slurm daemons on compute nodes to re-read the config file:
- scontrol reconfigure
+``` bash
+scontrol reconfigure
+```
 
 I created boot-configuration files for the hosts:
-<pre>
+``` bash
 sudo -u fai fai-chboot -IPv -f verbose,sshd,reboot -u nfs://sph-login0-c.hpc.sph.washington.edu/srv/fai/config \
 sph-n01 sph-n02 sph-n03 sph-n04
-</pre>
+```
 
 output:
-<pre>
+```
 Booting kernel vmlinuz-6.1.0-23-amd64
  append initrd=initrd.img-6.1.0-23-amd64 ip=dhcp
    FAI_FLAGS=verbose,sshd,reboot FAI_CONFIG_SRC=nfs://sph-login0-c.hpc.sph.washington.edu/srv/fai/config
@@ -133,159 +156,202 @@ sph-n03 has 10.66.62.3 in hex 0A423E03
 Writing file /srv/tftp/fai/pxelinux.cfg/0A423E03 for sph-n03
 sph-n04 has 10.66.62.4 in hex 0A423E04
 Writing file /srv/tftp/fai/pxelinux.cfg/0A423E04 for sph-n04
-</pre>
+```
 
 I viewed the host configuration list:
- fai-chboot -l
+``` bash
+fai-chboot -l
+```
 
 output:
-<pre>
+```
 [DEFAULT]                   default                NOACTION localboot -1
 sph-n01-c                   0A423E01               install vmlinuz-6.1.0-23-amd64
 sph-n02-c                   0A423E02               install vmlinuz-6.1.0-23-amd64
 sph-n03-c                   0A423E03               install vmlinuz-6.1.0-23-amd64
 sph-n04-c                   0A423E04               install vmlinuz-6.1.0-23-amd64
-</pre>
+```
 
-===set admin pw===
+### set admin pw
+
 For an unattended domain join, a domain-admin username is used in a 'firstboot' script. A password file gets copied into place at build time, then when the firstboot script runs, a domain-join command reads the password from that file and the file is subsequently deleted:
- grep secret /usr/local/sbin/firstboot.sh
+``` bash
+grep secret /usr/local/sbin/firstboot.sh
+```
 
-'grep' output:
-<pre>
+output:
+```
 printf "%b" "$(</etc/sadm.secret)" | /usr/sbin/adcli join -U sadm_rmoulton --stdin-password netid.washington.edu
 rm -f /etc/sadm.secret
-</pre>
+```
 
 I temporarily updated the corresponding build-environment 'sadm.secret' file to include my password:
-<pre>
+``` bash
 cp /srv/fai/config/files/etc/sadm.secret/COMPUTE /srv/fai/config/files/etc/sadm.secret/placeholder
-
 vi /srv/fai/config/files/etc/sadm.secret/COMPUTE
-
 cat /srv/fai/config/files/etc/sadm.secret/COMPUTE
-</pre>
+```
 
 'cat' output:
- <-my-actual-password->
+```
+<-my-actual-password->
+```
 
-===(re)boot===
+### (re)boot
+
 On cbs-david, the frontend currently controlling the nodes, I stopped the dhcp server service:
- systemctl stop isc-dhcp-server
+``` bash
+systemctl stop isc-dhcp-server
+```
 
 I set nodes to 'drain' state:
- scontrol update nodename=cbs-d[01-04] state=drain reason=migrating
- sinfo -l
+``` bash
+scontrol update nodename=cbs-d[01-04] state=drain reason=migrating
+sinfo -l
+```
 
 When 'sinfo' reported node state as 'drained', I connected to each node and rebooted. for example:
-<pre>
+``` bash
 ssh cbs-d01
 efibootmgr
-</pre>
+```
 
 Note: It's not applicable in this case, but for efi nodes, next boot device must be set:
- efibootmgr -n <first-listed-network-device>
+``` bash
+efibootmgr -n <first-listed-network-device>
+```
 
 Reboot:
- reboot
+``` bash
+reboot
+```
 
-===adjust bios settings===
-- n/a -- settings were adjusted previously -
+### adjust bios settings
+
+n/a -- settings were adjusted previously
 
 In the BIOS, I viewed/adjusted settings as follows:
-:Advanced menu
-::Boot Feature:
-:::Quiet Boot [Disable]
-::CPU Configuration:
-:::Hyper-Threading [Disable]
-::PCIe/PCI/PnP Configuration:
-:::Onboard LAN 1 Option ROM {EFI]
+```
+Advanced menu
+  Boot Feature:
+    Quiet Boot [Disable]
+  CPU Configuration:
+    Hyper-Threading [Disable]
+  PCIe/PCI/PnP Configuration:
+    Onboard LAN 1 Option ROM {EFI]
 
-:Boot menu:
-::Boot Mode Select [UEFI]
-::Boot Option #1 [UEFI Network]
-::Boot Option #2 [UEFI Hard Disk]
+Boot menu:
+  Boot Mode Select [UEFI]
+  Boot Option #1 [UEFI Network]
+  Boot Option #2 [UEFI Hard Disk]
+```
 
 Then I saved the BIOS settings and exited
 
 The system rebooted
 
-===build===
+### build
+
 The node automatically retrieved installation images from the head node, reformatted partitions, installed the operating system and necessary software, ran post-installation scripts, and rebooted. The process took about 10 minutes.
 
-===optional: observe build process===
+### optional: observe build process
+
 Note: I didn't perform this step for every node.
 
 I noted that after a minute or two, the host started responding to 'ping':
- ping -c1 sph-n01
+``` bash
+ping -c1 sph-n01
+```
 
-'ping' output:
+output:
 <pre>
 
 </pre>
 
 I connected to the host (entering the default FAI build-time password at the prompt) ...
- ssh sph-n01
+``` bash
+ssh sph-n01
+```
 
-'ssh' output:
-<pre>
+output:
+```
 
-</pre>
+```
 
 ... and watched the log output as the host was built:
- tail -f /tmp/fai/fai.log
+``` bash
+tail -f /tmp/fai/fai.log
+```
 
-'tail' output (partial, at conclusion):
-:Note: The sshd banner output (snipped below) was generated three times, for ssh connections back to the FAI server -- in order to disable pxe boot and save log files.
-<pre>
+output (partial, at conclusion):
 
-</pre>
+Note: The sshd banner output (snipped below) was generated three times, for ssh connections back to the FAI server -- in order to disable pxe boot and save log files.
+```
+
+```
+
 The host then rebooted itself.
 
-===optional: check build===
+### optional: check build
+
 Note: I didn't perform this step for every node.
 
 I verified that the host-specific boot configuration file was disabled and log files were saved as expected:
- fai-chboot -l sph-n01
+``` bash
+fai-chboot -l sph-n01
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
- ls -al /var/log/fai/remote-logs/sph-n01/
+``` bash
+ls -al /var/log/fai/remote-logs/sph-n01/
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 I viewed the error log:
- cat /var/log/fai/remote-logs/sph-n01/last/error.log
+``` bash
+cat /var/log/fai/remote-logs/sph-n01/last/error.log
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 After the host rebooted, I logged on as 'maint', entering the appropriate password at the prompt:
- ssh -l maint sph-n01
+``` bash
+ssh -l maint sph-n01
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 I verified that auth was working:
- id rmoulton
+``` bash
+id rmoulton
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 I logged off:
- exit
+``` bash
+exit
+```
+
+```
+- to do: convert remaining mediawiki format to markdown -
 
 ===optional: submit test job===
 Note: I didn't perform this step for every node.
@@ -878,3 +944,4 @@ output:
 I cleared the cache:
  singularity cache clean
  < output snipped >
+```

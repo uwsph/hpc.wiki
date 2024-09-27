@@ -1282,6 +1282,8 @@ libopenmpi-dev
 liblapack-dev
 libpcap-dev
 libpcap0.8t64
+libclang-dev
+libxkbcommon-x11-0
 fakeroot
 dh-apparmor
 libfuse3-dev

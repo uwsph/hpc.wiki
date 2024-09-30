@@ -350,22 +350,21 @@ I logged off:
 exit
 ```
 
-```
-- to do: convert remaining mediawiki format to markdown -
+### optional: submit test job
 
-===optional: submit test job===
 Note: I didn't perform this step for every node.
 
 I submitted a test job as follows.
 
 I logged on as myself:
- ssh login0.hpc.sph.washington.edu
+``` bash
+ssh login0.hpc.sph.washington.edu
+```
 
-Previously, I created a test script:
-:sleep10.sh
+Previously, I created a test script, 'sleep10.sh':
 
 Its contents:
-<pre>
+```
 #!/bin/bash
 # sleep for 10 seconds
 sleep 10
@@ -373,60 +372,72 @@ sleep 10
 hostname
 uptime
 free -h
-</pre>
+```
 
 I viewed Slurm node-and-partition info:
- sinfo -l
+``` bash
+sinfo -l
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 I submitted the aforementioned shell script to the newly-built node:
- sbatch -w sph-n01 -p 12c128g sleep10.sh
+``` bash
+sbatch -w sph-n01 -p 12c128g sleep10.sh
+```
 
-:Note: It isn't strictly necessary to specify a node, and it's necessary to specify the partition only if it isn't the default (as identified by the asterisk beside its name in 'sinfo' output).
+Note: It isn't strictly necessary to specify a node, and it's necessary to specify the partition only if it isn't the default (as identified by the asterisk beside its name in 'sinfo' output).
 
 output:
- Submitted batch job 1
+```
+Submitted batch job 1
+```
 
 I viewed queue status, noting that the job had commenced running:
- squeue -l
+``` bash
+squeue -l
+```
 
-'squeue' output:
-<pre>
+output:
+```
 
-</pre>
+```
 
 The job completed after ten seconds, as expected. I viewed its output:
- cat slurm-1.out
+``` bash
+cat slurm-1.out
 
-'cat' output:
-<pre>
+output:
+```
 
-</pre>
+```
 
 I logged off:
- exit
+``` bash
+exit
+```
 
-===repeat for other nodes===
-For the other nodes, I repeated the above steps, starting with [[#boot|boot]]
+### repeat for other nodes
 
-===enable monitoring===
+For the other nodes, I repeated the above steps, starting with [[#reboot|reboot]]
+
+### enable monitoring
+
 I enabled compute-node monitoring as follows.
-:Reference:
-::https://documentation.suse.com/sle-hpc/15-SP4/html/hpc-guide/cha-monitoring.html
+
+Reference: <https://documentation.suse.com/sle-hpc/15-SP4/html/hpc-guide/cha-monitoring.html>
 
 I edited the prometheus config file, adding all of the compute nodes as targets for the node-explorer job.
-<pre>
+``` bash
 vi /etc/prometheus/prometheus.yml
-
 cat /etc/prometheus/prometheus.yml
-</pre>
+```
 
 'cat' output (partial):
-<pre>
+```
 [...]
   - job_name: node-exporter
     # If prometheus-node-exporter is installed, grab stats about the local
@@ -438,39 +449,45 @@ cat /etc/prometheus/prometheus.yml
       - targets: ['sph-n03:9100']
       - targets: ['sph-n04:9100']
 [...]
-</pre>
+```
 
 I restarted prometheus server and the node-explorer service:
- systemctl restart prometheus prometheus-node-exporter
+``` bash
+systemctl restart prometheus prometheus-node-exporter
+```
 
-===unset admin pw===
+### unset admin pw
+
 I removed my password from the admin password file:
-<pre>
+``` bash
 cp /srv/fai/config/files/etc/sadm.secret/placeholder /srv/fai/config/files/etc/sadm.secret/COMPUTE
-
 cat /srv/fai/config/files/etc/sadm.secret/COMPUTE
-</pre>
+```
 
 'cat' output:
- <- placeholder for sadm_* password ->
+```
+<- placeholder for sadm_* password ->
+```
 
-===optional: submit mpi test job===
+### optional: submit mpi test job
+
 Once all of the nodes were installed, I submitted an openmpi test job as follows.
 
 I established a new ssh connection to the cluster frontend:
- ssh login0.hpc.sph.washington.edu
+``` bash
+ssh login0.hpc.sph.washington.edu
+```
 
 Previously, in an interactive R session, I installed the Rmpi library:
-<pre>
+```
 > install.packages("Rmpi", configure.args="--with-Rmpi-include=/usr/local/openmpi/current/include --with-Rmpi-libpath=/usr/local/openmpi/current/lib --with-Rmpi-type=OPENMPI")
 < snipped output >
-</pre>
+```
 
-I also created an R script ...
-:rmpi_test.R
+I also created an R script, 'rmpi_test.R' ...
 
 Its contents:
-<pre>
+```
 #!/usr/local/bin/Rscript
 # https://help.rc.ufl.edu/doc/R_MPI_Example
 # Load the R MPI package if it is not already loaded.
@@ -508,13 +525,12 @@ x
 # Tell all slaves to close down, and exit the program
 mpi.close.Rslaves(dellog = FALSE)
 mpi.quit()
-</pre>
+```
 
-... and an mpi-specific job submission script:
-:slurm_submit_rmpi.sh
+... and an mpi-specific job submission script, 'slurm_submit_rmpi.sh':
 
 Its contents:
-<pre>
+```
 #!/bin/sh
 # https://help.rc.ufl.edu/doc/R_MPI_Example
 #SBATCH --cpus-per-task=1 # Number of cores per MPI rank
@@ -522,40 +538,50 @@ Its contents:
 pwd; hostname; date
 mpirun -np 1 R CMD BATCH -q --no-save rmpi_test.R rmpi_test.Rout
 date
-</pre>
+```
 
 I submitted the job:
- sbatch slurm_submit_rmpi.sh
+``` bash
+sbatch slurm_submit_rmpi.sh
+```
 
 output:
- Submitted batch job 101
+```
+Submitted batch job 101
+```
 
 I viewed status:
- squeue -l
+``` bash
+squeue -l
+```
 
 output:
-<pre>
+```
 Thu Aug 29 11:03:59 2024
              JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
                101   12c128g slurm_su rmoulton  RUNNING       0:04 30-00:00:00      3 sph-n[01-03]
-</pre>
+```
 
 The job completed in a matter of seconds, as expected. I viewed the corresponding job-submission script output file:
- cat slurm-101.out
+``` bash
+cat slurm-101.out
+```
 
 output:
-<pre>
+```
 /home/users/rmoulton
 sph-n01
 Thu Aug 29 11:03:55 AM PDT 2024
 Thu Aug 29 11:03:59 AM PDT 2024
-</pre>
+```
 
 Then I viewed the R script output file:
- cat rmpi_test.Rout
+``` bash
+cat rmpi_test.Rout
+```
 
 output:
-<pre>
+```
 > #!/usr/local/bin/Rscript
 > # https://help.rc.ufl.edu/doc/R_MPI_Example
 > # Load the R MPI package if it is not already loaded.
@@ -723,16 +749,17 @@ $slave30
 > mpi.close.Rslaves(dellog = FALSE)
 [1] 1
 > mpi.quit()
-</pre>
+```
 
-===optional: submit interactive test job===
+### optional: submit interactive test job
+
 Once all of the nodes were installed, I submitted an interactive jupyter test job as follows.
-:References:
-::[[Media:jupyter-srun-random-port-miniconda.txt]]
-::https://wiki.gacrc.uga.edu/wiki/Jupyter-Teaching
 
-:Prerequisite: Jupyter must be installed. Miniconda can be used for that. For example:
-<pre>
+Reference: <https://wiki.gacrc.uga.edu/wiki/Jupyter-Teaching>
+
+Prerequisite: Jupyter must be installed. Miniconda can be used for that. For example:
+
+``` bash
 cd
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh -b -u
@@ -740,103 +767,132 @@ rm -f Miniconda3-latest-Linux-x86_64.sh
 echo 'export PATH="/home/users/rmoulton/miniconda3/bin:$PATH"' >> .bashrc
 source .bashrc
 pip install jupyterlab notebook
-</pre>
+```
 
 I established a new ssh connection to the cluster frontend:
-<pre>
+```
 
-</pre>
+```
 
 I launched a detachable 'screen' session:
- screen
+``` bash
+screen
+```
 
 In the screen session, I started an interactive 'salloc' job:
- salloc
+``` bash
+salloc
+```
 
 output (example):
-<pre>
+```
 
-</pre>
+```
 
-:Note that alternatively, 'srun' can be used:
- srun --pty /bin/bash
+Note that alternatively, 'srun' can be used:
+``` bash
+srun --pty /bin/bash
+```
 
 For this newly-launched interactive session, I set IP and PORT (randomized) variables ...
- IP=$(hostname -f)
- PORT=$(shuf -i 59600-59699 -n 1)
+``` bash
+IP=$(hostname -f)
+PORT=$(shuf -i 59600-59699 -n 1)
+```
 
 ... then I started a jupyter notebook server session:
- jupyter-notebook --port $PORT --ip=$IP --no-browser
+``` bash
+jupyter-notebook --port $PORT --ip=$IP --no-browser
+```
 
 output (example):
-<pre>
+```
 
-</pre>
+```
 
 After making note of the port number referenced in the above output (59670), from my own computer I established a second ssh connection to the cluster frontend, with appropriate port-forwarding options specified:
- 
+``` bash
+
+```
 
 On my own computer, I opened a new browser tab and entered the url (with port number and token specified, from above output):
-:
+
+<url>
 
 The jupyter server screen loaded.
 
-I didn't do any further testing. I simply went to:
-:"Files" menu -> [Shut Down]
+I didn't do any further testing. I simply went to "Files" menu -> [Shut Down]
 
 At the pop-up warning message ...
-:Shutdown confirmation
-:Please confirm you want to shut down Jupyter Notebook.
-::[Cancel] [Shut Down]
+```
+Shutdown confirmation
+Please confirm you want to shut down Jupyter Notebook.
+  [Cancel] [Shut Down]
+```
 ... I clicked [Shut Down]
 
 A pop-up confirmation message was displayed:
-:Server stopped
-::You have shut down the Jupyter server. You can now close this tab.
-::To use Jupyter Notebook again, you will need to relaunch it.
+```
+Server stopped
+You have shut down the Jupyter server. You can now close this tab.
+To use Jupyter Notebook again, you will need to relaunch it.
+```
 
 I closed the browser tab.
 
 Back in my first login session, I noted the new jupyter session output:
-<pre>
+```
 
-</pre>
+```
 
 I terminated the 'salloc' job:
- exit
+``` bash
+exit
+```
 
 output (example):
-<pre>
-exit
+```
 salloc: Relinquishing job allocation 3
-<pre>
+```
 
 I terminated the 'screen' session:
- exit
+``` bash
+exit
+```
 
 output:
- [screen is terminating]
+```
+[screen is terminating]
+```
 
 I logged off:
- exit
+``` bash
+exit
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 In my second login session, I noted the new output:
-<pre>
+```
 
-</pre>
+```
 
 I logged off:
- exit
+``` bash
+exit
+```
 
-===optional - test singularity===
+### optional - test singularity
+
 I tested singularity on compute nodes as follows.
 
-:interactive session:
+#### interactive session
+
+```
+- to do: convert remaining from mediawiki format to markdown -
 
 I started an interactive session ...
  salloc -p 12c128g

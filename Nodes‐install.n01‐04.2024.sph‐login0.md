@@ -1,3 +1,27 @@
+-   [Hardware information](#hardware-information)
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [pre-create accounts](#pre-create-accounts)
+    -   [update dhcp](#update-dhcp)
+    -   [update ssh](#update-ssh)
+    -   [update dns](#update-dns)
+    -   [update slurm](#update-slurm)
+    -   [set admin pw](#set-admin-pw)
+    -   [(re)boot](#reboot)
+    -   [adjust bios settings](#adjust-bios-settings)
+    -   [build](#build)
+    -   [optional: observe build process](#optional-observe-build-process)
+    -   [optional: check build](#optional-check-build)
+    -   [optional: submit test job](#optional-submit-test-job)
+    -   [repeat for other nodes](#repeat-for-other-nodes)
+    -   [enable monitoring](#enable-monitoring)
+    -   [unset admin pw](#unset-admin-pw)
+    -   [optional: submit mpi test job](#optional-submit-mpi-test-job)
+    -   [optional: submit interactive test job](#optional-submit-interactive-test-job)
+    -   [optional - test singularity](#optional---test-singularity)
+
 ## Hardware information
 
 Reference:
@@ -422,7 +446,7 @@ exit
 
 ### repeat for other nodes
 
-For the other nodes, I repeated the above steps, starting with [[#reboot|reboot]]
+For the other nodes, I repeated the above steps, starting with [(re)boot](#reboot)
 
 ### enable monitoring
 

@@ -1,6 +1,6 @@
 ## Hardware information
 
-References:
+Reference:
 
 [[Install-clients.p93-p96#Hardware_information]]
 
@@ -891,22 +891,23 @@ I tested singularity on compute nodes as follows.
 
 #### interactive session
 
-```
-- to do: convert remaining from mediawiki format to markdown -
-
 I started an interactive session ...
- salloc -p 12c128g
+``` bash
+salloc -p 12c128g
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 ... then I ran a download/run container command:
- singularity run library://godlovedc/funny/lolcow
+``` bash
+singularity run library://godlovedc/funny/lolcow
+```
 
 output:
-<pre>
+```
 INFO:    Downloading library image
 89.2MiB / 89.2MiB [=========================================================================================================] 100 % 18.9 MiB/s 0s
  _______________________________________
@@ -943,27 +944,30 @@ INFO:    Downloading library image
             (__)\       )\/\
                 ||----w |
                 ||     ||
-</pre>
+```
 
 I closed the interactive-login session ...
- exit
+``` bash
+exit
+```
 
 ... and cleared the cache:
- singularity cache clean
+``` bash
+singularity cache clean
  < output snipped >
+```
 
-:sbatch job:
+#### sbatch job
 
 I added the lolcow command to a compute-node test script:
-<pre>
+``` bash
 echo '# singularity test' >> sleep10.sh
 echo 'singularity run library://godlovedc/funny/lolcow' >> sleep10.sh
-
 cat sleep10.sh
-</pre>
+```
 
 'cat' output:
-<pre>
+```
 #!/bin/bash
 # sleep for 10 seconds
 sleep 10
@@ -973,31 +977,40 @@ uptime
 free -h
 # singularity test
 singularity run library://godlovedc/funny/lolcow
-</pre>
+```
 
 I submitted a batch job:
- sbatch sleep10.sh
+``` bash
+sbatch sleep10.sh
+```
 
 output:
- Submitted batch job 5
+```
+Submitted batch job 5
+```
 
 I checked job status
- squeue -j 5
+``` bash
+squeue -j 5
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 The job took about thirty seconds to complete. I viewed its output file:
- cat slurm-5.out
+``` bash
+cat slurm-5.out
+```
 
 output:
-<pre>
+```
 
-</pre>
+```
 
 I cleared the cache:
- singularity cache clean
+``` bash
+singularity cache clean
  < output snipped >
 ```

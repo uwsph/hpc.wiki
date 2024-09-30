@@ -913,7 +913,7 @@ exit
 
 I tested singularity on compute nodes as follows.
 
-#### interactive session
+#### interactive
 
 I started an interactive session ...
 ``` bash
@@ -981,7 +981,7 @@ singularity cache clean
  < output snipped >
 ```
 
-#### sbatch job
+#### sbatch
 
 I added the lolcow command to a compute-node test script:
 ``` bash

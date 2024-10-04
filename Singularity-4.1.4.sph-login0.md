@@ -1,3 +1,15 @@
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [install dependencies](#install-dependencies)
+    -   [install go](#install-go)
+    -   [download](#download)
+    -   [install](#install)
+    -   [create symlinks](#create-symlinks)
+    -   [create session dir](#create-session-dir)
+    -   [test](#test)
+
 ## Problem
 
 Singularity is needed on this Linux compute system

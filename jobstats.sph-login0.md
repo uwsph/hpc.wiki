@@ -19,7 +19,7 @@ cp -p cgroup_exporter /usr/local/bin/
 Description=Prometheus cgroups Exporter
 
 [Service]
-ExecStart=/usr/local/bin/cgroup_exporter --config.paths /user.slice
+ExecStart=/usr/local/bin/cgroup_exporter --config.paths /slurm
 Restart=always
 RestartSec=15
 User=nobody

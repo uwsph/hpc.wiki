@@ -22,8 +22,6 @@ Description=Prometheus cgroups Exporter
 ExecStart=/usr/local/bin/cgroup_exporter --config.paths /slurm
 Restart=always
 RestartSec=15
-User=nobody
-Group=nogroup
 
 [Install]
 WantedBy=multi-user.target

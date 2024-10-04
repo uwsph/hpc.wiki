@@ -2487,7 +2487,7 @@ I installed and configured Open MPI:
 #### singularity
 I installed and configured Singularity
 
-[Singularity-4.1.4](Singularity-4.1.4)
+[Singularity-4.1.4.sph-login0](Singularity-4.1.4.sph-login0)
 
 Note: Later, it was decided that Apptainer should be used instead.
 

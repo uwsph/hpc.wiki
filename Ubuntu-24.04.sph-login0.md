@@ -2489,6 +2489,13 @@ I installed and configured Singularity
 
 [Singularity-4.1.4](Singularity-4.1.4)
 
+Note: Later, it was decided that Apptainer should be used instead.
+
+#### apptainer
+I installed and configured Apptainer
+
+[Apptainer-1.3.3](Apptainer-1.3.3)
+
 #### R
 I installed and configured R:
 

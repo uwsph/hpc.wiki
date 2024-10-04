@@ -32,11 +32,7 @@ WantedBy=multi-user.target
 ```
 pdsh -w sph-n0[1-4] 'cp -p /usr/local/src/cgroup_exporter-1.0.0-rc.4.linux-amd64/cgroup_exporter.service /etc/systemd/system/; systemctl daemon-reload; systemctl enable cgroup_exporter.service; systemctl start cgroup_exporter.service'
 ```
-4. Install service on login node..
-```
-cp -p /usr/local/src/cgroup_exporter-1.0.0-rc.4.linux-amd64/cgroup_exporter.service /etc/systemd/system/; systemctl daemon-reload; systemctl enable cgroup_exporter.service; systemctl start cgroup_exporter.service
-```
-5. Update Prometheus configuration (/etc/prometheus/prometheus.yml) to scrape the new service, and include a cluster label
+4. Update Prometheus configuration (/etc/prometheus/prometheus.yml) to scrape the new service, and include a cluster label
 ```yaml
   - job_name: node-exporter
     # If prometheus-node-exporter is installed, grab stats about the local
@@ -52,7 +48,6 @@ cp -p /usr/local/src/cgroup_exporter-1.0.0-rc.4.linux-amd64/cgroup_exporter.serv
 
   - job_name: cgroup-exporter
     static_configs:
-      - targets: ['sph-login0:9306']
       - targets: ['sph-n01:9306']
       - targets: ['sph-n02:9306']
       - targets: ['sph-n03:9306']
@@ -60,7 +55,7 @@ cp -p /usr/local/src/cgroup_exporter-1.0.0-rc.4.linux-amd64/cgroup_exporter.serv
       - labels: 
           cluster: sph-demo
 ```
-6. Restart prometheus
+5. Restart prometheus
 ```
 systemctl restart prometheus
 ```

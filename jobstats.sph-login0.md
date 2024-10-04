@@ -76,6 +76,21 @@ pdsh -w sph-n0[1-4] 'cp -p /usr/local/src/cgroup_exporter-1.0.0-rc.4.linux-amd64
 systemctl restart prometheus
 ```
 
+## SPH modified exporter
+
+Based on the exporter from OSC, but adds the jobid label needed by jobstats.
+
+```bash
+cd /usr/local/src/
+git clone https://github.com/jtyocum/cgroup_exporter.git jtyocum_cgroup_exporter
+cd jtyocum_cgroup_exporter/
+git checkout jobstats
+go build
+cd /usr/local/bin/
+mv cgroup_exporter cgroup_exporter_BAK-1.0.0rc4
+cp -p ../src/jtyocum_cgroup_exporter/cgroup_exporter .
+```
+
 # jobstats
 
 1. Create Directories

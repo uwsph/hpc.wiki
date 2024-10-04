@@ -1338,6 +1338,7 @@ mkdir -p /srv/fai/config/files/etc/ssh/{ssh_host_ed25519_key,ssh_host_ed25519_ke
 mkdir -p /srv/fai/config/files/etc/ssh/{ssh_host_rsa_key,ssh_host_rsa_key.pub}
 mkdir -p /srv/fai/config/files/etc/ssh/ssh_known_hosts
 mkdir -p /srv/fai/config/files/etc/ssh/sshd_config
+mkdir /srv/fai/config/files/etc/systemd/system/cgroup_exporter.service
 mkdir -p /srv/fai/config/files/etc/systemd/system/munge.service
 mkdir -p /srv/fai/config/files/etc/systemd/system/one-time.service
 mkdir -p /srv/fai/config/files/etc/systemd/system/slurmd.service
@@ -1379,6 +1380,7 @@ cp /etc/ssh/cluster-keys/ssh_host_rsa_key /srv/fai/config/files/etc/ssh/ssh_host
 cp /etc/ssh/cluster-keys/ssh_host_rsa_key.pub /srv/fai/config/files/etc/ssh/ssh_host_rsa_key.pub/COMPUTE
 vi /srv/fai/config/files/etc/ssh/sshd_config/COMPUTE
 cp /etc/ssh/ssh_known_hosts /srv/fai/config/files/etc/ssh/ssh_known_hosts/COMPUTE
+vi /srv/fai/config/files/etc/systemd/system/cgroup_exporter.service/COMPUTE
 vi /srv/fai/config/files/etc/systemd/system/munge.service/COMPUTE
 vi /srv/fai/config/files/etc/systemd/system/one-time.service/COMPUTE
 vi /srv/fai/config/files/etc/systemd/system/slurmd.service/COMPUTE
@@ -1457,6 +1459,7 @@ fcopy -iB /etc/profile.d/mpi.sh
 fcopy -iB /etc/profile.d/texlive.sh
 fcopy -iB /etc/resolv.conf
 fcopy -iB /etc/sadm.secret
+fcopy -iB /etc/systemd/system/cgroup_exporter.service
 fcopy -iB /etc/systemd/system/munge.service
 fcopy -iB /etc/systemd/system/slurmd.service
 fcopy -iB /etc/tmpfiles.d/munge.conf

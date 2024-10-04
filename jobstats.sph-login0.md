@@ -67,25 +67,23 @@ systemctl restart prometheus
 
 # jobstats
 
-## Create Directories
+1. Create Directories
 ```bash
 cd /opt
 mkdir jobstats
 cd jobstats/
 ```
-
-## Python Dependencies
+2. Python Dependencies
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install requests blessed
 ```
-## Clone Repo
+3. Clone Repo
 ```bash
 git clone https://github.com/PrincetonUniversity/jobstats.git
 ```
-## Copy executable from the git repo
-
+4. Copy executable from the git repo
 ```bash
 mkdir bin
 cd bin/
@@ -93,9 +91,7 @@ cp -p ../jobstats/jobstats .
 cp -p ../jobstats/jobstats.py .
 chmod +x jobstats
 ```
-
-Create a config file (config.py)...
-
+5. Create a config file (config.py)...
 ```
 ##########################
 ## JOBSTATS CONFIG FILE ##

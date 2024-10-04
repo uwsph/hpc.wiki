@@ -153,5 +153,5 @@ INFO:    Converting SIF file to temporary sandbox...
             (__)\       )\/\
                 ||----w |
                 ||     ||
-INFO:    Cleaning up image...```
+INFO:    Cleaning up image...
 ```

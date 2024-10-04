@@ -56,24 +56,35 @@ make install
 
 ### create symlinks
 
+In order to facilitate switching between multiple versions (if necessary), I created a 'current' symlink:
+``` bash
+cd
+ln -s /usr/local/apptainer/1.3.4 /usr/local/apptainer/current
+ls -al /usr/local/apptainer/current
+```
+'ls' output:
+```
+lrwxrwxrwx 1 root root 26 Oct  4 12:27 /usr/local/apptainer/current -> /usr/local/apptainer/1.3.4
+```
+
 I noted that one binary executable was installed, along with a shell script and a symlink:
 ``` bash
-file /usr/local/apptainer/1.3.4/bin/*
+file /usr/local/apptainer/current/bin/*
 ```
 
 output:
 ```
-/usr/local/apptainer/1.3.4/bin/apptainer:       ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=74c702d8d28e979bb649ca93ef5afb6226b116a1, for GNU/Linux 3.2.0, with debug_info, not stripped
-/usr/local/apptainer/1.3.4/bin/run-singularity: POSIX shell script, ASCII text executable
-/usr/local/apptainer/1.3.4/bin/singularity:     symbolic link to apptainer
+/usr/local/apptainer/current/bin/apptainer:       ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=74c702d8d28e979bb649ca93ef5afb6226b116a1, for GNU/Linux 3.2.0, with debug_info, not stripped
+/usr/local/apptainer/current/bin/run-singularity: POSIX shell script, ASCII text executable
+/usr/local/apptainer/current/bin/singularity:     symbolic link to apptainer
 ```
 
 I created corresponding symlinks in the /usr/local/bin directory:
 ``` bash
 cd /usr/local/bin
-ln -s /usr/local/apptainer/1.3.4/bin/apptainer
-ln -s /usr/local/apptainer/1.3.4/bin/run-singularity
-ln -s /usr/local/apptainer/1.3.4/bin/singularity
+ln -s /usr/local/apptainer/current/bin/apptainer
+ln -s /usr/local/apptainer/current/bin/run-singularity
+ln -s /usr/local/apptainer/current/bin/singularity
 ls -alt
 ```
 
@@ -81,9 +92,9 @@ ls -alt
 ```
 total 90388
 drwxr-xr-x  2 root root     4096 Oct  4 11:44 .
-lrwxrwxrwx  1 root root       42 Oct  4 11:44 singularity -> /usr/local/apptainer/1.3.4/bin/singularity
-lrwxrwxrwx  1 root root       46 Oct  4 11:44 run-singularity -> /usr/local/apptainer/1.3.4/bin/run-singularity
-lrwxrwxrwx  1 root root       40 Oct  4 11:44 apptainer -> /usr/local/apptainer/1.3.4/bin/apptainer
+lrwxrwxrwx  1 root root       42 Oct  4 11:44 singularity -> /usr/local/apptainer/current/bin/singularity
+lrwxrwxrwx  1 root root       46 Oct  4 11:44 run-singularity -> /usr/local/apptainer/current/bin/run-singularity
+lrwxrwxrwx  1 root root       40 Oct  4 11:44 apptainer -> /usr/local/apptainer/current/bin/apptainer
 [...]
 ```
 
@@ -110,6 +121,8 @@ profile apptainer /usr/local/apptainer/1.3.4/libexec/apptainer/bin/starter{,-sui
 }
 EOF
 ```
+
+Note: In the apparmor profile, the previously-created 'current' symlink cannot be used in place of the actual path.
 
 I enabled the profile:
 ``` bash

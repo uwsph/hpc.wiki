@@ -36,21 +36,23 @@ pdsh -w sph-n0[1-4] 'cp -p /usr/local/src/cgroup_exporter-1.0.0-rc.4.linux-amd64
     # If prometheus-node-exporter is installed, grab stats about the local
     # machine by default.
     static_configs:
-      - targets: ['sph-login0:9100']
-      - targets: ['sph-n01:9100']
-      - targets: ['sph-n02:9100']
-      - targets: ['sph-n03:9100']
-      - targets: ['sph-n04:9100']
-      - labels:
+      - targets: 
+        - 'sph-login0:9100'
+        - 'sph-n01:9100'
+        - 'sph-n02:9100'
+        - 'sph-n03:9100'
+        - 'sph-n04:9100'
+        labels:
           cluster: sph-demo
 
   - job_name: cgroup-exporter
     static_configs:
-      - targets: ['sph-n01:9306']
-      - targets: ['sph-n02:9306']
-      - targets: ['sph-n03:9306']
-      - targets: ['sph-n04:9306']
-      - labels: 
+      - targets: 
+        - 'sph-n01:9306'
+        - 'sph-n02:9306'
+        - 'sph-n03:9306'
+        - 'sph-n04:9306'
+        labels: 
           cluster: sph-demo
 ```
 5. Restart prometheus

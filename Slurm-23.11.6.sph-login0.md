@@ -195,6 +195,10 @@ SlurmdLogFile=/var/log/slurm/slurmd.log
 #NodeName=sph-n[01-04] CPUs=12 Boards=1 SocketsPerBoard=2 CoresPerSocket=6 ThreadsPerCore=1 RealMemory=128876 State=UNKNOWN
 #PartitionName=12c128g Nodes=sph-n[01-042] Default=YES DefMemPerCPU=10740 MaxMemPerCPU=515599 DefaultTime=30-00:00:00 MaxTime=INFINITE State=UP AllowGroups=all
 ```
+Note: Later, the TaskPlugin setting was modified:
+```
+TaskPlugin=task/cgroup,task/affinity
+```
 
 #### cgroup config
 
@@ -208,6 +212,12 @@ cat /opt/slurm/current/etc/cgroup.conf
 ```
 ConstrainCores=no
 ConstrainRAMSpace=no
+```
+
+Note: Later, the two settings were modified:
+```
+ConstrainCores=yes
+ConstrainRAMSpace=yes
 ```
 
 #### db config

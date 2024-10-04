@@ -3,6 +3,22 @@
 - https://github.com/PrincetonUniversity/jobstats
 - https://github.com/treydock/cgroup_exporter
 
+# Enable cgroup based resource constrains in Slurm
+
+1. Add cgroup TaskPlugin, /opt/slurm/current/etc/slurm.conf
+```
+TaskPlugin=task/cgroup,task/affinity
+```
+2.Constrain CPU and RAM, /opt/slurm/current/etc/cgroup.conf
+```
+ConstrainCores=yes
+ConstrainRAMSpace=yes
+```
+3. Reload config
+```
+scontrol reconfigure
+```
+
 # cgroup_exporter
 
 1. Download and copy the binary to the shared /usr/local/bin

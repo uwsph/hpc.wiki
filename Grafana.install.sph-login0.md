@@ -132,6 +132,8 @@ Note: Compute-node monitoring will be enabled later, by adding compute nodes as 
 [...]
 ```
 
+Note: Prometheus configuration was modified later. Reference: [jobstats.sph-login0#cgroup_exporter](jobstats.sph-login0#cgroup_exporter)
+
 And I edited the second file, adjusting data retention time:
 ``` bash
 vi /etc/default/prometheus

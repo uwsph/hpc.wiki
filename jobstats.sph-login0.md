@@ -64,3 +64,23 @@ cp -p /usr/local/src/cgroup_exporter-1.0.0-rc.4.linux-amd64/cgroup_exporter.serv
 ```
 systemctl restart prometheus
 ```
+
+# jobstats
+
+## Create Directories
+```bash
+cd /opt
+mkdir jobstats
+cd jobstats/
+```
+
+## Python Dependencies
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install requests blessed
+```
+## Clone Repo
+```bash
+git clone https://github.com/PrincetonUniversity/jobstats.git
+```

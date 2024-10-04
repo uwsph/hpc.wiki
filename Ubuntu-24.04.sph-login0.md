@@ -2417,21 +2417,19 @@ References:
 
 <https://go.dev/dl/>
 
+<https://github.com/apptainer/apptainer/blob/release-1.3/INSTALL.md>
+
 After identifying the current version, I downloaded, unpacked, and installed it ...
 ```bash
-export VERSION=1.22.4 OS=linux ARCH=amd64 && \
-wget https://dl.google.com/go/go$VERSION.$OS-$ARCH.tar.gz && \
-tar -C /usr/local -xzvf go$VERSION.$OS-$ARCH.tar.gz && \
-rm go$VERSION.$OS-$ARCH.tar.gz
+export GOVERSION=1.22.4 OS=linux ARCH=amd64
+wget -O /var/tmp/go${GOVERSION}.${OS}-${ARCH}.tar.gz https://dl.google.com/go/go${GOVERSION}.${OS}-${ARCH}.tar.gz
+tar -C /usr/local -xzf /var/tmp/go${GOVERSION}.${OS}-${ARCH}.tar.gz
 ```
-... then I set its environment:
+... then I set its environment for the current user (root):
 ```bash
-echo 'export GOPATH=${HOME}/go' >> ~/.bashrc && \
-echo 'export PATH=/usr/local/go/bin:${PATH}:${GOPATH}/bin' >> ~/.bashrc && \
+echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.bashrc
 source ~/.bashrc
 ```
-
-to do: update above to reflect subsequent installation of newer version required for apptainer
 
 #### shared-software mount
 Some applications are expected to be compiled and installed in /usr/local. In order to make that directory available on compute-node systems, I set up an nfs export:

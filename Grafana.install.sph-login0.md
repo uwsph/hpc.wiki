@@ -1,3 +1,10 @@
+-   [Problem](#problem)
+-   [Solution](#solution)
+-   [Notes](#notes)
+-   [Steps taken](#steps-taken)
+    -   [install](#install)
+    -   [configure](#configure)
+
 ## Problem
 
 Grafana monitoring system and a Prometheus data source needs to be installed and configured on this new Ubuntu cluster frontend.
@@ -288,9 +295,9 @@ I set up a data source as follows.
 
 Reference: <https://oastic.com/posts/how-to-monitor-an-ubuntu-server-with-grafana-and-prometheus/#setting-up-the-prometheus-data-source>
 
-At the welcome screen, I clicked: [Add your first data source]
+At the welcome screen, I clicked [Add your first data source]
 
-At the data-source screen, I clicked: [Prometheus]
+At the data-source screen, I clicked [Prometheus]
 
 On the resulting Prometheus settings page, in the Connection section, I entered ...
 ```
@@ -308,11 +315,11 @@ Reference: <https://oastic.com/posts/how-to-monitor-an-ubuntu-server-with-grafan
 
 ##### node-explorer
 
-I went to the three-bar "hamburger" menu (upper left corner of the screen) and selected: Dashboards
+I went to the three-bar "hamburger" menu (upper left corner of the screen) and selected "Dashboards"
 
-On the dashboards page, I clicked: [Create Dashboard]
+On the dashboards page, I clicked [Create Dashboard]
 
-On the resulting page I clicked: [Import Dashboard]
+On the resulting page I clicked [Import Dashboard]
 
 ... then I entered the dashboard ID "1860" and clicked [Load]
 
@@ -328,13 +335,11 @@ I returned to the "hamburger" menu -> Dashboards
 
 I refreshed the dashboards page, noting that the node-explorer dashboard was now listed.
 
-In the New drop-down menu, I selected: [New Dashboard]
+In the New drop-down menu, I selected "New Dashboard"
 
-On the resulting page I clicked: [Import Dashboard]
+On the resulting page I clicked [Import Dashboard]
 
-... then I entered the dashboard ID ...
-:4323
-... and clicked [Load]
+... then I entered the dashboard ID "4323" and clicked [Load]
 
 On the resulting options page, in the data-source drop-down menu I selected "Prometheus" and clicked [Import]
 

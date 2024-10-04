@@ -5,3 +5,4 @@
 * [[Slurm-23.11.6.sph-login0]]
 * [[Ssl-cert-28637.sph-login0]]
 * [[Ubuntu-24.04.sph-login0]]
+* [[jobstats.sph-login0]]

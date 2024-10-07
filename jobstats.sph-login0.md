@@ -501,3 +501,26 @@ After importing, set the "cluster" variable to reflect our clusters..
 1. Click on Settings
 2. Go to Variables
 3. Select "cluster", for "custom all value" set it to "sph-demo"
+
+Enable anonymous access in Grafana
+
+1. Edit /etc/grafana/grafana.ini, set the following:
+```
+[auth.anonymous]
+# enable anonymous access
+enabled = true
+
+# specify organization name that should be used for unauthenticated users
+org_name = Main Org.
+
+# specify role for unauthenticated users
+org_role = Viewer
+```
+2. Then, further down in the config, enable embedding:
+```
+allow_embedding = true
+```
+3. Restart Grafana
+```
+systemctl restart grafana-server
+```

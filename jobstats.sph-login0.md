@@ -357,3 +357,77 @@ note = "Have a nice day!"
 style = "normal"
 NOTES.append((condition, note, style))
 ```
+
+# Grafana dashboards
+
+The jobstats Grafana integration builds upon the Open OnDemand integration.
+
+## Prometheus changes
+
+- https://grafana.com/grafana/dashboards/12093-ondemand-clusters/
+
+1. Create recording rules file (/etc/prometheus/ondemand_rules.yml)
+```yaml
+groups:
+  - name: node
+    rules:
+    - record: node:cpus:count
+      expr: count by(host,cluster,role) (node_cpu_info)
+    - record: node:cpu_load_user:avg5m
+      expr: avg by (host,cluster,role)(irate(node_cpu_seconds_total{mode="user"}[5m]))
+    - record: node:cpu_load_system:avg5m
+      expr: avg by (host,cluster,role)(irate(node_cpu_seconds_total{mode="system"}[5m]))
+    - record: node:cpu_load_iowait:avg5m
+      expr: avg by (host,cluster,role)(irate(node_cpu_seconds_total{mode="iowait"}[5m]))
+    - record: node:cpu_load_total:avg5m
+      expr: 1 - avg by (host,cluster,role)(irate(node_cpu_seconds_total{mode="idle"}[5m]))
+    - record: node:network_received_rate_bytes
+      expr: irate(node_network_receive_bytes_total[5m])
+    - record: node:network_transmit_rate_bytes
+      expr: irate(node_network_transmit_bytes_total[5m])
+
+  - name: cgroup
+    rules:
+    - record: cgroup:cpu_user_seconds:irate5m
+      expr: (irate(cgroup_cpu_user_seconds[5m]) / cgroup_cpus) * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+    - record: cgroup:cpu_system_seconds:irate5m
+      expr: (irate(cgroup_cpu_system_seconds[5m]) / cgroup_cpus) * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+    - record: cgroup:cpu_total_seconds:irate5m
+      expr: (irate(cgroup_cpu_total_seconds[5m]) / cgroup_cpus) * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+    - record: cgroup:memory_used_bytes
+      expr: cgroup_memory_used_bytes * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+    - record: cgroup:memory_total_bytes
+      expr: cgroup_memory_total_bytes * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+    - record: cgroup:memory_rss_bytes
+      expr: cgroup_memory_rss_bytes * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+    - record: cgroup:memory_cache_bytes
+      expr: cgroup_memory_cache_bytes * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+    - record: cgroup:swap_used_bytes
+      expr: (cgroup_memsw_used_bytes - cgroup_memory_used_bytes) * on(cgroup, host) group_left(jobid,uid,username) cgroup_info
+```
+2. Modify Prometheus config to load rules, and add the necessary relabel_configs (diff showing changes):
+```
+root@sph-login0:/etc/prometheus# diff prometheus.yml prometheus.yml.BAK_JTY-20241007 
+23d22
+<   - "ondemand_rules.yml"
+44,48d42
+<     relabel_configs:
+<       - source_labels: ['__address__']
+<         regex: '([^.]+)..*'
+<         replacement: '$1'
+<         target_label: host
+59d52
+< 
+61,65d53
+<     relabel_configs:
+<       - source_labels: ['__address__']
+<         regex: '([^.]+)..*'
+<         replacement: '$1'
+<         target_label: host
+76,80d63
+<     relabel_configs:
+<       - source_labels: ['__address__']
+<         regex: '([^.]+)..*'
+<         replacement: '$1'
+<         target_label: host
+```

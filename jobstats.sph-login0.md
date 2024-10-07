@@ -413,7 +413,7 @@ root@sph-login0:/etc/prometheus# diff prometheus.yml prometheus.yml.BAK_JTY-2024
 44,48d42
 <     relabel_configs:
 <       - source_labels: ['__address__']
-<         regex: '([^.]+)..*'
+<         regex: '([^.]+):.*'
 <         replacement: '$1'
 <         target_label: host
 59d52
@@ -421,13 +421,13 @@ root@sph-login0:/etc/prometheus# diff prometheus.yml prometheus.yml.BAK_JTY-2024
 61,65d53
 <     relabel_configs:
 <       - source_labels: ['__address__']
-<         regex: '([^.]+)..*'
+<         regex: '([^.]+):.*'
 <         replacement: '$1'
 <         target_label: host
 76,80d63
 <     relabel_configs:
 <       - source_labels: ['__address__']
-<         regex: '([^.]+)..*'
+<         regex: '([^.]+):.*'
 <         replacement: '$1'
 <         target_label: host
 ```
@@ -440,7 +440,7 @@ Or, in full form...
     # machine by default.
     relabel_configs:
       - source_labels: ['__address__']
-        regex: '([^.]+)..*'
+        regex: '([^.]+):.*'
         replacement: '$1'
         target_label: host
     static_configs:
@@ -457,7 +457,7 @@ Or, in full form...
   - job_name: cgroup-exporter
     relabel_configs:
       - source_labels: ['__address__']
-        regex: '([^.]+)..*'
+        regex: '([^.]+):.*'
         replacement: '$1'
         target_label: host
     static_configs:
@@ -472,7 +472,7 @@ Or, in full form...
   - job_name: 'slurm-exporter'
     relabel_configs:
       - source_labels: ['__address__']
-        regex: '([^.]+)..*'
+        regex: '([^.]+):.*'
         replacement: '$1'
         target_label: host
     scrape_interval:  60s

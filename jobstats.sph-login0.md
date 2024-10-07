@@ -479,6 +479,10 @@ Or, in full form...
     scrape_timeout:   60s
     static_configs:
       - targets: ['sph-login0:8080']
+        labels:
+          cluster: sph-demo
+          environment: production
+
 ```
 
 ## OnDemand dashboard

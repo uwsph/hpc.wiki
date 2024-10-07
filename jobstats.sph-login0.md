@@ -486,3 +486,9 @@ Or, in full form...
 1. Login to Grafana as an admin
 2. Go to Dashboards > New > Import
 3. Import the ID 12093
+
+After importing, set the "cluster" variable to reflect our clusters..
+
+1. Click on Settings
+2. Go to Variables
+3. Select "cluster", for "custom all value" set it to "(sph-demo)"

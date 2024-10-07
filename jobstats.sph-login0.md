@@ -430,6 +430,11 @@ root@sph-login0:/etc/prometheus# diff prometheus.yml prometheus.yml.BAK_JTY-2024
 <         regex: '([^.]+):.*'
 <         replacement: '$1'
 <         target_label: host
+85,88d67
+<         labels:
+<           cluster: sph-demo
+<           environment: production
+< 
 ```
 
 Or, in full form...

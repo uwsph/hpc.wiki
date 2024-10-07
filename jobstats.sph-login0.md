@@ -524,3 +524,31 @@ allow_embedding = true
 ```
 systemctl restart grafana-server
 ```
+
+## Jobstats dashboard
+
+1. Download the dashboard in raw json, https://github.com/PrincetonUniversity/jobstats/blob/main/grafana/Single_Job_Stats.json
+2. Login to Grafana as an admin
+3. Go to Dashboards > New > Import
+4. Import the JSON file you downloaded
+
+## Configure OnDemand to integrate Grafana
+
+Modify the cluster configuration on sph-www0, /etc/ood/config/clusters.d/hpc_sph_washington_edu.yml. Add the following:
+```
+   custom:
+     grafana:
+       host: "https://login.hpc.sph.washington.edu/grafana"
+       orgId: 1
+       dashboard:
+         name: "ondemand-clusters"
+         uid: "aaba6Ahbauquag"
+         panels:
+           cpu: 20
+           memory: 24
+       labels:
+         cluster: "cluster"
+         host: "host"
+         jobid: "jobid"
+       cluster_override: "sph-demo"
+```

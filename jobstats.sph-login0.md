@@ -566,7 +566,22 @@ cd ..
 scp ood-jobstats.tgz jtyocum@ondemand.hpc.sph.washington.edu:~/
 ```
 3. Unpack the app on the ondemand server
+```
 cd /var/www/ood/apps/sys/
 tar zxf /home/users/jtyocum/ood-jobstats.tgz 
 mv ood-jobstats-helper jobstats
+```
+4. Gemfile.lock was out of date, didn't reflect gems included with current OOD
+```
+cd /var/www/ood/apps/sys/jobstats/
+rm Gemfile.lock 
+chmod o+w .
+chmod o-w .
+chown root:root Gemfile.lock
+```
+5. Edit /var/www/ood/apps/sys/jobstats/command.rb. Update the path for "sacct" to reflect our installed location. Also need to hardcode the cluster name. Example:
+```
+  def to_s(jobid, cluster)
+    "/opt/slurm/current/bin/sacct -P -n -X -o start,end,jobid,jobidraw -M %s -j %s" % ['sph-demo', jobid]
+  end
 ```

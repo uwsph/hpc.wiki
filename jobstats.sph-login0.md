@@ -552,3 +552,21 @@ Modify the cluster configuration on sph-www0, /etc/ood/config/clusters.d/hpc_sph
          jobid: "jobid"
        cluster_override: "sph-demo"
 ```
+
+## Install jobstats OOD app
+
+1. tar the app
+```
+cd /opt/jobstats/jobstats/
+tar czf ../ood-jobstats.tgz ood-jobstats-helper/
+```
+2. scp the app to the ondemand server
+```
+cd ..
+scp ood-jobstats.tgz jtyocum@ondemand.hpc.sph.washington.edu:~/
+```
+3. Unpack the app on the ondemand server
+cd /var/www/ood/apps/sys/
+tar zxf /home/users/jtyocum/ood-jobstats.tgz 
+mv ood-jobstats-helper jobstats
+```

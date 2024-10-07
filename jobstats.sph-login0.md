@@ -480,3 +480,9 @@ Or, in full form...
     static_configs:
       - targets: ['sph-login0:8080']
 ```
+
+## OnDemand dashboard
+
+1. Login to Grafana as an admin
+2. Go to Dashboards > New > Import
+3. Import the ID 12093

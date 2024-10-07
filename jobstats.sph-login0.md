@@ -500,4 +500,4 @@ After importing, set the "cluster" variable to reflect our clusters..
 
 1. Click on Settings
 2. Go to Variables
-3. Select "cluster", for "custom all value" set it to "(sph-demo)"
+3. Select "cluster", for "custom all value" set it to "sph-demo"

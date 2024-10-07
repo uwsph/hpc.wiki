@@ -431,3 +431,52 @@ root@sph-login0:/etc/prometheus# diff prometheus.yml prometheus.yml.BAK_JTY-2024
 <         replacement: '$1'
 <         target_label: host
 ```
+
+Or, in full form...
+
+```
+  - job_name: node-exporter
+    # If prometheus-node-exporter is installed, grab stats about the local
+    # machine by default.
+    relabel_configs:
+      - source_labels: ['__address__']
+        regex: '([^.]+)..*'
+        replacement: '$1'
+        target_label: host
+    static_configs:
+      - targets: 
+        - 'sph-login0:9100'
+        - 'sph-n01:9100'
+        - 'sph-n02:9100'
+        - 'sph-n03:9100'
+        - 'sph-n04:9100'
+        labels:
+          cluster: sph-demo
+
+
+  - job_name: cgroup-exporter
+    relabel_configs:
+      - source_labels: ['__address__']
+        regex: '([^.]+)..*'
+        replacement: '$1'
+        target_label: host
+    static_configs:
+      - targets: 
+        - 'sph-n01:9306'
+        - 'sph-n02:9306'
+        - 'sph-n03:9306'
+        - 'sph-n04:9306'
+        labels: 
+          cluster: sph-demo
+
+  - job_name: 'slurm-exporter'
+    relabel_configs:
+      - source_labels: ['__address__']
+        regex: '([^.]+)..*'
+        replacement: '$1'
+        target_label: host
+    scrape_interval:  60s
+    scrape_timeout:   60s
+    static_configs:
+      - targets: ['sph-login0:8080']
+```

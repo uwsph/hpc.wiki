@@ -1395,7 +1395,8 @@ output:
   storage   1   0   0 wz--n- <7.28t <7.28t
 ```
 
-====logical volumes====
+#### logical volumes
+
 I created two logical volumes as follows.
 
 I created a 4TiB volume, 'hpcdemo':
@@ -1707,10 +1708,10 @@ I joined the system to the netid domain as follows.
 I logged on to a Windows admin server (biostat-vienna) with my sadm account, launched an administrative powershell session, and pre-created the netid account and desired SPNs:
 ```powershell
 import-module activedirectory
-C:\bite\New-UWWIComputer -computerName "sph-www0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
-setspn -S HOST/sph-www0.hpc.sph.washington.edu sph-www0
-setspn -S nfs/sph-www0.hpc.sph.washington.edu sph-www0
-setspn -l sph-www0
+C:\bite\New-UWWIComputer -computerName "sph-infra0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
+setspn -S HOST/sph-infra0.hpc.sph.washington.edu sph-infra0
+setspn -S nfs/sph-infra0.hpc.sph.washington.edu sph-infra0
+setspn -l sph-infra0
 exit
 ```
 
@@ -1718,25 +1719,25 @@ powershell input and output:
 ```
 PS C:\Windows\system32> import-module activedirectory
 
-PS C:\Windows\system32> c:\bite\new-uwwicomputer -computername "sph-www0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
-New computer objected created for sph-www0
+PS C:\Windows\system32> C:\bite\New-UWWIComputer -computerName "sph-infra0" -path "OU=hpc,OU=sph,OU=Delegated,DC=netid,dc=washington,dc=edu"
+New computer objected created for sph-infra0
 
-PS C:\Windows\system32> setspn -S HOST/sph-www0.hpc.sph.washington.edu sph-www0
+PS C:\Windows\system32> setspn -S HOST/sph-infra0.hpc.sph.washington.edu sph-infra0
 Checking domain DC=netid,DC=washington,DC=edu
-Registering ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
-        HOST/sph-www0.hpc.sph.washington.edu
+Registering ServicePrincipalNames for CN=sph-infra0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
+        HOST/sph-infra0.hpc.sph.washington.edu
 Updated object
 
-PS C:\Windows\system32> setspn -S nfs/sph-www0.hpc.sph.washington.edu sph-www0
+PS C:\Windows\system32> setspn -S nfs/sph-infra0.hpc.sph.washington.edu sph-infra0
 Checking domain DC=netid,DC=washington,DC=edu
-Registering ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
-        nfs/sph-www0.hpc.sph.washington.edu
+Registering ServicePrincipalNames for CN=sph-infra0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu
+        nfs/sph-infra0.hpc.sph.washington.edu
 Updated object
 
-PS C:\Windows\system32> setspn -l sph-www0
-Registered ServicePrincipalNames for CN=sph-www0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu:
-        nfs/sph-www0.hpc.sph.washington.edu
-        HOST/sph-www0.hpc.sph.washington.edu
+PS C:\Windows\system32> setspn -l sph-infra0
+Registered ServicePrincipalNames for CN=sph-infra0,OU=hpc,OU=sph,OU=Delegated,DC=netid,DC=washington,DC=edu:
+        nfs/sph-infra0.hpc.sph.washington.edu
+        HOST/sph-infra0.hpc.sph.washington.edu
 
 PS C:\Windows\system32> exit
 ```
@@ -2001,11 +2002,11 @@ klist
 'klist' output:
 ```
 Ticket cache: FILE:/tmp/krb5cc_0
-    Default principal: rmoulton@NETID.WASHINGTON.EDU
+Default principal: rmoulton@NETID.WASHINGTON.EDU
 
-    Valid starting       Expires              Service principal
-    09/09/2024 11:19:14  09/09/2024 21:19:14  krbtgt/NETID.WASHINGTON.EDU@NETID.WASHINGTON.EDU
-        renew until 09/10/2024 11:19:06
+Valid starting       Expires              Service principal
+08/23/2024 16:21:25  08/24/2024 02:21:25  krbtgt/NETID.WASHINGTON.EDU@NETID.WASHINGTON.EDU
+	renew until 08/24/2024 16:21:14
 ```
 
 I destroyed the ticket:
@@ -2025,58 +2026,58 @@ uid=45068(rmoulton) gid=147849729(domain_users) groups=147849729(domain_users),1
 
 I tested ldap:
 ``` bash
-kinit -k 'SPH-WWW0$@NETID.WASHINGTON.EDU'
+kinit -k 'SPH-INFRA0$@NETID.WASHINGTON.EDU'
 ldapsearch -LLL -Y GSSAPI -N -H ldap://ezra.netid.washington.edu:389 -b DC=netid,DC=washington,DC=edu '(name=biostat-wpkg)'
 ```
 
 'ldapsearch' output:
 ```
-    SASL/GSSAPI authentication started
-    SASL username: SPH-WWW0$@NETID.WASHINGTON.EDU
-    SASL SSF: 256
-    SASL data security layer installed.
-    dn: CN=biostat-wpkg,OU=UWNetID,DC=netid,DC=washington,DC=edu
-    objectClass: top
-    objectClass: uwEntity
-    objectClass: uwCatalystMacSupport
-    objectClass: uwPrincipal
-    objectClass: person
-    objectClass: organizationalPerson
-    objectClass: user
-    cn: biostat-wpkg
-    sn: biostat-wpkg
-    givenName: -
-    distinguishedName: CN=biostat-wpkg,OU=UWNetID,DC=netid,DC=washington,DC=edu
-    displayName: Department of Biostatistics
-    name: biostat-wpkg
-    objectGUID:: zT93AgpQsUCGv+/4JSRd7g==
-    userAccountControl: 1049088
-    codePage: 0
-    countryCode: 0
-    primaryGroupID: 513
-    objectSid:: AQUAAAAAAAUVAAAARugdWAxflwfuf2d1NR8oAA==
-    sAMAccountName: biostat-wpkg
-    sAMAccountType: 805306368
-    userPrincipalName: biostat-wpkg@uw.edu
-    objectCategory: CN=Person,CN=Schema,CN=Configuration,DC=netid,DC=washington,DC
-     =edu
-    msDS-ExternalDirectoryObjectId: User_03b465e0-104c-4877-a2a0-63887ec4703e
-    mail: biostat-wpkg@uw.edu
-    gidNumber: 1102629429
-    uwTest: 0
-    uidNumber: 1203142
-    uwEntityType: non-person
-    uwCatalystMacHomeDir: /Users/biostat-wpkg
-    uwNetID: biostat-wpkg
-    extensionAttribute1: 0
+SASL/GSSAPI authentication started
+SASL username: SPH-INFRA0$@NETID.WASHINGTON.EDU
+SASL SSF: 256
+SASL data security layer installed.
+dn: CN=biostat-wpkg,OU=UWNetID,DC=netid,DC=washington,DC=edu
+objectClass: top
+objectClass: uwEntity
+objectClass: uwCatalystMacSupport
+objectClass: uwPrincipal
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: biostat-wpkg
+sn: biostat-wpkg
+givenName: -
+distinguishedName: CN=biostat-wpkg,OU=UWNetID,DC=netid,DC=washington,DC=edu
+displayName: Department of Biostatistics
+name: biostat-wpkg
+objectGUID:: zT93AgpQsUCGv+/4JSRd7g==
+userAccountControl: 1049088
+codePage: 0
+countryCode: 0
+primaryGroupID: 513
+objectSid:: AQUAAAAAAAUVAAAARugdWAxflwfuf2d1NR8oAA==
+sAMAccountName: biostat-wpkg
+sAMAccountType: 805306368
+userPrincipalName: biostat-wpkg@uw.edu
+objectCategory: CN=Person,CN=Schema,CN=Configuration,DC=netid,DC=washington,DC
+ =edu
+msDS-ExternalDirectoryObjectId: User_03b465e0-104c-4877-a2a0-63887ec4703e
+mail: biostat-wpkg@uw.edu
+gidNumber: 1102629429
+uwTest: 0
+uidNumber: 1203142
+uwEntityType: non-person
+uwCatalystMacHomeDir: /Users/biostat-wpkg
+uwNetID: biostat-wpkg
+extensionAttribute1: 0
 
-    # refldap://ForestDnsZones.netid.washington.edu/DC=ForestDnsZones,DC=netid,DC=w
-     ashington,DC=edu
+# refldap://ForestDnsZones.netid.washington.edu/DC=ForestDnsZones,DC=netid,DC=w
+ ashington,DC=edu
 
-    # refldap://DomainDnsZones.netid.washington.edu/DC=DomainDnsZones,DC=netid,DC=w
-     ashington,DC=edu
+# refldap://DomainDnsZones.netid.washington.edu/DC=DomainDnsZones,DC=netid,DC=w
+ ashington,DC=edu
 
-    # refldap://netid.washington.edu/CN=Configuration,DC=netid,DC=washington,DC=edu
+# refldap://netid.washington.edu/CN=Configuration,DC=netid,DC=washington,DC=edu
 ```
 
 I destroyed the ticket:
@@ -2091,150 +2092,62 @@ klist -ke
 
 output:
 ```
-    Keytab name: FILE:/etc/krb5.keytab
-    KVNO Principal
-    ---- --------------------------------------------------------------------------
-       3 SPH-WWW0$@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
-       3 SPH-WWW0$@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
-       3 SPH-WWW0$@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
-       3 SPH-WWW0$@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
-       3 host/SPH-WWW0@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
-       3 host/SPH-WWW0@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
-       3 host/SPH-WWW0@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
-       3 host/SPH-WWW0@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
-       3 host/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
-       3 host/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
-       3 host/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
-       3 host/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
-       3 RestrictedKrbHost/SPH-WWW0@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
-       3 RestrictedKrbHost/SPH-WWW0@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
-       3 RestrictedKrbHost/SPH-WWW0@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
-       3 RestrictedKrbHost/SPH-WWW0@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
-       3 RestrictedKrbHost/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
-       3 RestrictedKrbHost/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
-       3 RestrictedKrbHost/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
-       3 RestrictedKrbHost/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
-       3 nfs/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
-       3 nfs/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
-       3 nfs/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
-       3 nfs/sph-www0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
+Keytab name: FILE:/etc/krb5.keytab
+KVNO Principal
+---- --------------------------------------------------------------------------
+   3 SPH-INFRA0$@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
+   3 SPH-INFRA0$@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
+   3 SPH-INFRA0$@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
+   3 SPH-INFRA0$@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
+   3 host/SPH-INFRA0@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
+   3 host/SPH-INFRA0@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
+   3 host/SPH-INFRA0@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
+   3 host/SPH-INFRA0@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
+   3 host/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
+   3 host/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
+   3 host/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
+   3 host/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
+   3 RestrictedKrbHost/SPH-INFRA0@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
+   3 RestrictedKrbHost/SPH-INFRA0@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
+   3 RestrictedKrbHost/SPH-INFRA0@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
+   3 RestrictedKrbHost/SPH-INFRA0@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
+   3 RestrictedKrbHost/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
+   3 RestrictedKrbHost/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
+   3 RestrictedKrbHost/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
+   3 RestrictedKrbHost/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
+   3 nfs/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes256-cts-hmac-sha1-96)
+   3 nfs/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (aes128-cts-hmac-sha1-96)
+   3 nfs/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:des3-cbc-sha1)
+   3 nfs/sph-infra0.hpc.sph.washington.edu@NETID.WASHINGTON.EDU (DEPRECATED:arcfour-hmac)
 ```
 
 ### configure automount
-
-I made a copy of '/etc/auto.misc' and checked the file into RCS:
+n/a - in this case local bind mounts of nfs-exported user home and project data directories are in use:
 ``` bash
-cd /etc/
-mkdir RCS
-cp -p auto.misc auto.misc.release
-ci -i auto.misc
-co -l ./auto.misc
+tail -3 /etc/fstab
 ```
 
-I didn't make any changes to the file at this time.
-
-I made a copy of '/etc/auto.master' and checked the file into RCS:
-``` bash
-cp -p auto.master auto.master.release
-ci -i auto.master
-co -l auto.master
+output:
 ```
-
-Then I edited the file and reviewed the updates:
-``` bash
-vi auto.master
-cat auto.master
-
-'cat' output:
-```
-/home  /etc/auto.home  --timeout=1200
-/projects  /etc/auto.projects  --timeout=1200
-```
-
-I added/edited the automount files corresponding to the locations specified in the above 'auto.master' file as follows.
-
-I edited auto.home:
-``` bash
-vi auto.home
-cat auto.home
-```
-
-'cat' output:
-```
-users      -rw,nosuid,nodev,bg,hard,intr sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/users
-```
-
-I set aside a copy:
-``` bash
-cp -p auto.home auto.home.orig
-ci -i auto.home
-co -l ./auto.home
-```
-
-I created an auto.projects file:
-``` bash
-vi auto.projects
-cat auto.projects
-```
-
-'cat' output:
-```
-*      -rw,nosuid,nodev,bg,hard,intr sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/projects/&
-```
-
-I set aside a copy:
-``` bash
-cp -p auto.projects auto.projects.orig
-ci -i auto.projects
-co -l ./auto.projects
-```
-
-I reloaded and restarted 'autofs':
-``` bash
-systemctl reload autofs
-systemctl restart autofs
-systemctl status autofs
-```
-
-'systemctl status' output:
-```
-    ● autofs.service - Automounts filesystems on demand
-         Loaded: loaded (/usr/lib/systemd/system/autofs.service; enabled; preset: enabled)
-         Active: active (running) since Mon 2024-09-09 11:32:20 PDT; 6s ago
-           Docs: man:autofs(8)
-        Process: 18540 ExecStart=/usr/sbin/automount $OPTIONS --pid-file /var/run/autofs.pid (code=exited, status=0/SUCCESS)
-       Main PID: 18541 (automount)
-          Tasks: 6 (limit: 9445)
-         Memory: 1.5M (peak: 2.5M)
-            CPU: 55ms
-         CGroup: /system.slice/autofs.service
-                 └─18541 /usr/sbin/automount --pid-file /var/run/autofs.pid
-
-    Sep 09 11:32:20 sph-www0.hpc.sph.washington.edu systemd[1]: Starting autofs.service - Automounts filesystems on demand...
-    Sep 09 11:32:20 sph-www0.hpc.sph.washington.edu (utomount)[18540]: autofs.service: Referenced but unset environment variable>
-    Sep 09 11:32:20 sph-www0.hpc.sph.washington.edu systemd[1]: Started autofs.service - Automounts filesystems on demand.
+# bind mounts for local use of nfs exports
+/hpcdemo/users    /home/users    none    defaults,bind    0 0
+/hpcdemo/projects    /projects    none    defaults,bind    0 0
 ```
 
 ### modify sshd config
 
 With netid auth enabled, I proceeded to secure ssh as follows.
 
-I changed to the ssh configuration directory, checked in an 'sshd_config' file revision, and edited the file, explicitly enabling admin and other selected group logins:
-``` bash
+I changed to the ssh configuration directory, set aside a copy of the 'sshd_config' file, and edited the original, explicitly enabling admin and other selected group logins:
+```bash
 cd /etc/ssh/
-mkdir RCS
-ci -i sshd_config
-co -l sshd_config
+cp sshd_config /var/tmp/ 
 vi sshd_config
-rcsdiff sshd_config
+diff /var/tmp/sshd_config sshd_config
 ```
 
-'rcsdiff' output:
+'diff' output:
 ```
-===================================================================
-RCS file: RCS/sshd_config,v
-retrieving revision 1.1
-diff -r1.1 sshd_config
 122a123,125
 >
 > # allow access only for members of certain groups
@@ -2247,7 +2160,7 @@ PermitRootLogin prohibit-password
 ```
 
 I restarted sshd:
-``` bash
+```bash
 systemctl restart ssh
 ```
 
@@ -2268,13 +2181,13 @@ uid=45068(rmoulton) gid=147849729(domain_users) groups=147849729(domain_users),1
 
 In a separate ssh terminal, I logged on to the system with my own user account:
 ``` bash
-ssh sph-www0.hpc.sph.washington.edu
+ssh sph-infra0.hpc.sph.washington.edu
 ```
 
 output:
 ```
-rmoulton@sph-www0.hpc.sph.washington.edu's password:
-sph-www0.hpc.sph.washington.edu
+rmoulton@sph-infra0.hpc.sph.washington.edu's password:
+sph-infra0.hpc.sph.washington.edu
 ------------------------
 ```
 
@@ -2295,8 +2208,8 @@ df -Th .
 
 'df' output:
 ```
-Filesystem                                         Type  Size  Used Avail Use% Mounted on
-sph-infra0-s.hpc.sph.washington.edu:/hpcdemo/users nfs4  4.0T  1.4G  3.8T   1% /home/users
+Filesystem                  Type  Size  Used Avail Use% Mounted on
+/dev/mapper/storage-hpcdemo ext4  4.0T  1.4G  3.8T   1% /home/users
 ```
 
 I viewed homedir contents:
@@ -2305,16 +2218,14 @@ ls -al
 
 output (partial):
 ```
-total 148
-drwx------ 10 rmoulton domain_users 4096 Aug 29 15:47 .
-drwxr-xr-x  6 root     root         4096 Aug 28 15:58 ..
-drwx------  3 rmoulton domain_users 4096 Aug 22 16:37 .apptainer
--rw-------  1 rmoulton domain_users 8391 Sep  5 16:17 .bash_history
--rw-rw----  1 rmoulton domain_users  220 Aug 12 15:37 .bash_logout
--rw-rw----  1 rmoulton domain_users 3771 Aug 12 15:37 .bashrc
-drwx------  2 rmoulton domain_users 4096 Aug 12 15:37 .cache
-drwx------  3 rmoulton domain_users 4096 Aug 28 16:56 .config
--rw-r--r--  1 rmoulton domain_users   20 Aug 13 16:41 .emacs
+total 72
+drwxrwx--- 8 rmoulton domain_users 4096 Aug 23 10:52 .
+drwxrwxr-x 5 root     root         4096 Aug 20 16:42 ..
+drwx------ 3 rmoulton domain_users 4096 Aug 22 16:37 .apptainer
+-rw------- 1 rmoulton domain_users 4981 Aug 23 16:32 .bash_history
+-rw-rw---- 1 rmoulton domain_users  220 Aug 12 15:37 .bash_logout
+-rw-rw---- 1 rmoulton domain_users 3771 Aug 12 15:37 .bashrc
+drwx------ 2 rmoulton domain_users 4096 Aug 12 15:37 .cache
 [...]
 ```
 
@@ -2327,14 +2238,14 @@ Note: As a member of the multiple allowed groups, I was permitted to log on.
 
 I attempted to log on as a test user belonging to none of the permitted groups. The attempt failed as expected:
 ``` bash
-ssh -l tan18 sph-www0.hpc.sph.washington.edu
+ssh -l tan18 sph-infra0.hpc.sph.washington.edu
 ```
 
 'ssh' output:
 ```
-tan18@sph-www0.hpc.sph.washington.edu's password:
+tan18@sph-infra0.hpc.sph.washington.edu's password:
 Permission denied, please try again.
-tan18@sph-www0.hpc.sph.washington.edu's password:
+tan18@sph-infra0.hpc.sph.washington.edu's password:
 ```
 
 Knowing that password-entry attempts would continue to fail, I did not retry. I simply hit \[ctrl\]-\[c\] to cancel.
@@ -2346,22 +2257,29 @@ grep AllowGroups /var/log/auth.log
 
 output:
 ```
-2024-09-09T18:37:23.875906+00:00 sph-www0 sshd[18789]: User tan18 from 10.104.148.119 not allowed because none of user's groups are listed in AllowGroups
+2024-08-26T12:22:08.392950-07:00 sph-infra0 sshd[2697]: User tan18 from 10.104.148.98 not allowed because none of user's groups are listed in AllowGroups
 ```
 
 I logged on to the system with my sadm\_\* admin account:
 ``` bash
-ssh -l sadm_rmoulton sph-www0.hpc.sph.washington.edu
+ssh -l sadm_rmoulton sph-infra0.hpc.sph.washington.edu
 ```
 
 output:
 ```
-sadm_rmoulton@sph-www0.hpc.sph.washington.edu's password:
-sph-www0.hpc.sph.washington.edu
+sadm_rmoulton@sph-infra0.hpc.sph.washington.edu's password:
+sph-infra0.hpc.sph.washington.edu
 ------------------------
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
 ```
 
-I verified that my sadm\_\* admin user account had sudo access:
+I verified that my sadm_* admin user account had sudo access:
 ``` bash
 sudo tail -2 /var/log/auth.log
 ```
@@ -2369,8 +2287,8 @@ sudo tail -2 /var/log/auth.log
 output:
 ```
 [sudo] password for sadm_rmoulton:
-2024-09-09T18:39:34.697830+00:00 sph-www0 sudo: sadm_rmoulton : TTY=pts/2 ; PWD=/home/users/sadm_rmoulton ; USER=root ; COMMAND=/usr/bin/tail -2 /var/log/auth.log
-2024-09-09T18:39:34.700777+00:00 sph-www0 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by sadm_rmoulton(uid=1171819)
+2024-08-26T12:24:27.026614-07:00 sph-infra0 sudo: sadm_rmoulton : TTY=pts/2 ; PWD=/home/users/sadm_rmoulton ; USER=root ; COMMAND=/usr/bin/tail -2 /var/log/auth.log
+2024-08-26T12:24:27.028644-07:00 sph-infra0 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by sadm_rmoulton(uid=1171819)
 ```
 I became root to proceed with subsequent steps:
 ``` bash
@@ -2379,23 +2297,15 @@ sudo -i
 
 I returned to the first ssh terminal where I was still logged on as maint, logged off, then verified that I could still log on:
 ``` bash
-ssh -l maint sph-www0.hpc.sph.washington.edu
+ssh -l maint sph-infra0.hpc.sph.washington.edu
 ```
 
 output:
 ```
-maint@sph-www0.hpc.sph.washington.edu's password:
-sph-www0.hpc.sph.washington.edu
+maint@sph-infra0.hpc.sph.washington.edu's password:
+sph-infra0.hpc.sph.washington.edu
 ------------------------
-
-Last login: Mon Sep  9 10:28:09 2024 from 10.104.148.119
-Could not chdir to home directory /home/maint: No such file or directory
-To run a command as administrator (user "root"), use "sudo <command>".
-See "man sudo_root" for details.
-
-maint@sph-www0:/$ exit
-logout
-Connection to sph-www0.hpc.sph.washington.edu closed.
+Last login: Mon Aug 26 12:12:44 2024 from 10.104.148.98
 ```
 
 I logged off.
@@ -2465,51 +2375,525 @@ The test run took a minute or so and completed silently. An email message was de
 
 ### enable public key auth
 
-For password-less root access from the infrastructure servers, I enabled public-key auth as follows.
+n/a - this system itself is effectively the main (and currently only) infrastructure server
 
-On the infrastructure servers, I viewed public keys:
+The usual routine, for the record:
 
-sph-infra0:
-``` bash
-cat .ssh/id_ecdsa.pub
-```
-
-output:
-```
-ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAT5gVuCHoqe8ABpmPXA6F8Pqx6ypKGm23YY10tFCL58sLyMzDnnveJpfrS0i82RVO8V1y0rUdQmQGvu4soVX1aaQGTvA5u/DVXwrARdZ0BbS/BSwPS078Kfn1d3rQfBbhicX6yYZy6MJe/1yebXspeiPr9b89f2X4NK9z3y9mhUhmaHQ== root@sph-infra0.hpc.sph.washington.edu
-```
-
-On this system, I added the keys to the authorized_keys file:
-``` bash
-vi .ssh/authorized_keys
-tail -1 .ssh/authorized_keys
-```
-
-'tail' output:
-```
-ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAT5gVuCHoqe8ABpmPXA6F8Pqx6ypKGm23YY10tFCL58sLyMzDnnveJpfrS0i82RVO8V1y0rUdQmQGvu4soVX1aaQGTvA5u/DVXwrARdZ0BbS/BSwPS078Kfn1d3rQfBbhicX6yYZy6MJe/1yebXspeiPr9b89f2X4NK9z3y9mhUhmaHQ== root@sph-infra0.hpc.sph.washington.edu
-```
-
-From the infrastructure servers, I verified that public key authentication is working (a password isn't required).
-
-From sph-infra0, for example:
-``` bash
-ssh sph-www0 ls -al
-```
-
-output:
-```
-Warning: Permanently added the ECDSA host key for IP address '10.171.246.243' to the list of known hosts.
-total 48
-drwx------  4 root root  4096 Sep  9 12:55 .
-drwxr-xr-x 24 root root  4096 Sep  9 12:34 ..
--rw-------  1 root root  4431 Sep  9 12:34 .bash_history
--rw-r--r--  1 root root  3106 Apr 22 06:04 .bashrc
-drwx------  2 root root  4096 Sep  9 12:45 .cache
--rw-------  1 root root    20 Sep  9 11:32 .lesshst
--rw-r--r--  1 root root   161 Apr 22 06:04 .profile
-drwx------  2 root root  4096 Sep  9 12:42 .ssh
--rw-------  1 root root 11609 Sep  9 12:55 .viminfo
-```
+[Ubuntu-24.04.sph-login0#enable-public-key-auth](Ubuntu-24.04.sph-login0#enable-public-key-auth)
 
 ### enable config-file backups
+
+nope, maybe later
+
+### install/configure libvirt/kvm
+
+References:
+
+<https://ubuntu.com/blog/kvm-hyphervisor>
+
+<https://phoenixnap.com/kb/ubuntu-install-kvm>
+
+#### install libvirt packages
+
+I installed libvirt and kvm packages:
+``` bash
+apt install -y bridge-utils cpu-checker libvirt-clients libvirt-daemon qemu-system-x86
+```
+
+I verified that virtualization was supported: 
+``` bash
+kvm-ok
+```
+
+output:
+```
+INFO: /dev/kvm exists
+KVM acceleration can be used
+```
+
+I installed the virtual machine desktop management interface:
+``` bash
+apt install -y virt-manager
+```
+
+Note: Mid-installation, the following message was displayed:
+```
+                 │  The user/group ID (uid/gid) allocated for libvirt-qemu (64055)       │
+                 │  seems to be taken by another user/group, thus it is not possible     │
+                 │  to create the user/group with this numeric ID.                       │
+                 │                                                                       │
+                 │                                                                       │
+                 │  The migration of guests with disk image files shared over NFS        │
+                 │  requires a static libvirt-qemu user and group ID (uid and gid)       │
+                 │  between the source and destination host systems.                     │
+                 │                                                                       │
+                 │                                                                       │
+                 │  If guest migration over NFS is not required, you can continue        │
+                 │  the installation.                                                    │
+                 │                                                                       │
+                 │                                                                       │
+                 │  In order to resolve this problem, do not continue the installation,  │
+                 │  release the 64055 uid/gid (which might involve permission changes),  │
+                 │  then install this package again.                                     │
+                 │                                                                       │
+                 │ Continue with incorrect libvirt-qemu user/group ID(s)?                │
+                 │                                                                       │
+                 │                   <Yes>                      <No>
+```
+
+For this demo environment guest migration over NFS isn't required. I simply hit [Yes] to proceed with installation.
+
+Note: uid 64055 happens to be a netid domain user:
+``` bash
+id 64055
+```
+
+output:
+```
+uid=64055(hobbe) gid=147849729(domain_users) groups=147849729(domain_users)
+```
+
+#### configure bridges
+
+I configured bridges as follows.
+
+Reference: <https://canonical-netplan.readthedocs-hosted.com/en/latest/multi-nic-vm-host-with-bonds-and-vlans>
+
+Network adapters were identified previously. Names and locations as viewed from the back of the machine:
+```
+ ------------------------------------------------
+ |                                              |
+ |                                              |
+ | enp1s0f0 | enp1s0f1 | ipmi | ens4f0 | ens4f1 |
+ ------------------------------------------------
+```
+
+Two adapters have been connected to the UW IT "public" network switches:
+```
+enp1s0f0, enp1s0f1
+```
+
+They are already configured as a bonded pair for use by the physical host; they will also be used for a bridge.
+
+The other two adapters are connected to the SPH "storage-and-compute" network switch:
+```
+ens4f0, ens4f1
+```
+
+They are already configured as a bonded pair for use by the physical host; they will also be used for a bridge.
+
+I set aside a copy of the netplan configuration file ...
+``` bash
+cp -p /etc/netplan/50-cloud-init.yaml /var/tmp/
+```
+
+... then I edited the original:
+``` bash
+vi /etc/netplan/50-cloud-init.yaml
+cat /etc/netplan/50-cloud-init.yaml
+```
+
+'cat' output:
+``` yaml
+network:
+    bonds:
+        bond0:
+            interfaces:
+            - enp1s0f0
+            - enp1s0f1
+            parameters:
+                mode: active-backup
+        bond1:
+            interfaces:
+            - ens4f0
+            - ens4f1
+            parameters:
+                mode: active-backup
+    bridges:
+        br0:
+            addresses: [10.171.246.242/25]
+            interfaces: [ bond0 ]
+            dhcp4: false
+            nameservers:
+                addresses:
+                - 128.95.120.1
+                - 128.95.112.1
+                search: [hpc.sph.washington.edu,sph.washington.edu]
+            routes:
+            -   to: default
+                via: 10.171.246.129
+        br1:
+            addresses: [10.66.54.242/21,10.66.62.242/21]
+            interfaces: [ bond1 ]
+            dhcp4: false
+            nameservers:
+                addresses: []
+                search: []
+    ethernets:
+        enp1s0f0: {}
+        enp1s0f1: {}
+        ens4f0: {}
+        ens4f1: {}
+    version: 2
+```
+
+I applied the updated configuration:
+``` bash
+netplan apply
+```
+
+I verified that bridges were ready:
+``` bash
+networkctl status -a
+```
+
+output (partial, for the newly-created bridges only):
+```
+[...]
+● 8: br0
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /run/systemd/network/10-netplan-br0.network
+                       State: routable (configured)
+                Online state: online
+                        Type: bridge
+                        Kind: bridge
+                      Driver: bridge
+            Hardware Address: 4e:da:e9:d0:d5:6a
+                         MTU: 1500 (min: 68, max: 65535)
+                       QDisc: noqueue
+IPv6 Address Generation Mode: eui64
+               Forward Delay: 15s
+                  Hello Time: 2s
+                     Max Age: 20s
+                 Ageing Time: 5min
+                    Priority: 32768
+                         STP: no
+      Multicast IGMP Version: 2
+                        Cost: 2000
+                  Port State: disabled
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: no
+                       Speed: 1Gbps
+                     Address: 10.171.246.242
+                              fe80::4cda:e9ff:fed0:d56a
+                     Gateway: 10.171.246.129
+                         DNS: 128.95.120.1
+                              128.95.112.1
+              Search Domains: hpc.sph.washington.edu
+                              sph.washington.edu
+           Activation Policy: up
+         Required For Online: yes
+           DHCP6 Client DUID: DUID-EN/Vendor:0000ab11fade08cdfb85d33e
+
+Sep 05 15:36:42 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br0: netdev ready
+Sep 05 15:36:43 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br0: Configuring with /run/systemd/network/10-netplan-br0>
+Sep 05 15:36:43 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br0: Link UP
+Sep 05 15:36:43 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br0: Gained carrier
+Sep 05 15:36:45 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br0: Gained IPv6LL
+
+● 9: br1
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /run/systemd/network/10-netplan-br1.network
+                       State: routable (configured)
+                Online state: online
+                        Type: bridge
+                        Kind: bridge
+                      Driver: bridge
+            Hardware Address: 2a:c2:da:24:23:ae
+                         MTU: 1500 (min: 68, max: 65535)
+                       QDisc: noqueue
+IPv6 Address Generation Mode: eui64
+               Forward Delay: 15s
+                  Hello Time: 2s
+                     Max Age: 20s
+                 Ageing Time: 5min
+                    Priority: 32768
+                         STP: no
+      Multicast IGMP Version: 2
+                        Cost: 2000
+                  Port State: disabled
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: no
+                       Speed: 10Gbps
+                     Address: 10.66.54.242
+                              10.66.62.242
+                              fe80::28c2:daff:fe24:23ae
+           Activation Policy: up
+         Required For Online: yes
+           DHCP6 Client DUID: DUID-EN/Vendor:0000ab11fade08cdfb85d33e
+
+Sep 05 15:36:42 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br1: netdev ready
+Sep 05 15:36:43 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br1: Configuring with /run/systemd/network/10-netplan-br1>
+Sep 05 15:36:43 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br1: Link UP
+Sep 05 15:36:43 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br1: Gained carrier
+Sep 05 15:36:45 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br1: Gained IPv6LL
+[...]
+```
+
+to do: complete remaining notes
+
+```
+<pre>
+ls -al /etc/libvirt/qemu/networks/
+total 16
+drwxr-xr-x 3 root root 4096 Sep  3 15:20 .
+drwxr-xr-x 3 root root 4096 Sep  3 15:19 ..
+drwxr-xr-x 2 root root 4096 Sep  3 15:20 autostart
+-rw------- 1 root root  576 Sep  3 15:20 default.xml
+</pre>
+
+ virsh net-list --all
+output:
+<pre>
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+</pre>
+
+ virsh net-info default
+output:
+<pre>
+Name:           default
+UUID:           8c626186-12a0-4f4d-a942-4f2a0f6beefc
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         virbr0
+</pre>
+
+ vi /var/tmp/br0.xml
+ vi /var/tmp/br1.xml
+
+ cat /var/tmp/br0.xml
+output:
+<pre>
+<network>
+  <name>br0</name>
+  <forward mode='bridge'/>
+  <bridge name='br0'/>
+</network>
+</pre>
+
+ cat /var/tmp/br1.xml
+output:
+<pre>
+<network>
+  <name>br1</name>
+  <forward mode='bridge'/>
+  <bridge name='br1'/>
+</network>
+</pre>
+
+ virsh net-define /var/tmp/br0.xml
+output:
+<pre>
+Network br0 defined from /var/tmp/br0.xml
+</pre>
+
+ virsh net-define /var/tmp/br1.xml
+output:
+<pre>
+Network br1 defined from /var/tmp/br1.xml
+</pre>
+
+ ls -al /etc/libvirt/qemu/networks/
+output:
+<pre>
+total 24
+drwxr-xr-x 3 root root 4096 Sep  5 15:57 .
+drwxr-xr-x 3 root root 4096 Sep  3 15:19 ..
+drwxr-xr-x 2 root root 4096 Sep  3 15:20 autostart
+-rw------- 1 root root  367 Sep  5 15:56 br0.xml
+-rw------- 1 root root  367 Sep  5 15:57 br1.xml
+-rw------- 1 root root  576 Sep  3 15:20 default.xml
+</pre>
+
+ virsh net-start br0
+output:
+<pre>
+Network br0 started
+</pre>
+
+ virsh net-start br1
+output:
+<pre>
+Network br1 started
+</pre>
+
+ virsh net-autostart br0
+output:
+<pre>
+Network br0 marked as autostarted
+</pre>
+
+ virsh net-autostart br1
+output:
+<pre>
+Network br1 marked as autostarted
+</pre>
+
+ virsh net-list
+output:
+<pre>
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ br0       active   yes         yes
+ br1       active   yes         yes
+ default   active   yes         yes
+</pre>
+
+ virsh net-info br0
+output:
+<pre>
+Name:           br0
+UUID:           8859a4d7-432a-43d4-bb6e-e1b51b8f747f
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         br0
+</pre>
+
+ virsh net-info br1
+output:
+<pre>
+Name:           br1
+UUID:           2a02ab26-0080-49b5-89c3-8314bf692766
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         br1
+</pre>
+
+====define storage pool====
+I prepared a virtual-machine guest storage pool as follows.
+
+A guest images logical volume was created previously. I verified that it was present:
+ lvs
+
+output:
+<pre>
+  LV           VG      Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  guest_images storage -wi-a----- <3.28t
+  hpcdemo      storage -wi-ao----  4.00t
+</pre>
+
+I created an ext4 filesystem:
+<pre>
+mkfs.ext4 /dev/storage/guest_images
+</pre>
+output:
+<pre>
+mke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 879700992 4k blocks and 219930624 inodes
+Filesystem UUID: 28e16883-872d-433c-a268-215bf2fc4e0d
+Superblock backups stored on blocks:
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+	4096000, 7962624, 11239424, 20480000, 23887872, 71663616, 78675968,
+	102400000, 214990848, 512000000, 550731776, 644972544
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (262144 blocks): done
+Writing superblocks and filesystem accounting information: done
+</pre>
+
+Based on the UUID reported in the above output, I located the device identifier path:
+ find /dev -name *28e16883-872d-433c-a268-215bf2fc4e0d*
+
+output:
+ /dev/disk/by-uuid/28e16883-872d-433c-a268-215bf2fc4e0d
+
+I added it for use by libvirt/kvm:
+:Reference: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/6/html/virtualization_administration_guide/sec-partition-based-pool-virsh#sec-partition-based-pool-Virsh
+
+ virsh pool-define-as guest_images fs - - /dev/disk/by-uuid/28e16883-872d-433c-a268-215bf2fc4e0d - "/guest_images"
+
+output:
+ Pool guest_images_lvm defined
+
+I verified that it was created correctly:
+ virsh pool-list --all
+
+output:
+<pre>
+ Name           State      Autostart
+--------------------------------------
+ default        active     yes
+ guest_images   inactive   no
+</pre>
+
+I created the mount point:
+ virsh pool-build guest_images
+output:
+ Pool guest_images built
+
+I verified:
+ ls -al /guest_images/
+output:
+<pre>
+total 8
+drwx--x--x  2 root root 4096 Sep  4 11:47 .
+drwxr-xr-x 27 root root 4096 Sep  4 11:47 ..
+</pre>
+
+I started the pool:
+ virsh pool-start guest_images
+
+output:
+ Pool guest_images started
+
+I enabled autostart:
+ virsh pool-autostart guest_images
+
+output:
+ Pool guest_images marked as autostarted
+
+I verified:
+ virsh pool-list
+
+output:
+<pre>
+ Name           State    Autostart
+------------------------------------
+ default        active   yes
+ guest_images   active   yes
+</pre>
+
+I viewed pool info:
+ virsh pool-info guest_images
+output:
+<pre>
+Name:           guest_images
+UUID:           1e832fa5-d7c3-499b-8379-f81d3cbcd060
+State:          running
+Persistent:     yes
+Autostart:      yes
+Capacity:       3.22 TiB
+Allocation:     28.00 KiB
+Available:      3.22 TiB
+</pre>
+
+I viewed mount info:
+ findmnt | grep guest_images
+output:
+<pre>
+└─/guest_images                /dev/mapper/storage-guest_images                                  ext4        rw,nosuid,nodev,noexec,relatime,stripe=256
+</pre>
+
+I viewed the mounted pool:
+ ls -al /guest_images/
+output:
+<pre>
+total 24
+drwxr-xr-x  3 root root  4096 Sep  4 10:23 .
+drwxr-xr-x 27 root root  4096 Sep  4 11:47 ..
+drwx------  2 root root 16384 Sep  4 10:23 lost+found
+</pre>
+
+====blah====
+<pre>
+mkdir /var/os-ISOs
+cd /var/os-ISOs
+wget https://releases.ubuntu.com/24.04.1/ubuntu-24.04.1-live-server-amd64.iso
+</pre>
+```

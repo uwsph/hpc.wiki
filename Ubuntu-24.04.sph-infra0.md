@@ -1,12 +1,11 @@
 ## Hardware information
 
 DEOHS loaner system
-
+```
 packing slip:
-
 UW tag #
-
 SN #:
+```
 
 ## Problem
 
@@ -71,7 +70,7 @@ nslookup 10.66.62.242 dns1.s.uw.edu
 
 ### configure firewall
 
-n/a -- UW Managed Firewall service will be used in this case -
+n/a - UW Managed Firewall service will be used in this case -
 
 ### obtain installation media
 
@@ -79,7 +78,7 @@ Installation media was prepared previously.
 
 ### mount in rack
 
-The system is in rack 6H07, slots 0-1.
+The system is in rack 6H07, slots 0-1
 
 ### connect cables
 
@@ -93,8 +92,8 @@ I inserted the Ubuntu USB drive and proceeded to boot the server.
 
 ### configure raid
 
-n/a -- this system doesn't have a RAID controller -
+n/a - this system doesn't have a RAID controller -
 
 ### adjust bios settings
 
-n/a -- BIOS settings were adjusted previously -
+n/a - BIOS settings were adjusted previously -

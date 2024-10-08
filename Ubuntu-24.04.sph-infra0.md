@@ -371,3 +371,59 @@ Back at the main storage-configuration screen, I reviewed the resulting configur
 Satisfied with the storage configuration, I tabbed to select [Done] and hit [Enter]
 
 At the confirmation pop-up window, I tabbed to select [Continue] and hit [Enter]
+
+#### profile
+
+At the server Profile screen, I entered:
+```
+Your name: maint
+Your server's name: sph-infra0
+Pick a username: maint
+Choose a password: <-sph-hpc-root-password->
+Confirm your password: <-sph-hpc-root-password->
+```
+
+Upon completion, I tabbed to select [Done] and hit [Enter]
+
+#### ubuntu pro
+
+At the upgrade-to-ubuntu-pro screen, I left the default setting selected ...
+```
+[ ] Enable Ubuntu Pro
+[x] Skip for now
+```
+
+... and simply tabbed to select [Continue] and hit [Enter]
+
+#### ssh
+
+At the ssh setup screen, I arrowed down to '[ ] Install OpenSSH server' and hit [space] to enable the option. Then I tabbed to select [Done]
+ and hit [Enter]
+
+#### snaps
+
+At the Snaps (application-and-dependency bundles) screen, I simply tabbed to select [Done] and hit [Enter]
+
+Installation proceeded.
+
+Ultimately, installation took about fifteen minutes.
+
+Upon successful completion, I tabbed to select [Reboot Now] and hit [Enter]
+
+The system rebooted.
+
+Once the reboot process completed, at the console I logged on as user 'maint' and verified that I could reach sites on the "public" network:
+```bash
+ping -c1 google.com`
+```
+
+'ping' output (example):
+```
+PING google.com (142.251.33.110) 56(84) bytes of data.
+64 bytes from sea30s10-in-f14.1e100.net (142.251.33.110): icmp_seq=1 ttl=57 time=1.20 ms
+--- google.com ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 1.199/1.199/1.199/0.000 ms
+```
+
+Then I logged off, returned to my desk, and opened an SSH terminal in order to proceed with remaining setup steps.

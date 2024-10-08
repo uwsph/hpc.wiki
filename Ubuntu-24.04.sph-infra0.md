@@ -97,3 +97,277 @@ n/a - this system doesn't have a RAID controller -
 ### adjust bios settings
 
 n/a - BIOS settings were adjusted previously -
+
+### proceed with initial Ubuntu setup
+
+The interactive Ubuntu Server installation utility loaded. I entered settings as follows.
+
+#### language
+
+At the Language screen, I selected 'English and hit [Enter]
+
+At the Keyboard screen, I left the default settings unchanged:
+```
+Layout: English (US)
+Variant: English (US)
+```
+
+I tabbed to move to the bottom of the screen and select [Done] then I hit [Enter]
+
+#### type
+
+At the type-of-installation screen, I selected 'Ubuntu Server' then tabbed to select [Done] and hit [Enter]
+
+#### network connections
+
+At the network connections screen, I tabbed to select [Create Bond] and hit [Enter]
+
+In the create-bond pop-up screen, I entered ...
+```
+Name: bond0
+Devices:
+ [x] eno1
+ [x] eno2
+Bond mode: [active-backup]
+XMIT hash policy: [layer2]
+LACP rate: [slow]
+```
+... and hit [Create]
+
+Back at the network connections screen, in order to create a second bond, I repeated the process. I tabbed to select [Create Bond] and hit [Enter]
+
+In the create-bond pop-up screen, I entered ...
+```
+Name: bond1
+Devices:
+ [x] ens15f0
+ [x] ens15f1
+Bond mode: [active-backup]
+XMIT hash policy: [layer2]
+LACP rate: [slow]
+```
+... and hit [Create]
+
+Back at the network connections screen, I selected 'bond0' and entered the appropriate settings for the public subnet:
+```
+Subnet: 10.171.246.128/25
+Address: 10.171.246.242
+Gateway: 10.171.246.129
+Name Servers: 128.95.120.1, 128.95.112.1
+Search Domains: hpc.sph.washington.edu, sph.washington.edu
+```
+
+I tabbed to select [Save] and hit [Enter]
+
+Back at the network connections screen, I selected 'bond1' and entered the appropriate settings for the storage subnet:
+```
+Subnet: 10.66.48.0/21
+Address: 10.66.54.242
+Gateway: <blank>
+Name Servers: <blank>
+Search Domains: <blank>
+```
+
+I tabbed to select [Save] and hit [Enter]
+
+Upon completion I tabbed to select [Done] and hit [Enter]
+
+Note: Later, a second IP address (for the compute subnet) will be assigned to the latter interface.
+
+#### internet settings
+
+At the Proxy screen, I simply tabbed to select [Done] and hit [Enter]
+
+At the Ubuntu archive mirror screen, I simply tabbed to select [Done] and hit [Enter]
+
+At the "Installer update available" screen, I simply tabbed to select [Continue without updating] and hit [Enter]
+
+#### storage config
+
+Note: This system doesn't have a RAID controller, so software RAID will be used.
+
+At the storage configuration screen, I tabbed down to '[ ] Custom storage layout' and hit [space] to enable the option.
+
+Note: Doing so effectively disables the default guided-storage option.
+
+Then I tabbed to select [Done] and hit [Enter]
+
+At the subsequent screen, I proceeded to create partitions as follows.
+
+In the AVAILABLE DEVICES section, six system disk devices were listed:
+```
+[ 35000c5009382a63f local disk 3.638T > ]
+[ 35000c500938e108c local disk 3.638T > ]
+[ 35000c50093930d6b local disk 3.638T > ]
+[ 35000c50093930f95 local disk 3.638T > ]
+[ 355cd2e414d94cf17 local disk 1.091T > ]
+[ 355cd2e414d94d3a9 local disk 1.091T > ]
+```
+
+Note: The usb flash installation disk was also listed, as "Patriot Memory".
+
+I selected the fifth-listed device ...
+```
+[ 355cd2e414d94cf17 local disk 1.091T > ]
+```
+
+... then in its corresponding drop-down menu I selected [Use as Boot Device]
+
+Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, I selected the sixth-listed device ...
+```
+[ 355cd2e414d94d3a9 local disk 1.091T > ]
+```
+
+... then in its corresponding drop-down menu I selected [Add As Another Boot Device]
+
+Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, under the fifth device, I selected ...
+```
+[ free space 1.091T > ]
+```
+
+... and hit [Enter]
+
+In the resulting drop-down menu, I selected [ Add GPT Partition > ] and hit [Enter]
+
+At the add-gpt-partition pop-up window, I left size unspecified (in order to use all space), and in the Format drop-down menu, I selected [Leave unformatted] then I tabbed to select [Create] and hit [Enter]
+
+Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, for the free space of the sixth devices, I repeated the above add-gpt-partition steps.
+
+Back at the main storage-configuration screen, I tabbed down to [ Create software RAID (md) > ] and hit [Enter]
+
+In the software-RAID configuration pop-up window, I left name and raid level unchanged ...
+```
+Name: md0
+[ RAID Level: 1 (mirrored) ]
+```
+
+... then I arrowed down to the Devices section and for each of the two 1.091T devices I hit [space] to select them for use, leaving both set as 'Active'.
+
+Back at the main storage-configuration screen, in the AVAILABLE DEVICES section, in place of those two disk devices the newly-created RAID volume was now listed:
+```
+[ md0 (new, unused) software RAID 1 1.091T > ]
+```
+
+Under that device, I selected [ free space 1.091T > ] and in its corresponding drop-down menu I selected [Add GPT Partition] and hit [Enter]
+
+In the add-gpt-partition pop-up window, in order to create a 'root' partition, I entered ...
+```
+Size: 10G
+Format: ext4
+Mount: /
+```
+
+... then I tabbed to select [ Create ] and hit [Enter]
+
+Back at the main storage-configuration screen, I repeated this add-partition step several times, in order to create other desired
+partitions:
+```
+------------------------------------------------------------------------
+Size: 20G
+Format: ext4
+Mount: /usr
+------------------------------------------------------------------------
+Size: 40G
+Format: ext4
+Mount: /usr/local
+------------------------------------------------------------------------
+Size: 10G
+Format: ext4
+Mount: /srv
+------------------------------------------------------------------------
+Size: 10G
+Format: ext4
+Mount: /opt
+------------------------------------------------------------------------
+Size: 10G
+Format: ext4
+Mount: /var/log
+------------------------------------------------------------------------
+Size: 16G
+Format: swap
+Mount: <blank>
+------------------------------------------------------------------------
+Size: 10G
+Format: ext4
+Mount: /tmp
+------------------------------------------------------------------------
+Size: 500G
+Format: ext4
+Mount: /var
+------------------------------------------------------------------------
+Size: <unspecified>
+Format: ext4
+Mount: /scratch
+------------------------------------------------------------------------
+```
+
+Note that for the final partition (scratch), I left partition size unspecified (in order to use all remaining space).
+
+Back at the main storage-configuration screen, I reviewed the resulting configuration:
+
+      -------------------------------------------------------------------------------------
+      |                                                                                   |
+      | Storage configuration                                                             |
+      |                                                                                   |
+      | FILE SYSTEM SUMMARY                                                               |
+      |                                                                                   |
+      |   MOUNT POINT   SIZE    TYPE       DEVICE TYPE                                    |
+      | [ /            10.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /opt         10.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /scratch      3.072T  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /srv         10.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /tmp         10.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /usr         20.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /usr/local   40.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /var        500.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ /var/log     10.000G  new  ext4  new partition of software RAID 1 > ]           |
+      | [ SWAP         16.000G  new  swap  new partition of software RAID 1 > ]           |
+      |                                                                                   |
+      | AVAILABLE DEVICES                                                                 |
+      |                                                                                   |
+      | [ 35000c5009382a63f                                   local disk 3.638T > ]       |
+      |   free space                                                       3.638T >       |
+      | [ 35000c500938e108c                                   local disk 3.638T > ]       |
+      |   free space                                                       3.638T >       |
+      | [ 35000c50093930d6b                                   local disk 3.638T > ]       |
+      |   free space                                                       3.638T >       |
+      | [ 35000c50093930f95                                   local disk 3.638T > ]       |
+      |   free space                                                       3.638T >       |
+      |                                                                                   |
+      | [ Create software RAID (md) > ]                                                   |
+      | [ Create volume group (LVM) > ]                                                   |
+      |                                                                                   |
+      | USED DEVICES                                                                      |
+      |                                                                                   |
+      |  DEVICE                                               TYPE               SIZE     |
+      | [ md0 (new, unused)                                   Software RAID 1  1.091T > ] |
+      |   partition 1   new, to be formatted as ext4, mounted at /            10.000G >   |
+      |   partition 2   new, to be formatted as ext4, mounted at /usr         20.000G >   |
+      |   partition 3   new, to be formatted as ext4, mounted at /usr/local   40.000G >   |
+      |   partition 4   new, to be formatted as ext4, mounted at /srv.        10.000G >   |
+      |   partition 5   new, to be formatted as ext4, mounted at /opt         10.000G >   |
+      |   partition 6   new, to be formatted as ext4, mounted at /var/log     10.000G >   |
+      |   partition 7   new, to be formatted as swap                          16.000G >   |
+      |   partition 8   new, to be formatted as ext4, mounted at /tmp         10.000G >   |
+      |   partition 9   new, to be formatted as ext4, mounted at /var        500.000G >   |
+      |   partition 10  new, to be formatted as ext4, mounted at /scratch    491.682G >   |
+      |                                                                                   |
+      | [ 355cd2e414d94cf17                                   local disk       1.091T > ] |
+      |   partition 1   new, BIOS grub spacer                                  1.000M >   |
+      |   partition 2   new, component of software RAID 1 md0                  1.091T >   |
+      |                                                                                   |
+      | [ 355cd2e414d94d3a9                                   local disk       1.091T > ] |
+      |   partition 1   new, BIOS grub spacer                                  1.000M >   |
+      |   partition 2   new, component of software RAID 1 md0                  1.091T >   |
+      |                                                                                   |
+      | [ _Patriot_Memory_<string>_0:0                        local disk       7.460G > ] |
+      |   partition 1   existing, already formatted as vfat, in use            7.460G     |
+      |                                                                                   |
+      |     [ Done ]                                                                      |
+      |     [ Reset ]                                                                     |
+      |     [ Back ]                                                                      |
+      -------------------------------------------------------------------------------------
+
+Satisfied with the storage configuration, I tabbed to select [Done] and hit [Enter]
+
+At the confirmation pop-up window, I tabbed to select [Continue] and hit [Enter]

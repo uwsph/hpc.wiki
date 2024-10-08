@@ -474,7 +474,7 @@ PING google.com (142.251.33.110) 56(84) bytes of data.
 rtt min/avg/max/mdev = 1.199/1.199/1.199/0.000 ms
 ```
 
-Then I logged off, closed Virtual Machine Manager, and opened an SSH terminal in order to proceed with remaining setup steps.
+Then I logged off, returned to my desk, and opened an SSH terminal in order to proceed with remaining setup steps.
 
 ### enable firewall
 

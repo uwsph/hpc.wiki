@@ -1287,6 +1287,9 @@ libxkbcommon-x11-0
 fakeroot
 dh-apparmor
 libfuse3-dev
+squashfuse
+fuse2fs
+gocryptfs
 
 PACKAGES install-norec
 r-base

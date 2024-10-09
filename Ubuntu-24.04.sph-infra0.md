@@ -2630,159 +2630,141 @@ Sep 05 15:36:45 sph-infra0.hpc.sph.washington.edu systemd-networkd[1606]: br1: G
 [...]
 ```
 
-to do: complete remaining notes
-
+I viewed the currently-defined-network list ...
+``` bash
+virsh net-list --all
 ```
-<pre>
-ls -al /etc/libvirt/qemu/networks/
-total 16
-drwxr-xr-x 3 root root 4096 Sep  3 15:20 .
-drwxr-xr-x 3 root root 4096 Sep  3 15:19 ..
-drwxr-xr-x 2 root root 4096 Sep  3 15:20 autostart
--rw------- 1 root root  576 Sep  3 15:20 default.xml
-</pre>
 
- virsh net-list --all
 output:
-<pre>
+```
  Name      State    Autostart   Persistent
 --------------------------------------------
  default   active   yes         yes
-</pre>
+```
 
- virsh net-info default
+... and detailed "default" network info:
+``` bash
+virsh net-info default
+```
+
 output:
-<pre>
+```
 Name:           default
 UUID:           8c626186-12a0-4f4d-a942-4f2a0f6beefc
 Active:         yes
 Persistent:     yes
 Autostart:      yes
 Bridge:         virbr0
-</pre>
+```
 
- vi /var/tmp/br0.xml
- vi /var/tmp/br1.xml
+I prepared two network-definition files:
+``` bash
+vi /var/tmp/br0.xml
+vi /var/tmp/br1.xml
+cat /var/tmp/br0.xml /var/tmp/br1.xml
+```
 
- cat /var/tmp/br0.xml
-output:
-<pre>
+'cat' output:
+```
 <network>
   <name>br0</name>
   <forward mode='bridge'/>
   <bridge name='br0'/>
 </network>
-</pre>
-
- cat /var/tmp/br1.xml
-output:
-<pre>
 <network>
   <name>br1</name>
   <forward mode='bridge'/>
   <bridge name='br1'/>
 </network>
-</pre>
+```
 
- virsh net-define /var/tmp/br0.xml
-output:
-<pre>
-Network br0 defined from /var/tmp/br0.xml
-</pre>
+I defined the two networks:
+``` bash
+virsh net-define /var/tmp/br0.xml
+virsh net-define /var/tmp/br1.xml
+```
 
- virsh net-define /var/tmp/br1.xml
-output:
-<pre>
-Network br1 defined from /var/tmp/br1.xml
-</pre>
+I started the newly-defined networks:
+``` bash
+virsh net-start br0
+virsh net-start br1
+```
 
- ls -al /etc/libvirt/qemu/networks/
-output:
-<pre>
-total 24
-drwxr-xr-x 3 root root 4096 Sep  5 15:57 .
-drwxr-xr-x 3 root root 4096 Sep  3 15:19 ..
-drwxr-xr-x 2 root root 4096 Sep  3 15:20 autostart
--rw------- 1 root root  367 Sep  5 15:56 br0.xml
--rw------- 1 root root  367 Sep  5 15:57 br1.xml
--rw------- 1 root root  576 Sep  3 15:20 default.xml
-</pre>
+I enabled autostart:
+``` bash
+virsh net-autostart br0
+virsh net-autostart br1
+```
 
- virsh net-start br0
-output:
-<pre>
-Network br0 started
-</pre>
+I viewed the updated defined-network list ...
+``` bash
+virsh net-list
+```
 
- virsh net-start br1
 output:
-<pre>
-Network br1 started
-</pre>
-
- virsh net-autostart br0
-output:
-<pre>
-Network br0 marked as autostarted
-</pre>
-
- virsh net-autostart br1
-output:
-<pre>
-Network br1 marked as autostarted
-</pre>
-
- virsh net-list
-output:
-<pre>
+```
  Name      State    Autostart   Persistent
 --------------------------------------------
  br0       active   yes         yes
  br1       active   yes         yes
  default   active   yes         yes
-</pre>
+```
 
- virsh net-info br0
+... and detailed br0 and br1 network info:
+
+br0:
+``` bash
+virsh net-info br0
+```
+
 output:
-<pre>
+```
 Name:           br0
 UUID:           8859a4d7-432a-43d4-bb6e-e1b51b8f747f
 Active:         yes
 Persistent:     yes
 Autostart:      yes
 Bridge:         br0
-</pre>
+```
 
- virsh net-info br1
+br1:
+``` bash
+virsh net-info br1
+```
+
 output:
-<pre>
+```
 Name:           br1
 UUID:           2a02ab26-0080-49b5-89c3-8314bf692766
 Active:         yes
 Persistent:     yes
 Autostart:      yes
 Bridge:         br1
-</pre>
+```
 
-====define storage pool====
+#### define storage pool
+
 I prepared a virtual-machine guest storage pool as follows.
 
 A guest images logical volume was created previously. I verified that it was present:
- lvs
+``` bash
+lvs
+```
 
 output:
-<pre>
+```
   LV           VG      Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
   guest_images storage -wi-a----- <3.28t
   hpcdemo      storage -wi-ao----  4.00t
-</pre>
+```
 
 I created an ext4 filesystem:
-<pre>
+``` bash
 mkfs.ext4 /dev/storage/guest_images
-</pre>
+```
+
 output:
-<pre>
+``` bash
 mke2fs 1.47.0 (5-Feb-2023)
 Creating filesystem with 879700992 4k blocks and 219930624 inodes
 Filesystem UUID: 28e16883-872d-433c-a268-215bf2fc4e0d
@@ -2795,74 +2777,105 @@ Allocating group tables: done
 Writing inode tables: done
 Creating journal (262144 blocks): done
 Writing superblocks and filesystem accounting information: done
-</pre>
+```
 
 Based on the UUID reported in the above output, I located the device identifier path:
- find /dev -name *28e16883-872d-433c-a268-215bf2fc4e0d*
+``` bash
+find /dev -name *28e16883-872d-433c-a268-215bf2fc4e0d*
+```
 
 output:
- /dev/disk/by-uuid/28e16883-872d-433c-a268-215bf2fc4e0d
+```
+/dev/disk/by-uuid/28e16883-872d-433c-a268-215bf2fc4e0d
+```
 
 I added it for use by libvirt/kvm:
-:Reference: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/6/html/virtualization_administration_guide/sec-partition-based-pool-virsh#sec-partition-based-pool-Virsh
 
- virsh pool-define-as guest_images fs - - /dev/disk/by-uuid/28e16883-872d-433c-a268-215bf2fc4e0d - "/guest_images"
+Reference: <https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/6/html/virtualization_administration_guide/sec-partition-based-pool-virsh#sec-partition-based-pool-Virsh>
+``` bash
+virsh pool-define-as guest_images fs - - /dev/disk/by-uuid/28e16883-872d-433c-a268-215bf2fc4e0d - "/guest_images"
+```
 
 output:
- Pool guest_images_lvm defined
+```
+Pool guest_images_lvm defined
+```
 
 I verified that it was created correctly:
- virsh pool-list --all
+``` bash
+virsh pool-list --all
+```
 
 output:
-<pre>
+```
  Name           State      Autostart
 --------------------------------------
  default        active     yes
  guest_images   inactive   no
-</pre>
+```
 
 I created the mount point:
- virsh pool-build guest_images
+``` bash
+virsh pool-build guest_images
+```
+
 output:
- Pool guest_images built
+```
+Pool guest_images built
+```
 
 I verified:
- ls -al /guest_images/
+``` bash
+ls -al /guest_images/
+```
+
 output:
-<pre>
+```
 total 8
 drwx--x--x  2 root root 4096 Sep  4 11:47 .
 drwxr-xr-x 27 root root 4096 Sep  4 11:47 ..
-</pre>
+```
 
 I started the pool:
- virsh pool-start guest_images
+``` bash
+virsh pool-start guest_images
+```
 
 output:
- Pool guest_images started
+```
+Pool guest_images started
+```
 
 I enabled autostart:
- virsh pool-autostart guest_images
+``` bash
+virsh pool-autostart guest_images
+```
 
 output:
- Pool guest_images marked as autostarted
+```
+Pool guest_images marked as autostarted
+```
 
 I verified:
- virsh pool-list
+``` bash
+virsh pool-list
+```
 
 output:
-<pre>
+```
  Name           State    Autostart
 ------------------------------------
  default        active   yes
  guest_images   active   yes
-</pre>
+```
 
 I viewed pool info:
- virsh pool-info guest_images
+``` bash
+virsh pool-info guest_images
+```
+
 output:
-<pre>
+```
 Name:           guest_images
 UUID:           1e832fa5-d7c3-499b-8379-f81d3cbcd060
 State:          running
@@ -2871,29 +2884,36 @@ Autostart:      yes
 Capacity:       3.22 TiB
 Allocation:     28.00 KiB
 Available:      3.22 TiB
-</pre>
+```
 
 I viewed mount info:
- findmnt | grep guest_images
+``` bash
+findmnt | grep guest_images
+```
+
 output:
-<pre>
+```
 └─/guest_images                /dev/mapper/storage-guest_images                                  ext4        rw,nosuid,nodev,noexec,relatime,stripe=256
-</pre>
+```
 
 I viewed the mounted pool:
- ls -al /guest_images/
+``` bash
+ls -al /guest_images/
+```
+
 output:
-<pre>
+```
 total 24
 drwxr-xr-x  3 root root  4096 Sep  4 10:23 .
 drwxr-xr-x 27 root root  4096 Sep  4 11:47 ..
 drwx------  2 root root 16384 Sep  4 10:23 lost+found
-</pre>
+```
 
-====blah====
-<pre>
+#### add installation media
+
+I created an installation-media directory and downloaded an ISO file:
+``` bash
 mkdir /var/os-ISOs
 cd /var/os-ISOs
 wget https://releases.ubuntu.com/24.04.1/ubuntu-24.04.1-live-server-amd64.iso
-</pre>
 ```

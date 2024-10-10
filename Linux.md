@@ -1,4 +1,4 @@
 ### Current Systems
-* [[SPH-INFRA|sph-infra]] admin/infrastructure system(s)
-* [[SPH-LOGIN|sph-login]] Ubuntu/FAI cluster
-* [[SPH-WWW|sph-www]] web system(s)
+* [[sph-infra|sph-infra]] admin/infrastructure system(s)
+* [[sph-login|sph-login]] Ubuntu/FAI cluster
+* [[sph-www|sph-www]] web system(s)

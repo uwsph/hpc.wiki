@@ -1,4 +1,7 @@
 * [Home](https://github.com/uwsph/hpc/wiki)
 * [Logs](https://github.com/uwsph/hpc/wiki/Logs)
   * [Linux](https://github.com/uwsph/hpc/wiki/Linux)
+    * [sph-infra](https://github.com/uwsph/hpc/wiki/sph-infra)
+    * [sph-login](https://github.com/uwsph/hpc/wiki/sph-login)
+    * [sph-www](https://github.com/uwsph/hpc/wiki/sph-www)
 * [Procedures](https://github.com/uwsph/hpc/wiki/Procedures)

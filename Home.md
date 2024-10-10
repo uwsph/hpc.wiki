@@ -2,7 +2,6 @@
 
 ## Categories
 
-* [[KNOWLEDGEBASE|Knowledgebase]]
 * [[LOGS|Logs]]
 * [[PROCEDURES|Procedures]]
 

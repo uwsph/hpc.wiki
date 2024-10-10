@@ -1,5 +1,6 @@
 ### sph-login - installation/configuration logs
 * [[Apache-install.sph-login0]]
+* [[Apptainer‐1.3.4‐BINARY.sph‐login0]]
 * [[Apptainer-1.3.4.sph-login0]]
 * [[FAI-setup.sph-login0]]
 * [[Grafana.install.sph login0]]

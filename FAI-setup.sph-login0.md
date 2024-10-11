@@ -1294,6 +1294,7 @@ gocryptfs
 PACKAGES install-norec
 r-base
 xfce4
+xfce4-terminal
 ```
 
 For postfix installation, I made a related adjustment -- updating a DEBIAN-specific package installation list to remove a conflicting package:

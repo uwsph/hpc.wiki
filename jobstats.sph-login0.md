@@ -576,6 +576,9 @@ mv ood-jobstats-helper jobstats
 cd /var/www/ood/apps/sys/jobstats/
 rm Gemfile.lock 
 chmod o+w .
+```
+5. Access the jobstats app from OOD, to generate a new Gemfile.lock. Then, secure the files.
+```bash
 chmod o-w .
 chown root:root Gemfile.lock
 ```

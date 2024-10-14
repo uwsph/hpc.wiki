@@ -75,6 +75,7 @@ Previously, I obtained a wildcard ssl cert (*.hpc.sph.washington.edu) and enable
 [[Ssl-cert-28637.sph-login0]]
 
 I proceeded to enable its use on this system as well.
+
 [[Ssl-cert-28637.sph-www0]]
 
 ### test

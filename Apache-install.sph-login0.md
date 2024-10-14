@@ -88,7 +88,6 @@ n/a -- the site is not accessible from ssllabs.com
 
 <https://www.ssllabs.com/ssltest/analyze.html?d=sph-login0.hpc.sph.washington.edu>
 
-
 ### enable f2b jails
 
 In order to enable apache-specific fail2ban jails, I created a defaults-local configuration file:

@@ -1267,7 +1267,7 @@ realm join -U sadm_rmoulton netid.washington.edu
 
 I verified that the domain was joined successfully, noting the 'kerberos-member' line in the command output.
 ```bash
-realm discover netid.washington.edu`
+realm discover netid.washington.edu
 ```
 
 output:

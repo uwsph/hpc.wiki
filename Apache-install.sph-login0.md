@@ -195,3 +195,28 @@ nope, not applicable in this case
 For the Apache log directory and log files, for 'other' users I enabled read-execute and read permissions, respectively.
 
 nope, not applicable in this case
+
+### Sandbox Apache
+
+1. Apply sandboxing to Apache, /etc/systemd/system/apache2.service.d/override.conf
+```
+[Service]
+ProtectProc=invisible
+ProtectSystem=full
+PrivateDevices=true
+ProtectClock=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+```
+2. Reload systemd configs
+```bash
+systemctl daemon-reload
+```
+3. Restart services...
+```
+systemctl restart apache2
+```

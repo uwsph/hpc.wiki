@@ -1834,6 +1834,7 @@ cat /etc/cron-apt/config
 
 MAILON="always"
 SYSLOGON="always"
+```
 
 I created an action-related config file:
 ```bash

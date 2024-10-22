@@ -324,3 +324,42 @@ script:
     - "<%= mem * 1024 %>"
 ```
 
+## Sandboxing Apache and Shibboleth
+
+1. Apply sandboxing to Apache, /etc/systemd/system/apache2.service.d/override.conf
+```
+[Service]
+ProtectProc=invisible
+ProtectSystem=full
+PrivateDevices=true
+ProtectClock=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+```
+2. Apply sandboxing to Shibboleth, /etc/systemd/system/shibd.service.d/override.conf
+```
+[Service]
+ProtectProc=invisible
+ProtectSystem=full
+PrivateDevices=true
+ProtectClock=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+```
+3. Reload systemd configs
+```bash
+systemctl daemon-reload
+```
+4. Restart services...
+```
+systemctl restart apache2
+systemctl restart shibd
+```

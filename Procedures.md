@@ -10,6 +10,8 @@ Maintenance tasks are operations like installing system software, performing upd
 * [Updating Compute Nodes](Procedures-‐-Updating-Compute-Nodes)
 * [Updating Head Node](Procedures-‐-Updating-Head-Node)
 * [Updating Slurm](Procedures-‐-Updating-Slurm)
+* User Onboarding: Overall process for getting a new user or group setup, welcome email, etc.
+* User Offboarding: Overall process for removing a user or group from the system, reminder about need to transfer data, etc.
 
 # Administrative
 

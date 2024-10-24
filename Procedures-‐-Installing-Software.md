@@ -44,3 +44,6 @@ cd /root/apps_sources/
 9. Create a new log entry for the software package. The log entry should identify why it was added, where to get it, and how to install it.
  
 # Containers
+
+Our system is setup to run Apptainer or Singularity style containers. While they have a native container configuration and image format, they do support converting OCI / Docker containers. A container image is a great way to package software with many dependencies or packages consisting of many smaller tools.
+

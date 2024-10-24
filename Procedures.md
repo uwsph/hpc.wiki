@@ -17,6 +17,7 @@ Administrative tasks are operations like adding users to the system, creating a 
 
 * [User Management (add, remove, etc.)](Procedures-‐-User-Management)
 * [Account Management (add, remove, etc.)](Procedures-‐-Account-Management)
+* [Storage Management](Procedures-‐-Storage-Management)
 * User Onboarding: Overall process for getting a new user or group setup, welcome email, etc.
 * User Offboarding: Overall process for removing a user or group from the system, reminder about need to transfer data, etc.
 

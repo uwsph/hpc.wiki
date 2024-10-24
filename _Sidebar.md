@@ -5,4 +5,7 @@
     * [sph-login](https://github.com/uwsph/hpc/wiki/sph-login)
     * [sph-www](https://github.com/uwsph/hpc/wiki/sph-www)
 * [Procedures](https://github.com/uwsph/hpc/wiki/Procedures)
-  * [Open OnDemand](https://github.com/uwsph/hpc/wiki/Open-OnDemand)
+  * [Deployment](Procedures#deployment)
+  * [Maintenance](Procedures#maintenance)
+  * [Administrative](Procedures#administrative)
+  * [Misc](Procedures#misc)

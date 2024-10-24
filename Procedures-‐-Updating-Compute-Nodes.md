@@ -11,5 +11,5 @@ sudo pdsh -w sph-n0[1-4] 'apt-get update; apt-get dist-upgrade -y'
 ```
 3. Reboot the nodes as they become idle
 ```bash
-scontrol reboot nextstate=RESUME sph-n0[1-4]
+scontrol reboot ASAP nextstate=RESUME sph-n0[1-4]
 ```

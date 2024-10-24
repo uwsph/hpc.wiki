@@ -47,3 +47,18 @@ cd /root/apps_sources/
 
 Our system is setup to run Apptainer or Singularity style containers. While they have a native container configuration and image format, they do support converting OCI / Docker containers. A container image is a great way to package software with many dependencies or packages consisting of many smaller tools.
 
+## Converting existing Docker container
+
+1. Login to the head node using an account with administrative rights.
+2. Make yourself root (this reduces issues with container building)
+3. Create a location for the shared usage container, something like `/usr/local/containers/APPLICATION`
+```bash
+mkdir -p /usr/local/containers/APPLICATION
+cd /usr/local/containers/APPLICATION
+```
+4. Pull down the container image, and name it after the version of the container. This way, users can pick the version they need. Example using the rocker/verse image.
+```bash
+apptainer pull docker://rocker/verse:4.4.1 rocker-verse-4.4.1.sif
+```
+
+## Customizing a Docker container

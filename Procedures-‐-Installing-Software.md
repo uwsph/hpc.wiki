@@ -24,4 +24,23 @@ sudo pdsh -w sph-n0[1-4] 'apt-get update; apt-get install -y PACKAGE'
 
 # Source
 
+Source based installation has the advantage of allowing us to customize a software package. However, the downside is, we're then responsible for keeping it up to date, which is a manual process. To make this process a bit easier, software is stored on an NFS share, meaning we only need to build it once for each version.
+
+1. Login to the head node using an account with administrative rights. We'll perform the compiling, and installation from this system.
+2. Make yourself root
+```bash
+sudo -i
+```
+3. Create a directory for storing the source package, and change into it
+```bash
+mkdir -p /root/apps_sources/
+cd /root/apps_sources/
+```
+4. Download the source code. Use whichever method is preferred by software vendor.
+5. Unpack (if necessary, and CD into the source directory)
+6. Configure the software package to install within `/usr/local/`. For software using Autoconf, the `configure` command often takes a `--prefix=/usr/local` parameter.
+7. If configure gives any dependency errors, you may need to install some system libraries from Ubuntu. Install the `-dev` versions on the headnode, while installing the libraries themselves on the compute nodes. Refer to the package install process.
+8. Make, and install.
+9. Create a new log entry for the software package. The log entry should identify why it was added, where to get it, and how to install it.
+ 
 # Containers

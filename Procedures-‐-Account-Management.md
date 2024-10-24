@@ -24,8 +24,8 @@ sacctmgr create account name=sphit parent=allocs share=100 qos=sphit
 sacctmgr create account name=sphit-ckpt parent=ckpt share=100 qos=ckpt
 ```
 5. Modify the Slurm configuration to allow the QOS policies to be used on partitions, `sudo nano /opt/slurm/current/etc/slurm.conf`. 
-  * Locate the `ckpt` partition and add `sphit-ckpt` to list of `AllowAccounts`
-  * Locate the `compute` partition and add `sphit` and `sphit-ckpt` to list of `AllowAccounts`. Add `sphit` to the list of `AllowQOS`
+    * Locate the `ckpt` partition and add `sphit-ckpt` to list of `AllowAccounts`
+    * Locate the `compute` partition and add `sphit` and `sphit-ckpt` to list of `AllowAccounts`. Add `sphit` to the list of `AllowQOS`
 6. Reload the Slurm configuration
 ```bash
 scontrol reconfigure

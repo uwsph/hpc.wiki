@@ -35,9 +35,15 @@ Resources are controlled by Slurm account membership. The membership database is
 We're going to assume the Slurm account the user needs access to already exists. If it doesn't, please refer to the Account Management procedures, to get that setup.
 
 1. Login to the head node with an account that has administrative rights.
-2. Use `sacctmgr` to add the user to the account. For this example, we'll add `jtyocum` to `sphit` account:
+2. Use `sacctmgr` to add the user to the account. For this example, we'll add user `jtyocum` to the `sphit` account.
 ```bash
-sacctmgr create user name=jtyocum account=sphit
+sacctmgr add user name=jtyocum account=sphit
 ```
 
 ## Removing
+
+1. Login to the head node with an account that has administrative rights.
+2. Use `sacctmgr` to add the user to the account. For this example, we'll remove user `jtyocum` from the `sphit` account.
+```bash
+sacctmgr delete user name=jtyocum account=sphit
+```

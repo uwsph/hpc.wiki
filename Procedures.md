@@ -8,6 +8,7 @@ Maintenance tasks are operations like installing system software, performing upd
 
 * [Installing Software](Procedures-‐-Installing-Software)
 * [Updating Compute Nodes](Procedures-‐-Updating-Compute-Nodes)
+* [Updating Head Node)(Procedures-‐-Updating-Head-Node)
 
 # Administrative
 

@@ -17,4 +17,4 @@ sudo reboot
 
 # Updating Source (compiled) Software
 
-In general, updating compiled software is the same process as the initial installation. So, please refer to those steps. In the event that the software runs as a service, you'll need to restart that service after the upgrade process. If the software being updated is run as a service on the compute nodes, refer to the update procedure for [Updating Compute Nodes](Procedures---Updating-Compute-Nodes#updating-source-compiled-software)
+In general, updating compiled software is the same process as the initial installation. So, please refer to those steps. In the event that the software runs as a service, you'll need to restart that service after the upgrade process. If the software being updated is run as a service on the compute nodes, refer to the update procedure for [Updating Compute Nodes](Procedures-‐-Updating-Compute-Nodes#updating-source-compiled-software)

@@ -1,1 +1,3 @@
 How to update Slurm...
+
+The process for updating Slurm has been put in its own procedure, as it impacts every system within the cluster. An update requires restarting services on every node.

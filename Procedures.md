@@ -7,7 +7,7 @@ Deployment tasks are operations like initial setup of the system, reinstallation
 Maintenance tasks are operations like installing system software, performing updates, etc.
 
 * [Installing Software](Procedures-‐-Installing-Software)
-* [Updating Compute Nodes)(Procedures-‐-Updating-Compute-Nodes)
+* [Updating Compute Nodes](Procedures-‐-Updating-Compute-Nodes)
 
 # Administrative
 

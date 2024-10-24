@@ -2,6 +2,8 @@
 
 # Maintenance
 
+* [Installing Software](Procedures-‐-Installing-Software)
+
 # Administrative
 
 # Other

@@ -10,7 +10,7 @@ Maintenance tasks are operations like installing system software, performing upd
 
 # Administrative
 
-Administrative tasks are operations like adding users to the system, creating a new account, adding group storage, etc.
+Administrative tasks are operations like adding users to the system, creating a new account, adding group storage, etc. In this context, users are the people accessing the system. While accounts, are like a shared bank account (cluster resources) used by a group of users.
 
 * [User Management (add, remove, etc.)](Procedures-‐-User-Management)
 * [Account Management (add, remove, etc.)](Procedures-‐-Account-Management)

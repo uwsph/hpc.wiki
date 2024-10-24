@@ -2,7 +2,7 @@ Compute nodes can be updated centrally from the head node. In general, nodes don
 
 # Updating Packages (deb / apt)
 
-The process is for updating software installed via package, which is primarily the operating system, and general utilities.
+This process is for updating software installed via package, which is primarily the operating system, and general utilities.
 
 1. Login to the head node with an account that has administrative rights.
 2. Install package updates on the compute nodes

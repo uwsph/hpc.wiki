@@ -12,6 +12,8 @@ Maintenance tasks are operations like installing system software, performing upd
 
 Administrative tasks are operations like adding users to the system, creating a new account, adding group storage, etc.
 
+* [User Management (add, remove, etc.)](Procedures-‐-User-Management)
+
 # Misc
 
 Miscellaneous tasks are operations that don't fit into another category. They may be one-off procedures, or those that were done, but are no longer necessary. For example, we may have a process for building a software package, but the vendor now offers a prebuilt package for our platform.

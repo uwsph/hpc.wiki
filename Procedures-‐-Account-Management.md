@@ -43,3 +43,15 @@ In this example, we're going to remove the account `sphit`, along with their rel
 ```bash
 scontrol reconfigure
 ```
+3. Remove the `sphit` account
+```bash
+sacctmgr delete account name=sphit
+```
+4. Delete the checkpoint account
+```bash
+sacctmgr delete account name=sphit-ckpt
+```
+5. Delete the QOS policy for `sphit`
+```bash
+sacctmgr add qos sphit
+```

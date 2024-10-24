@@ -2,9 +2,25 @@ User access to the system itself is controlled by UW Groups (via Active Director
 
 # Cluster / System Access
 
+Access to the cluster is controlled by UW Groups.
+
 ## Adding
 
+1. Login to [UW Groups](https://groups.uw.edu/)
+2. Locate the group "uw_sph_hpc_users"
+3. Click on the "Edit" tab
+4. Add the user to the group
+
+Changes within UW Groups can take several minutes to propagate. Advise the user that they may have to wait 15 - 20 minutes before access will work.
+
 ## Removing
+
+1. Login to [UW Groups](https://groups.uw.edu/)
+2. Locate the group "uw_sph_hpc_users"
+3. Click on the "Edit" tab
+4. Add the user to the group
+
+Once the user has been removed, verify they don't have any running jobs or sessions on the cluster. If they do, terminate their jobs and processes.
 
 # Resource (Slurm Account) Access
 

@@ -28,7 +28,7 @@ sacctmgr create account name=sphit-ckpt parent=ckpt share=100 qos=ckpt
   * Locate the `compute` partition and add `sphit` and `sphit-ckpt` to list of `AllowAccounts`. Add `sphit` to the list of `AllowQOS`
 6. Reload the Slurm configuration
 ```bash
-sudo scontrol reconfigure
+scontrol reconfigure
 ```
 
 # Removing an Account

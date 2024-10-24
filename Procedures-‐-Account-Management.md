@@ -33,3 +33,13 @@ scontrol reconfigure
 
 # Removing an Account
 
+In this example, we're going to remove the account `sphit`, along with their related checkpoint (idle resources) accounts `sphit-ckpt`.
+
+1. Login to the head node with an account that has administrative rights.
+2. Modify the Slurm configuration to remove the QOS policies from the partitions, `sudo nano /opt/slurm/current/etc/slurm.conf`. 
+    * Locate the `ckpt` partition and remove `sphit-ckpt` from the list of `AllowAccounts`
+    * Locate the `compute` partition and remove `sphit` and `sphit-ckpt` from the list of `AllowAccounts`. Remove `sphit` from the list of `AllowQOS`
+3. Reload the Slurm configuration
+```bash
+scontrol reconfigure
+```

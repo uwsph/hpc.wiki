@@ -52,6 +52,22 @@ sacctmgr delete user name=jtyocum account=sphit
 
 While every user is provisioned with a personal home directory. Groups may purchase an allocation of shared storage for usage by their members. Like system access, storage access is controlled by UW Group (via Active Directory).
 
+HPC storage is distinct from the other storage systems, and thus uses its own groups for access control. Shared storage is managed by groups under the `uw_sph_hpc_groups` stem.
+
 ## Adding
 
+1. Login to [UW Groups](https://groups.uw.edu/)
+2. Locate the group "uw_sph_hpc_groups_GROUP"
+3. Click on the "Edit" tab
+4. Add the user to the group
+
+Changes within UW Groups can take several minutes to propagate. Advise the user that they may have to wait 15 - 20 minutes before access will work. If the user is currently logged in, they will need to start a new session before access will work.
+
 ## Removing
+
+1. Login to [UW Groups](https://groups.uw.edu/)
+2. Locate the group "uw_sph_hpc_groups_GROUP"
+3. Click on the "Edit" tab
+4. Remove the user from the group
+
+Removing a user will not immediately revoke their access. Aside from the delay in propagation, if the user has an active session, they will retain file access until the session is terminated, or their session (Kerberos) token expires.

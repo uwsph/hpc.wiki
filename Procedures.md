@@ -1,11 +1,19 @@
 # Deployment
 
+Deployment tasks are operations like initial setup of the system, reinstallation of a node, etc.
+
 # Maintenance
+
+Maintenance tasks are operations like installing system software, performing updates, etc.
 
 * [Installing Software](Procedures-‐-Installing-Software)
 
 # Administrative
 
-# Other
+Administrative tasks are operations like adding users to the system, creating a new account, adding group storage, etc.
+
+# Misc
+
+Miscellaneous tasks are operations that don't fit into another category. They may be one-off procedures, or those that were done, but are no longer necessary. For example, we may have a process for building a software package, but the vendor now offers a prebuilt package for our platform.
 
 * [Building Open OnDemand](Procedures-‐-Building-Open-OnDemand)

@@ -22,7 +22,13 @@ Changes within UW Groups can take several minutes to propagate. Advise the user 
 
 Once the user has been removed, verify they don't have any running jobs or sessions on the cluster. If they do, terminate their jobs and processes.
 
+## Administrative Access
+
+The process for adding and removing administrative access is the same as a normal user account. The difference is, in addition to the main users group, they must be added to `uw_sph_hpc_admins`.
+
 # Resource (Slurm Account) Access
+
+Resources are controlled by Slurm account membership. The membership database is stored and managed on the cluster itself.
 
 ## Adding
 

@@ -49,6 +49,8 @@ Our system is setup to run Apptainer or Singularity style containers. While they
 
 ## Converting existing Docker container
 
+If the developer offers a prebuilt Docker container, this option is often easier, and quicker.
+
 1. Login to the head node using an account with administrative rights.
 2. Make yourself root (this reduces issues with container building)
 3. Create a location for the shared usage container, something like `/usr/local/containers/APPLICATION`
@@ -62,3 +64,25 @@ apptainer pull docker://rocker/verse:4.4.1 rocker-verse-4.4.1.sif
 ```
 
 ## Customizing a Docker container
+
+1. Login to the head node using an account with administrative rights.
+2. Make yourself root (this reduces issues with container building)
+3. Create a location for the shared usage container, something like `/usr/local/containers/APPLICATION`
+```bash
+mkdir -p /usr/local/containers/APPLICATION
+cd /usr/local/containers/APPLICATION
+```
+4. Build a definition file (for example rstudio_custom.def) for the new container. We'll base it on an existing container.
+```
+Bootstrap: docker
+From: rocker/verse:4.4.1
+
+%post
+        apt -y update
+        apt -y install wget
+```
+5. Use Apptainer to build it
+```bash
+apptainer build rstudio_custom.sif rstudio_custom.def
+```
+6. Create a new log entry for the software package. The log entry should identify why it was added, where to get it, and how to install it.

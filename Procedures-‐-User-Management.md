@@ -26,7 +26,7 @@ Once the user has been removed, verify they don't have any running jobs or sessi
 
 The process for adding and removing administrative access is the same as a normal user account. The difference is, in addition to the main users group, they must be added to `uw_sph_hpc_admins`.
 
-# Resource (Slurm Account) Access
+# Computing (Slurm Account) Access
 
 Resources are controlled by Slurm account membership. The membership database is stored and managed on the cluster itself.
 
@@ -47,3 +47,11 @@ sacctmgr add user name=jtyocum account=sphit
 ```bash
 sacctmgr delete user name=jtyocum account=sphit
 ```
+
+# Storage Access
+
+While every user is provisioned with a personal home directory. Groups may purchase an allocation of shared storage for usage by their members. Like system access, storage access is controlled by UW Group (via Active Directory).
+
+## Adding
+
+## Removing

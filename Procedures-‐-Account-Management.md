@@ -53,5 +53,5 @@ sacctmgr delete account name=sphit-ckpt
 ```
 5. Delete the QOS policy for `sphit`
 ```bash
-sacctmgr add qos sphit
+sacctmgr delete qos sphit
 ```

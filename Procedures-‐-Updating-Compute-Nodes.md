@@ -13,3 +13,13 @@ sudo pdsh -w sph-n0[1-4] 'apt-get update; apt-get dist-upgrade -y'
 ```bash
 scontrol reboot ASAP nextstate=RESUME sph-n0[1-4]
 ```
+
+# Updating Source (compiled) Software
+
+As long as the software was installed into an NFS share like `/usr/local`, no update is required. The exception is, for software that runs as a daemon on the compute node. In that case:
+
+1. Login to the head node with an account that has administrative rights.
+2. Restart the service via systemd
+```bash
+sudo pdsh -w sph-n0[1-4] 'systemctl restart SERVICE'
+```

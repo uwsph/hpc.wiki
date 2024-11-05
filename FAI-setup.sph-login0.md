@@ -1260,6 +1260,7 @@ python3-pip
 python3-venv
 realmd
 samba-common-bin
+sshfs
 sssd
 sssd-tools
 texinfo

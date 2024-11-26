@@ -4,6 +4,7 @@
 * [[Apptainer-1.3.4.sph-login0]]
 * [[FAI-setup.sph-login0]]
 * [[Grafana.install.sph login0]]
+* [[Duo.install.sph login0]]
 * [[Nodes‐install.n01‐04.2024.sph‐login0]]
 * [[Singularity-4.1.4.sph-login0]]
 * [[Slurm-23.11.6.sph-login0]]

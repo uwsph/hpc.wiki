@@ -17,15 +17,15 @@ Install Duo
 
 Among other references, I based installation and configuration steps on:
 
-<https://todo>
+<https://duo.com/docs/duounix>
+
+<https://joshua-d-miller.com/configuring-ubuntu-server-for-active-directory-authentication-with-duo>
 
 ## Steps taken
 
 ### install
 
 I installed and configured Duo as follows.
-
-Reference: <https://todo>
 
 I switched to root user:
 ``` bash
@@ -52,5 +52,4 @@ apt install -y duo-unix
 
 I configured the application as follows.
 
-Reference: to do
-
+... todo todo todo ...

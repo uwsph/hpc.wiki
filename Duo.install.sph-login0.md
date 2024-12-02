@@ -60,4 +60,64 @@ apt install -y duo-unix
 
 I configured the application as follows.
 
+I edited the PAM config file:
+``` bash
+cp -p /etc/duo/pam_duo.conf /etc/duo/pam_duo.conf.release
+vi /etc/duo/pam_duo.conf
+diff /etc/duo/pam_duo.conf.release /etc/duo/pam_duo.conf
+```
+
+'diff' output:
+```
+4c4
+< ikey =
+---
+> ikey = <actual-ikey-from-UWIT>
+6c6
+< skey =
+---
+> skey = <actual-skey-from-UWIT>
+8c8
+< host =
+---
+> host = <actual-host-from-UWIT>
+```
+
+I edited the sshd config file:
+``` bash
+cp -p /etc/ssh/sshd_config /var/tmp/
+vi /etc/ssh/sshd_config
+diff /var/tmp/sshd_config /etc/ssh/sshd_config
+```
+
+'diff' output:
+```
+78c78
+< KbdInteractiveAuthentication no
+---
+> KbdInteractiveAuthentication yes
+```
+
+I restarted SSH.
+``` bash
+systemctl restart ssh
+```
+
+I edited the PAM common-auth config file:
+``` bash
+cp -p /etc/pam.d/common-auth /var/tmp/
+vi /etc/pam.d/common-auth
+diff /var/tmp/common-auth /etc/pam.d/common-auth
+```
+
+'diff' output:
+```
+17,18c17,19
+< auth	[success=2 default=ignore]	pam_unix.so nullok
+< auth	[success=1 default=ignore]	pam_sss.so use_first_pass
+---
+> auth	[success=3 default=ignore]	pam_unix.so nullok_secure
+> auth	requisite			pam_sss.so use_first_pass
+> auth	[success=1 default=ignore]	/lib64/security/pam_duo.so
+```
 ... todo todo todo ...

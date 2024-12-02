@@ -16,6 +16,7 @@ Install Duo
 ## Notes
 
 Among other references, I based installation and configuration steps on:
+
 <https://wiki.cac.washington.edu/display/infra/Departmental+Duo+Integrations>
 
 <https://itconnect.uw.edu/guides-by-topic/security-authentication/authn/2fa-for-systems>

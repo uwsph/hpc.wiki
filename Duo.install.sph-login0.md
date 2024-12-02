@@ -16,12 +16,19 @@ Install Duo
 ## Notes
 
 Among other references, I based installation and configuration steps on:
+<https://wiki.cac.washington.edu/display/infra/Departmental+Duo+Integrations>
+
+<https://itconnect.uw.edu/guides-by-topic/security-authentication/authn/2fa-for-systems>
 
 <https://duo.com/docs/duounix>
 
 <https://joshua-d-miller.com/configuring-ubuntu-server-for-active-directory-authentication-with-duo>
 
 ## Steps taken
+
+### request
+
+Based on UW IT instructions (referenced above), I submitted a request for Duo integration with SPH HPC systems. After a few workdays, the request was granted and a temporary link to the required integration credentials was provided. I retrieved the info and saved it to this system, in the root user's home directory.
 
 ### install
 

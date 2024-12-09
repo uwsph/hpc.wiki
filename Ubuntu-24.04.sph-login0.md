@@ -153,7 +153,7 @@ The interactive Ubuntu Server installation utility loaded. I entered settings as
 
 #### language
 
-At the Language screen, I selected 'English and hit [Enter]
+At the Language screen, I selected 'English' and hit [Enter]
 
 At the Keyboard screen, I left the default settings unchanged:
 ```

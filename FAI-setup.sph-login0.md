@@ -1099,7 +1099,7 @@ output (partial):
 ```
 [...]
 # identify storage-subnet ip address and set its variable -- including the trailing network identifier (21-bit in this case) 
-CIDR2=`ping -w 1 $(hostname -s)-s.cbs.biostat.washington.edu | awk -vORS=' ' '{ print $0 }' | awk -F'[()]' '{ print $2 }'`/21
+CIDR2=`ping -w 1 $(hostname -s)-s.hpc.sph.washington.edu | awk -vORS=' ' '{ print $0 }' | awk -F'[()]' '{ print $2 }'`/21
 # identify second network device name and set its variable
 NIC2=`ip -o -f inet link show |awk -vORS=' ' '$2 !~ "lo|docker" {print $2;}' | awk -F'[: ]' '{ print $3 }'`
 ```

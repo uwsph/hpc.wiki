@@ -672,7 +672,6 @@ apt install -y clusterssh
 I adjusted the ssh configuration -- adding a compute-node-specific settings stanza and enabling key signing:
 ``` bash
 cp -p /etc/ssh/ssh_config /etc/ssh/ssh_config.orig
-ci -i /etc/ssh/ssh_config
 vi /etc/ssh/ssh_config
 diff /etc/ssh/ssh_config.orig /etc/ssh/ssh_config
 ```
